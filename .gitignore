@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .claude/
 .DS_Store
+CLAUDE.md
+README-CLAUDE-CODE.md

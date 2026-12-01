@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#2C5F7C">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120"><link rel="stylesheet" href="night.css?v=20261201n"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0F2436">
 <title>Megat Jazly, Data Analyst, AI Workflows, Kuala Lumpur</title>
 <meta name="description" content="Data analyst. Six years of client-facing analytics, and AI workflows tested before they are trusted."><meta property="og:type" content="website"><meta property="og:site_name" content="Megat Jazly"><meta property="og:title" content="Megat Jazly, Data Analyst, AI Workflows, Kuala Lumpur"><meta property="og:description" content="Data analyst. Six years of client-facing analytics, and AI workflows tested before they are trusted."><meta property="og:url" content="https://mjazzly.github.io/"><meta property="og:image" content="https://mjazzly.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Megat Jazly","jobTitle":"Data Analyst","url":"https://mjazzly.github.io/","sameAs":["https://linkedin.com/in/megatjazly","https://github.com/mjazzly"]}</script><meta name="google-site-verification" content="sAA0qM2AJdBLmxCYuufhG49FSe-umtfh3qqlvX_P1nM">
+<script src="sky.js?v=20261201d"></script>
 </head>
-<body>
+<body class="home">
 <!--ICONS-->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
 <symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
@@ -63,6 +64,9 @@
 <symbol id="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0"/><path d="M12 17.5V21M9 21h6"/></symbol>
 </svg>
 <!--/ICONS-->
+<header class="field" id="field">
+  <canvas id="fc" aria-hidden="true"></canvas>
+  <svg class="field-light" id="fieldLight" aria-hidden="true"></svg>
 <nav class="top is-home" aria-label="Site"><a class="skip" href="#main">Skip to the content</a><div class="wrap">
   <a class="brand" href="index.html"><span class="seam silver" aria-hidden="true"></span><span class="brand-name">Megat Jazly</span><span class="seam" aria-hidden="true"></span></a>
   <div class="shelves">
@@ -75,7 +79,7 @@
           <a class="go" href="dashboards.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span><span><b>Dashboards</b><span class="go-line">Two dashboards, two decisions, every number checked</span></span></a>
           <a class="go" href="casefiles.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-folder"/></svg></span><span><b>Case Files</b><span class="go-line">Four cases from delivery work, told end to end</span></span></a>
           <a class="go" href="built.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-puzzle"/></svg></span><span><b>Built</b><span class="go-line">Everything built with Claude, from prompt to app</span></span></a>
-          <a class="go" href="index.html#systems" aria-current="page"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
+          <a class="go" href="systems.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
         </div>
       </div></div></div>
     </details>
@@ -104,19 +108,173 @@
     </details>
   </div>
 </div></nav>
-<div class="wrap" id="main" tabindex="-1">
+  <div class="field-in"><div class="wrap" id="main" tabindex="-1">
+    <div class="hero-copy">
+      <div class="eyebrow">Data Analyst <span class="dot">·</span> AI Workflows <span class="dot">·</span> Kuala Lumpur</div>
+      <h1>Megat Jazly</h1>
+      <p class="role">Data analyst. Six years of client-facing analytics, and AI workflows tested before they are trusted.</p>
+      <div class="saying">
+        <div class="from"><i></i>From my notebook</div>
+        <p class="say-line" id="sayLine" aria-live="polite">Learn how to <em>dance with chaos.</em></p>
+        <div class="hero-row">
+          <button type="button" class="btn gold" id="orderBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="M14 17h6M17 14v6"/></svg><span>Find the order</span></button>
+          <a class="btn ghost" href="#works">See the work</a>
+        </div>
+        <p class="hint" id="hint">Move through the field. It answers.</p>
+      </div>
+    </div>
+  </div></div>
+</header>
 
-<header class="hero has-map">
-  <div class="hero-text">
-  <div class="eyebrow">Data Analyst <span class="dot">·</span> AI Workflows <span class="dot">·</span> Kuala Lumpur</div>
-  <h1>Megat Jazly</h1>
-  <div class="role">Data analyst. Six years of client-facing analytics, and AI workflows tested before they are trusted.</div>
-  <p class="thesis">I answer business questions with data, then turn the recurring parts into documented, validated systems for clients across the US, APAC and EMEA. Around that delivery I build AI systems, <a href="aiwork.html">ten of them on AI Work with their test records</a>: five that take over a task a person once did by hand, two put in a team's hands, and three that test the builds. <a target="_blank" href="https://data-answers.vercel.app" rel="noopener">One answers questions live</a>.</p>
-  <div class="hero-links">
-    <a href="mailto:megatjazly@gmail.com" title="megatjazly@gmail.com"><svg class="ic" aria-hidden="true"><use href="#ic-mail"/></svg>Email</a>
-    <a target="_blank" href="https://linkedin.com/in/megatjazly" rel="me noopener" title="linkedin.com/in/megatjazly"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor" stroke="none"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>LinkedIn</a>
-    <a target="_blank" href="https://github.com/mjazzly" rel="me noopener" title="github.com/mjazzly"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor" stroke="none"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>GitHub</a>
+<main>
+<section id="threads" class="home-sec"><div class="wrap">
+  <div class="kicker"><i></i>One seam, four threads</div>
+  <h2>The gold is made of <em>four ideas</em></h2>
+  <p class="lead">I answer <b>business questions with data</b>, then turn the recurring parts into <b>documented, validated systems</b> for clients across the US, APAC and EMEA. Four ideas hold all of it together. <b>Choose a thread.</b></p>
+  <div class="loom">
+    <div class="strands" id="strands">
+      <svg class="strand-svg" id="strandSvg" aria-hidden="true"></svg>
+      <div class="spools" role="group" aria-label="The four threads">
+        <button type="button" class="spool" data-t="pilot" aria-pressed="false"><span class="sp-name" id="thread-pilot">Pilot and copilot</span><span class="sp-src">From my notebook</span></button>
+        <button type="button" class="spool" data-t="chaos" aria-pressed="false"><span class="sp-name" id="thread-chaos">Introduce chaos</span><span class="sp-src">My own model</span></button>
+        <button type="button" class="spool" data-t="sys" aria-pressed="false"><span class="sp-name" id="thread-sys">Thinking in systems</span><span class="sp-src">From Donella Meadows</span></button>
+        <button type="button" class="spool" data-t="hood" aria-pressed="false"><span class="sp-name" id="thread-hood">Under the hood</span><span class="sp-src">From Naval Ravikant</span></button>
+      </div>
+    </div>
+    <div class="reading" aria-live="polite">
+      <p class="r-num" id="rn"></p>
+      <p class="r-quote" id="rq"></p>
+      <p class="r-src" id="rs"></p>
+      <a class="r-go" href="#works"><span id="rr"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
   </div>
+</div></section>
+
+<section id="works" class="home-sec"><div class="wrap">
+  <div class="kicker"><i></i>Nine works</div>
+  <h2>Held by the <em>same gold</em></h2>
+  <p class="lead">Around that delivery I build AI systems, <a href="aiwork.html">ten of them on AI Work with their test records</a>: five that take over a task a person once did by hand, two put in a team's hands, and three that test the builds. <a target="_blank" href="https://data-answers.vercel.app" rel="noopener">One answers questions live</a>.</p>
+  <p class="lead"><b>An AI system, a live demo, a dashboard, a framework, games, outputs taken apart, a case, a notebook and a bookshelf.</b> Each one opens to the real piece.</p>
+  <div class="works-wrap" id="worksWrap">
+    <svg class="works-seam" id="seam" aria-hidden="true"><defs><mask id="seamMask" maskUnits="userSpaceOnUse"><path id="seamPath" pathLength="1" d=""/></mask></defs><g id="seamInk" mask="url(#seamMask)"></g><g id="joints"></g><g id="seamLight"></g></svg>
+    <svg class="works-light" id="seamGlow" aria-hidden="true"></svg>
+    <div class="pieces" id="workGrid">
+
+      <a class="piece" data-t="sys pilot" href="aiwork.html#work-01">
+        <span class="art tint-ice"><svg viewBox="0 0 240 160" aria-hidden="true">
+          <g class="mv up"><rect x="22" y="30" width="62" height="24" rx="9" fill="#fff"/><rect x="31" y="39" width="38" height="6" rx="3" fill="#CFE0EA"/></g>
+          <g class="mv"><rect x="36" y="64" width="56" height="24" rx="9" fill="#fff"/><rect x="45" y="73" width="30" height="6" rx="3" fill="#CFE0EA"/></g>
+          <g class="mv up"><rect x="22" y="98" width="66" height="24" rx="9" fill="#fff"/><rect x="31" y="107" width="42" height="6" rx="3" fill="#CFE0EA"/></g>
+          <path d="M104 80h22" stroke="#2C5F7C" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M122 73l8 7-8 7" fill="none" stroke="#2C5F7C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="140" y="28" width="80" height="104" rx="12" fill="#fff"/>
+          <g><rect x="152" y="44" width="14" height="14" rx="4" fill="#E2A93B"/><path d="M155 51l3 3 5-6" fill="none" stroke="#0F2436" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="172" y="47" width="36" height="7" rx="3.5" fill="#2C5F7C"/></g>
+          <g><rect x="152" y="72" width="14" height="14" rx="4" fill="#E2A93B"/><path d="M155 79l3 3 5-6" fill="none" stroke="#0F2436" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="172" y="75" width="30" height="7" rx="3.5" fill="#2C5F7C"/></g>
+          <g class="mv pop"><rect x="152" y="100" width="14" height="14" rx="4" fill="none" stroke="#2C5F7C" stroke-width="2"/><rect x="172" y="103" width="34" height="7" rx="3.5" fill="#CFE0EA"/></g>
+        </svg></span>
+        <span class="body"><span class="kind">AI system</span><h3>The meeting tracker</h3><span class="line">Meeting transcripts become a tracked list of who does what, by when.</span><span class="ties"></span></span>
+      </a>
+
+      <a class="piece" data-t="hood chaos" target="_blank" rel="noopener" href="https://data-answers.vercel.app">
+        <span class="art tint-deep"><svg viewBox="0 0 240 160" aria-hidden="true">
+          <g class="mv up"><rect x="26" y="28" width="92" height="34" rx="12" fill="#2C5F7C"/><path d="M42 62l-6 10 16-10z" fill="#2C5F7C"/><rect x="38" y="41" width="50" height="7" rx="3.5" fill="#9FBCD0"/><text x="101" y="51" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="16" fill="#E2A93B">?</text></g>
+          <rect x="96" y="72" width="118" height="62" rx="12" fill="#fff"/>
+          <rect x="110" y="86" width="40" height="18" rx="5" fill="#E4EDF3"/><rect x="116" y="92" width="28" height="6" rx="3" fill="#2C5F7C"/>
+          <rect x="158" y="86" width="44" height="6" rx="3" fill="#CFE0EA"/><rect x="158" y="98" width="34" height="6" rx="3" fill="#CFE0EA"/>
+          <rect x="110" y="114" width="92" height="6" rx="3" fill="#E4EDF3"/>
+          <circle class="pulse" cx="205" cy="38" r="5" fill="#E2A93B"/><text x="164" y="42" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10" fill="#C9DCE8">live</text>
+        </svg></span>
+        <span class="body"><span class="kind">Live demo</span><h3>Data answers</h3><span class="line">A question in the chat, a number with its definition back.</span><span class="ties"></span></span>
+      </a>
+
+      <a class="piece" data-t="sys chaos" href="dashboards.html#dash-02">
+        <span class="art tint-sand"><svg viewBox="0 0 240 160" aria-hidden="true">
+          <rect x="26" y="22" width="188" height="116" rx="12" fill="#fff"/>
+          <rect x="40" y="34" width="60" height="7" rx="3.5" fill="#2C5F7C"/><rect x="40" y="46" width="38" height="5" rx="2.5" fill="#CFE0EA"/>
+          <path d="M40 124h160" stroke="#DEE2E6" stroke-width="2"/>
+          <g class="mv grow"><rect x="48" y="96" width="16" height="28" rx="4" fill="#CFE0EA"/></g>
+          <g class="mv grow"><rect x="74" y="86" width="16" height="38" rx="4" fill="#CFE0EA"/></g>
+          <g class="mv grow"><rect x="100" y="90" width="16" height="34" rx="4" fill="#9FBCD0"/></g>
+          <g class="mv grow"><rect x="126" y="76" width="16" height="48" rx="4" fill="#2C5F7C"/></g>
+          <g class="mv grow"><rect x="152" y="70" width="16" height="54" rx="4" fill="#2C5F7C"/></g>
+          <g class="mv grow"><rect x="178" y="58" width="16" height="66" rx="4" fill="#E2A93B"/></g>
+        </svg></span>
+        <span class="body"><span class="kind">Dashboard</span><h3>Is the rollout working?</h3><span class="line">A dashboard built for one decision, every number checked.</span><span class="ties"></span></span>
+      </a>
+
+      <a class="piece" data-t="pilot sys" href="frames.html#frame-01">
+        <span class="art tint-sky"><svg viewBox="0 0 240 160" aria-hidden="true">
+          <path d="M20 128h200" stroke="#9FBCD0" stroke-width="3" stroke-linecap="round"/>
+          <path d="M40 124C90 122 120 100 150 74S196 34 212 30" fill="none" stroke="#2C5F7C" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+          <circle cx="58" cy="123" r="7" fill="#2C5F7C"/><circle cx="132" cy="90" r="7" fill="#2C5F7C"/><circle cx="186" cy="46" r="7" fill="#E2A93B"/>
+          <text x="34" y="150" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" fill="#4F6166">On the ground</text>
+          <text x="108" y="114" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" fill="#4F6166">At the gate</text>
+          <text x="150" y="70" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" fill="#4F6166">In the air</text>
+          <g class="idle"><g class="mv fly"><path d="M196 28l24-10-8 22-5-8z" fill="#fff" stroke="#2C5F7C" stroke-width="1.6" stroke-linejoin="round"/><path d="M207 32l13-14" stroke="#2C5F7C" stroke-width="1.4"/></g></g>
+        </svg></span>
+        <span class="body"><span class="kind">Framework</span><h3>The adoption flight</h3><span class="line">Where each person stands on AI, and the lever that moves them one checkpoint on.</span><span class="ties"></span></span>
+      </a>
+
+      <a class="piece" data-t="hood pilot" href="clarity.html">
+        <span class="art tint-ice"><svg viewBox="0 0 240 160" aria-hidden="true">
+          <g class="mv tilt"><rect x="56" y="22" width="56" height="56" rx="12" fill="#fff"/><rect x="70" y="38" width="28" height="24" rx="5" fill="none" stroke="#2C5F7C" stroke-width="3"/><path d="M70 46h28" stroke="#2C5F7C" stroke-width="3"/></g>
+          <g class="mv pop"><rect x="128" y="22" width="56" height="56" rx="12" fill="#E2A93B"/><path d="M142 40h20a6 6 0 016 6v6a6 6 0 01-6 6h-12l-8 6v-6a6 6 0 01-6-6v-6a6 6 0 016-6z" fill="#fff"/></g>
+          <g class="mv"><rect x="56" y="86" width="56" height="56" rx="12" fill="#fff"/><path d="M70 128h8v-10h8v-10h8v-10h8" fill="none" stroke="#2C5F7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+          <g class="mv tilt"><rect x="128" y="86" width="56" height="56" rx="12" fill="#2C5F7C"/><circle cx="144" cy="114" r="5" fill="#fff"/><circle cx="168" cy="114" r="5" fill="#fff"/><path d="M149 114h14" stroke="#fff" stroke-width="3" stroke-dasharray="3 3"/></g>
+        </svg></span>
+        <span class="body"><span class="kind">Games</span><h3>Clarity</h3><span class="line">Four short games on working with AI.</span><span class="ties"></span></span>
+      </a>
+
+      <a class="piece" data-t="hood chaos" href="deconstruct.html">
+        <span class="art tint-deep"><svg viewBox="0 0 240 160" aria-hidden="true">
+          <g class="mv l1"><path d="M120 22l62 26-62 26-62-26z" fill="#E2A93B"/></g>
+          <g class="mv"><path d="M120 50l62 26-62 26-62-26z" fill="#9FBCD0"/></g>
+          <g class="mv l3"><path d="M120 78l62 26-62 26-62-26z" fill="#fff"/><path d="M96 104l24 10 24-10" fill="none" stroke="#2C5F7C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <path d="M196 40v80" stroke="#4F7896" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>
+        </svg></span>
+        <span class="body"><span class="kind">Taken apart</span><h3>Deconstruct</h3><span class="line">Three outputs taken apart, one question at a time.</span><span class="ties"></span></span>
+      </a>
+
+      <a class="piece" data-t="sys hood" href="casefiles.html#case-04">
+        <span class="art tint-sand"><svg viewBox="0 0 240 160" aria-hidden="true">
+          <rect x="64" y="22" width="112" height="64" rx="10" fill="#fff"/><rect x="78" y="36" width="52" height="7" rx="3.5" fill="#2C5F7C"/><rect x="78" y="50" width="80" height="6" rx="3" fill="#CFE0EA"/><rect x="78" y="62" width="64" height="6" rx="3" fill="#CFE0EA"/>
+          <g class="mv up"><circle cx="70" cy="114" r="11" fill="#2C5F7C"/><rect x="56" y="126" width="28" height="18" rx="9" fill="#2C5F7C"/></g>
+          <g class="mv"><circle cx="120" cy="110" r="11" fill="#E2A93B"/><rect x="106" y="122" width="28" height="22" rx="9" fill="#E2A93B"/></g>
+          <g class="mv up"><circle cx="170" cy="114" r="11" fill="#2C5F7C"/><rect x="156" y="126" width="28" height="18" rx="9" fill="#2C5F7C"/></g>
+          <path d="M100 96c12-8 28-8 40 0" fill="none" stroke="#B07E23" stroke-width="2.4" stroke-linecap="round"/>
+        </svg></span>
+        <span class="body"><span class="kind">Case file</span><h3>The training that outlived the trainer</h3><span class="line">A case from delivery work, told end to end.</span><span class="ties"></span></span>
+      </a>
+
+      <a class="piece" data-t="chaos pilot" href="chapters.html">
+        <span class="art tint-ice"><svg viewBox="0 0 240 160" aria-hidden="true">
+          <path d="M120 34c-22-8-52-10-78-6v104c26-4 56-2 78 6z" fill="#fff"/><path d="M120 34c22-8 52-10 78-6v104c-26-4-56-2-78 6z" fill="#fff"/>
+          <path d="M120 34v104" stroke="#CFE0EA" stroke-width="2"/>
+          <g stroke="#CFE0EA" stroke-width="4" stroke-linecap="round"><path d="M56 50h46M56 64h40M56 78h46M56 92h32"/><path d="M138 50h46M138 64h40M138 78h44"/></g>
+          <path class="mv up" d="M140 96l14 8 10-10 14 12" fill="none" stroke="#E2A93B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="mv up"><path d="M168 26v30l7-6 7 6V26z" fill="#E2A93B"/></g>
+        </svg></span>
+        <span class="body"><span class="kind">Notebook</span><h3>Chapters</h3><span class="line">Lessons from the road, in my own words.</span><span class="ties"></span></span>
+      </a>
+
+      <a class="piece" data-t="hood sys" href="knowledge.html">
+        <span class="art tint-sky"><svg viewBox="0 0 240 160" aria-hidden="true">
+          <path d="M22 132h196" stroke="#9FBCD0" stroke-width="3" stroke-linecap="round"/>
+          <rect x="34" y="54" width="22" height="78" rx="3" fill="#2C5F7C"/><path d="M38 64h14M38 68h14" stroke="#9FBCD0" stroke-width="2"/>
+          <g class="mv up"><rect x="60" y="40" width="18" height="92" rx="3" fill="#fff"/><path d="M64 50h10M64 54h10" stroke="#CFE0EA" stroke-width="2"/></g>
+          <rect x="82" y="62" width="24" height="70" rx="3" fill="#9FBCD0"/>
+          <g class="mv up"><rect x="110" y="46" width="20" height="86" rx="3" fill="#2C5F7C"/><path d="M114 56h12" stroke="#9FBCD0" stroke-width="2"/></g>
+          <rect x="134" y="58" width="16" height="74" rx="3" fill="#fff"/><path d="M137 68h10" stroke="#CFE0EA" stroke-width="2"/>
+          <g class="mv lean"><rect x="154" y="52" width="20" height="80" rx="3" fill="#E2A93B"/><path d="M158 62h12" stroke="#fff" stroke-width="2"/></g>
+          <rect x="186" y="60" width="22" height="72" rx="3" fill="none" stroke="#B07E23" stroke-width="2" stroke-dasharray="4 4"/>
+        </svg></span>
+        <span class="body"><span class="kind">Bookshelf</span><h3>Knowledge</h3><span class="line">Ideas worth keeping, learned from other people.</span><span class="ties"></span></span>
+      </a>
+
+    </div>
+  </div>
+</div></section>
+
+<section id="tours" class="home-sec"><div class="wrap">
   <div class="tour-start">
     <div class="tour-pills">
       <span class="tour-pick"><a href="frames.html?tour=1#check-in" aria-describedby="tour-ai-line">Take the AI tour</a><span class="tour-card" id="tour-ai-line" role="tooltip">Six stops, from a check-in to a board that updates itself</span></span>
@@ -124,220 +282,12 @@
     </div>
     <p class="tour-note">About 3 minutes each, one try at each stop.</p>
   </div>
-  </div>
-  <figure class="figure hero-map" data-round="6000">
-    <svg class="diagram constellation" viewBox="0 0 340 300" role="img" aria-label="How I work, drawn as a compass: INFJ-A at the centre, ringed by my top strengths and team roles in the order I use them. Generate: Ideation and Input. Filter: Strategic, Deliberative and Monitor Evaluator. Build: Implementer. Land: Empathy.">
-      <circle class="bg-star d-fade" cx="14" cy="22" r="1.5" style="--delay:0.00s"/>
-      <circle class="bg-star d-fade" cx="70" cy="10" r="1.1" style="--delay:0.05s"/>
-      <circle class="bg-star d-fade" cx="252" cy="12" r="1.1" style="--delay:0.10s"/>
-      <circle class="bg-star d-fade" cx="318" cy="36" r="1.5" style="--delay:0.16s"/>
-      <circle class="bg-star d-fade" cx="322" cy="112" r="1.1" style="--delay:0.21s"/>
-      <circle class="bg-star d-fade" cx="10" cy="104" r="1.1" style="--delay:0.26s"/>
-      <circle class="bg-star d-fade" cx="104" cy="104" r="1.5" style="--delay:0.31s"/>
-      <circle class="bg-star d-fade" cx="214" cy="110" r="1.1" style="--delay:0.36s"/>
-      <circle class="bg-star d-fade" cx="318" cy="232" r="1.1" style="--delay:0.42s"/>
-      <circle class="bg-star d-fade" cx="12" cy="224" r="1.5" style="--delay:0.47s"/>
-      <circle class="bg-star d-fade" cx="98" cy="196" r="1.1" style="--delay:0.52s"/>
-      <circle class="bg-star d-fade" cx="214" cy="196" r="1.1" style="--delay:0.57s"/>
-      <circle class="bg-star d-fade" cx="300" cy="290" r="1.5" style="--delay:0.62s"/>
-      <circle class="bg-star d-fade" cx="40" cy="290" r="1.1" style="--delay:0.68s"/>
-      <circle class="bg-star d-fade" cx="160" cy="296" r="1.1" style="--delay:0.73s"/>
-      <circle class="bg-star d-fade" cx="258" cy="282" r="1.5" style="--delay:0.78s"/>
-      <circle class="bg-star d-fade" cx="86" cy="46" r="1.1" style="--delay:0.83s"/>
-      <circle class="bg-star d-fade" cx="236" cy="58" r="1.1" style="--delay:0.88s"/>
-      <circle class="bg-star d-fade" cx="28" cy="206" r="1.5" style="--delay:0.94s"/>
-      <circle class="bg-star d-fade" cx="104" cy="284" r="1.1" style="--delay:0.99s"/>
-      <circle class="orbit d-fade" cx="156" cy="148" r="90"/>
-      <line class="spoke d-draw" pathLength="1" x1="143.7" y1="129.8" x2="105.7" y2="73.4" style="--delay:0.33s"/>
-      <line class="spoke d-draw" pathLength="1" x1="168.3" y1="129.8" x2="206.3" y2="73.4" style="--delay:0.52s"/>
-      <line class="spoke d-draw" pathLength="1" x1="174.7" y1="136.3" x2="232.3" y2="100.3" style="--delay:0.71s"/>
-      <line class="spoke d-draw" pathLength="1" x1="178.0" y1="148.0" x2="246.0" y2="148.0" style="--delay:0.91s"/>
-      <line class="spoke d-draw" pathLength="1" x1="174.7" y1="159.7" x2="232.3" y2="195.7" style="--delay:1.10s"/>
-      <line class="spoke d-draw" pathLength="1" x1="156.0" y1="170.0" x2="156.0" y2="238.0" style="--delay:1.30s"/>
-      <line class="spoke d-draw" pathLength="1" x1="134.0" y1="148.0" x2="66.0" y2="148.0" style="--delay:1.50s"/>
-      <path class="thread d-draw long" pathLength="1" d="M105.7 73.4 A90 90 0 1 1 206.3 222.6 A90 90 0 1 1 105.7 73.4" style="--delay:2.10s"/>
-      <g class="d-pop" data-def="ideation" style="--delay:0.46s"><circle class="star-halo" cx="105.7" cy="73.4" r="6.5"/><circle class="star" cx="105.7" cy="73.4" r="3.2"/></g>
-      <text class="star-label d-fade" data-def="ideation" x="99.7" y="68.4" text-anchor="end" style="--delay:0.58s">Ideation</text>
-      <g class="d-pop" data-def="input" style="--delay:0.65s"><circle class="star-halo" cx="206.3" cy="73.4" r="6.5"/><circle class="star" cx="206.3" cy="73.4" r="3.2"/></g>
-      <text class="star-label d-fade" data-def="input" x="212.3" y="68.4" text-anchor="start" style="--delay:0.78s">Input</text>
-      <g class="d-pop" data-def="strategic" style="--delay:0.84s"><circle class="star-halo" cx="232.3" cy="100.3" r="6.5"/><circle class="star" cx="232.3" cy="100.3" r="3.2"/></g>
-      <text class="star-label d-fade" data-def="strategic" x="242.3" y="103.8" text-anchor="start" style="--delay:0.97s">Strategic</text>
-      <g class="d-pop" data-def="deliberative" style="--delay:1.04s"><circle class="star-halo" cx="246.0" cy="148.0" r="6.5"/><circle class="star" cx="246.0" cy="148.0" r="3.2"/></g>
-      <text class="star-label d-fade" data-def="deliberative" x="256.0" y="151.5" text-anchor="start" style="--delay:1.17s">Deliberative</text>
-      <g class="d-pop" data-def="monitor" style="--delay:1.24s"><circle class="star-halo lead" cx="232.3" cy="195.7" r="7.5"/><circle class="star lead" cx="232.3" cy="195.7" r="4"/></g>
-      <text class="star-label lead d-fade" data-def="monitor" x="238.3" y="215.7" text-anchor="start" style="--delay:1.36s">Monitor Evaluator</text>
-      <g class="d-pop" data-def="implementer" style="--delay:1.43s"><circle class="star-halo" cx="156.0" cy="238.0" r="6.5"/><circle class="star" cx="156.0" cy="238.0" r="3.2"/></g>
-      <text class="star-label d-fade" data-def="implementer" x="156.0" y="258.0" text-anchor="middle" style="--delay:1.56s">Implementer</text>
-      <g class="d-pop" data-def="empathy" style="--delay:1.62s"><circle class="star-halo" cx="66.0" cy="148.0" r="6.5"/><circle class="star" cx="66.0" cy="148.0" r="3.2"/></g>
-      <text class="star-label d-fade" data-def="empathy" x="56.0" y="151.5" text-anchor="end" style="--delay:1.76s">Empathy</text>
-      <text class="stage d-fade" data-def="generate" x="156.0" y="101.5" text-anchor="middle" style="--delay:2.90s">Generate</text>
-      <text class="stage d-fade" data-def="filter" x="208" y="141" text-anchor="middle" style="--delay:3.15s">Filter</text>
-      <text class="stage d-fade" data-def="build" x="162" y="205" text-anchor="start" style="--delay:3.40s">Build</text>
-      <text class="stage d-fade" data-def="land" x="104" y="141" text-anchor="middle" style="--delay:3.65s">Land</text>
-      <g class="d-pop" data-def="infj" style="--delay:0.00s"><circle class="core" cx="156" cy="148" r="22"/></g>
-      <text class="core-label d-fade" data-def="infj" x="156" y="152" text-anchor="middle" style="--delay:0.20s">INFJ-A</text>
-    </svg>
-    <figcaption class="map-cap">How I work, read from three assessments. <span class="map-hint" hidden>Point at a name for what it means.</span> The full read is on <a href="operator.html">Operator</a>.</figcaption>
-    <template data-defs>
-      <div data-def="infj" data-src="16Personalities"><b>INFJ-A</b><p>The Assertive Advocate: driven by an inner standard, steady under pressure.</p><p class="prac"><span>In practice</span> confidence that comes from preparation.</p></div>
-      <div data-def="ideation" data-src="CliftonStrengths #1"><b>Ideation</b><p>Finds the simple explanation inside a complex process.</p><p class="prac"><span>In practice</span> the first to propose a different way the workflow could run.</p></div>
-      <div data-def="input" data-src="CliftonStrengths #3"><b>Input</b><p>Collects, archives and cross-references what is learned.</p><p class="prac"><span>In practice</span> playbooks, style guides and metric definitions, kept so they can be reused.</p></div>
-      <div data-def="strategic" data-src="CliftonStrengths #2"><b>Strategic</b><p>Sorts through the clutter to find the route that matters.</p><p class="prac"><span>In practice</span> ten options cut to the two worth testing, with the knock-on effects seen first.</p></div>
-      <div data-def="deliberative" data-src="CliftonStrengths #5"><b>Deliberative</b><p>Careful, vigilant and aware of risk.</p><p class="prac"><span>In practice</span> numbers and outputs are checked before they reach anyone.</p></div>
-      <div data-def="monitor" data-src="Belbin, lead team role"><b>Monitor Evaluator</b><p>Weighs the options impartially and judges accurately.</p><p class="prac"><span>In practice</span> the one who weighs the risks before the team commits.</p></div>
-      <div data-def="implementer" data-src="Belbin, second team role"><b>Implementer</b><p>Turns decisions into organised, working systems.</p><p class="prac"><span>In practice</span> the bridge between a good idea and a running process.</p></div>
-      <div data-def="empathy" data-src="CliftonStrengths #4"><b>Empathy</b><p>Reads the mood of a room accurately.</p><p class="prac"><span>In practice</span> concerns answered before they are raised, and findings framed around what the audience worries about.</p></div>
-      <div data-def="generate" data-src="Stage 1 of 4"><b>Generate</b><p>Where new options come from: Ideation proposes them, Input supplies the material.</p></div>
-      <div data-def="filter" data-src="Stage 2 of 4"><b>Filter</b><p>Where the options are cut: Strategic picks the route, Deliberative and Monitor Evaluator test it for risk.</p></div>
-      <div data-def="build" data-src="Stage 3 of 4"><b>Build</b><p>Where the chosen design becomes a documented, versioned system that runs.</p></div>
-      <div data-def="land" data-src="Stage 4 of 4"><b>Land</b><p>Where it is adopted: framed around what the people using it need in order to trust it.</p></div>
-    </template>
-  </figure>
-</header>
+</div></section>
 
-<section id="ways-in">
-  <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-grid"/></svg></span>Three ways in</h2>
-  <div class="tiles doors">
-    <div class="tile">
-      <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-wrench"/></svg></span>
-      <div class="what">Craft</div>
-      <p class="basis"><b>What I have made</b>, and the test record behind each piece: AI systems, dashboards, client systems and everything built with Claude.</p>
-      <div class="rooms"><a href="aiwork.html">AI Work</a><a href="dashboards.html">Dashboards</a><a href="casefiles.html">Case Files</a><a href="built.html">Built</a><a href="#systems">Systems</a></div>
-    </div>
-    <div class="tile">
-      <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-compass"/></svg></span>
-      <div class="what">Compass</div>
-      <p class="basis"><b>How I think, decide and work</b>, from three assessments and five models, with four short games to try it yourself, four frameworks to take with you, and three outputs taken apart one question at a time.</p>
-      <div class="rooms"><a href="operator.html">Operator</a><a href="models.html">Models</a><a href="clarity.html">Clarity</a><a href="frames.html">Frames</a><a href="deconstruct.html">Deconstruct</a></div>
-    </div>
-    <div class="tile">
-      <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg></span>
-      <div class="what">Bookshelf</div>
-      <p class="basis"><b>Ideas I keep</b>: what I have learned from other people, and lessons from the road in my own words.</p>
-      <div class="rooms"><a href="knowledge.html">Knowledge</a><a href="chapters.html">Chapters</a></div>
-    </div>
-  </div>
-</section>
-
-<section id="frames">
-  <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-frame"/></svg></span>Four frames for AI at work</h2>
-  <p class="lead">Four frameworks I reach for when AI meets everyday work. Each one is yours to take: use it, adapt it, pass it on.</p>
-  <div class="tiles four entries">
-    <a class="tile entry" href="frames.html#frame-01"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-plane"/></svg></span><span class="sys-id">FRAME-01</span><div class="what">The adoption flight</div><p class="basis">Where each person stands on AI, and the lever that moves them one checkpoint on.</p></a>
-    <a class="tile entry" href="frames.html#frame-02"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-music"/></svg></span><span class="sys-id">FRAME-02</span><div class="what">Before the words, the structure</div><p class="basis">A prompt built like a song: the shape first, rehearsed on five cases before anyone relies on it.</p></a>
-    <a class="tile entry" href="frames.html#frame-03"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-clipboard"/></svg></span><span class="sys-id">FRAME-03</span><div class="what">The brief before the prompt</div><p class="basis">Four questions in twenty seconds, then a request becomes a prompt that holds up.</p></a>
-    <a class="tile entry" href="frames.html#frame-04"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg></span><span class="sys-id">FRAME-04</span><div class="what">How to tell a rollout is working</div><p class="basis">One question per stage, every measure read from a named source.</p></a>
-  </div>
-</section>
-
-<section id="principles">
-  <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg></span>Operating principles</h2>
-  <div class="principles">
-    <div class="principle">
-      <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-compass"/></svg></span>
-      <h3>Foundations first, then automate</h3>
-      <p>Automation built on an unexamined process just makes mistakes faster. I map the workflow, fix the data quality, then build the system.</p>
-    </div>
-    <div class="principle">
-      <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg></span>
-      <h3>Validate before deployment</h3>
-      <p>Every number and every AI-assisted output passes verified checkpoints before it reaches a stakeholder. Speed is only useful when the answer is right.</p>
-    </div>
-    <div class="principle">
-      <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-file"/></svg></span>
-      <h3>Document so it survives handover</h3>
-      <p>A system that lives in one person's head is a liability. Everything I build ships with versioned guides a colleague can run without me.</p>
-    </div>
-  </div>
-</section>
-
-<section id="systems">
-  <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span>Systems behind the work</h2>
-  <div class="sys fold" data-fold-below="860">
-    <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg></span>
-    <div class="sys-head"><span class="sys-id">SYS-01 / Validation protocol and data playbook</span><span class="sys-status"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>In use</span></div>
-    <h3>Output validation and the versioned data playbook</h3>
-    <div class="case-foot"><button type="button" class="case-toggle" data-open="Read the system" aria-expanded="true" aria-controls="sys-01-body" hidden><span class="case-toggle-label">Read the system</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
-    <div class="case-body" id="sys-01-body">
-      <p>The protocol makes two checks: that a workflow <b>agrees with a verified answer key</b> before it goes live, and that <b>every output meets the written checkpoint rules</b> before it enters a deliverable. <b>I sign off at both checkpoints.</b> The rules, metric definitions and delivery decisions live in one versioned playbook a colleague can run from.</p>
-      <p class="score-open"><a href="casefiles.html#case-01"><svg class="ic" aria-hidden="true"><use href="#ic-flask"/></svg>See the protocol</a><span>drawn step by step in CASE-01</span></p>
-    </div>
-  </div>
-  <div class="sys fold" data-fold-below="860">
-    <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-flask"/></svg></span>
-    <div class="sys-head"><span class="sys-id">SYS-02 / GenAI delivery workflows</span><span class="sys-status"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>In use</span></div>
-    <h3>Three recurring outputs, one structure every run</h3>
-    <div class="case-foot"><button type="button" class="case-toggle" data-open="Read the system" aria-expanded="true" aria-controls="sys-02-body" hidden><span class="case-toggle-label">Read the system</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
-    <div class="case-body" id="sys-02-body">
-      <p>Three outputs recur: <b>meeting notes turned into summaries and action lists</b>, <b>decks built to one template</b>, and <b>a recurring data expansion cycle</b>. Each keeps the <b>same structure every run, tested on a five-case rehearsal across Claude, ChatGPT and Gemini</b>, and a person reviews every output before it leaves.</p>
-      <p class="score-open"><a href="casefiles.html#case-01"><svg class="ic" aria-hidden="true"><use href="#ic-flask"/></svg>See one run</a><a href="scorecard.html"><svg class="ic" aria-hidden="true"><use href="#ic-grid"/></svg>Scorecard</a><a href="clarity.html"><svg class="ic" aria-hidden="true"><use href="#ic-compass"/></svg>Clarity</a></p>
-    </div>
-  </div>
-  <div class="sys fold" data-fold-below="860">
-    <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-box"/></svg></span>
-    <div class="sys-head"><span class="sys-id">SYS-03 / Packaged AI assistants</span><span class="sys-status"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>In use</span></div>
-    <h3>Modular assistants with executable documentation</h3>
-    <div class="case-foot"><button type="button" class="case-toggle" data-open="Read the system" aria-expanded="true" aria-controls="sys-03-body" hidden><span class="case-toggle-label">Read the system</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
-    <div class="case-body" id="sys-03-body">
-      <p>Recurring workflows packaged as assistants (a guide, reference documents and scripts), so the same process runs the same way whoever runs it. The public builds carry their record: <b>34 tools across four tool servers</b>, and <b>10 assistants tested against answers written first</b>.</p>
-      <p class="score-open"><a href="aiwork.html"><svg class="ic" aria-hidden="true"><use href="#ic-cpu"/></svg>AI Work</a><a href="built.html"><svg class="ic" aria-hidden="true"><use href="#ic-wrench"/></svg>Built</a><a target="_blank" href="https://data-answers.vercel.app" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-message"/></svg>Try one live</a></p>
-    </div>
-  </div>
-  <div class="sys fold" data-fold-below="860">
-    <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-funnel"/></svg></span>
-    <div class="sys-head"><span class="sys-id">SYS-04 / Data quality pipeline</span><span class="sys-status"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>Handed over</span></div>
-    <h3>Validated data expansion for a CRM</h3>
-    <div class="case-foot"><button type="button" class="case-toggle" data-open="Read the system" aria-expanded="true" aria-controls="sys-04-body" hidden><span class="case-toggle-label">Read the system</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
-    <div class="case-body" id="sys-04-body">
-      <p>A staged pipeline for growing a contact database: the source export, scope and duplicates, email validation in a separate tool, results merged, then a CRM-ready file with a status on every record. <b>Every round runs the same steps and checks</b>, with a stop for the count at each stage, and <b>every record is logged in a quality ledger</b>.</p>
-      <div>
-      <p class="score-open"><a href="casefiles.html#case-02"><svg class="ic" aria-hidden="true"><use href="#ic-funnel"/></svg>See the workflow</a><span>drawn step by step in CASE-02</span></p>
-      <p class="score-open"><a href="aiwork.html#work-06"><svg class="ic" aria-hidden="true"><use href="#ic-cpu"/></svg>Open the build</a><span>a synthetic twin, tested, in WORK-06</span></p>
-      </div>
-    </div>
-  </div>
-  <div class="sys fold" data-fold-below="860">
-    <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span>
-    <div class="sys-head"><span class="sys-id">SYS-05 / Reporting pipeline</span><span class="sys-status"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>Handed over</span></div>
-    <h3>Multi-source reporting pipeline, single source of truth</h3>
-    <div class="case-foot"><button type="button" class="case-toggle" data-open="Read the system" aria-expanded="true" aria-controls="sys-05-body" hidden><span class="case-toggle-label">Read the system</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
-    <div class="case-body" id="sys-05-body">
-      <p>Exports from several platforms (CRM and paid channels) are <b>consolidated by one refreshable query into one report</b>: every file read, names and formats standardised, the written cleaning rules applied, and the row counts reconciled before the report refreshes. <b>Every transformation rule is documented and inspectable.</b></p>
-      <p class="score-open"><a href="casefiles.html#case-03"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg>See the workflow</a><span>drawn step by step in CASE-03</span></p>
-    </div>
-  </div>
-</section>
-
-<section id="stack" class="fold" data-fold-below="860">
-  <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-briefcase"/></svg></span>Stack</h2>
-  <p class="fold-note">Generative AI, data, building and shipping, BI and reporting, and the platforms I work in.</p>
-  <div class="case-foot"><button type="button" class="case-toggle" data-open="Show the stack" aria-expanded="true" aria-controls="stack-body" hidden><span class="case-toggle-label">Show the stack</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
-  <div class="case-body" id="stack-body">
-  <div class="panel stack">
-  <div class="stack-group"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-cpu"/></svg></span><span class="label">Generative AI</span><div class="items">Claude (Projects, packaged Skills, Claude Code, Claude API), ChatGPT (custom GPTs), Gemini, Microsoft Copilot Studio, tool servers the model calls, blind test harnesses with answers written first, evals in CI, prompt libraries, output validation, AI workflow documentation</div></div>
-  <div class="stack-group"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-database"/></svg></span><span class="label">Data</span><div class="items">Power Query, Python (Pandas, NumPy, openpyxl), data modelling (star schema), SQL (DuckDB, BigQuery, T-SQL)</div></div>
-  <div class="stack-group"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-code"/></svg></span><span class="label">Building &amp; shipping</span><div class="items">JavaScript (Node.js, Next.js), Python (pytest), GitHub Actions, Vercel, Supabase, Upstash Redis, Google Drive API, DuckDB</div></div>
-  <div class="stack-group"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span><span class="label">BI &amp; Reporting</span><div class="items">Power BI, Tableau, Looker Studio, Excel</div></div>
-  <div class="stack-group"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-grid"/></svg></span><span class="label">Platforms</span><div class="items">Salesforce, HubSpot, GA4, ZoomInfo, D&amp;B Hoovers</div></div>
-  </div>
-  </div>
-</section>
-
-<section id="certs" class="fold" data-fold-below="860">
-  <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-award"/></svg></span>Certifications &amp; training</h2>
-  <p class="fold-note">Anthropic Academy, the Google AI Professional Certificate, and four more on data and databases.</p>
-  <div class="case-foot"><button type="button" class="case-toggle" data-open="Show all six" aria-expanded="true" aria-controls="certs-body" hidden><span class="case-toggle-label">Show all six</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
-  <div class="case-body" id="certs-body">
-  <ul class="certs">
-    <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Anthropic Academy: Claude 101, AI Fluency, Claude Platform 101, Claude Code</span><span class="year">2026</span></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Google AI Professional Certificate (7 courses), Google</span><span class="year">2026</span></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>BigQuery for Data Analysts (BQ4DA) Training Program</span><span class="year">2026</span></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Querying Data with Transact-SQL, Microsoft</span><span class="year"></span></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Relational Databases &amp; SQL, Stanford Online</span><span class="year"></span></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>SQL and Python tracks, DataCamp</span><span class="year"></span></li>
-  </ul>
-  </div>
-</section>
+<div class="wrap">
+<!--NEXT-->
+<nav class="next-seam" aria-label="Next along the seam"><a href="aiwork.html"><svg viewBox="0 0 120 72" aria-hidden="true"><defs><linearGradient id="next-a" gradientUnits="userSpaceOnUse" x1="4.0" y1="68.0" x2="41.5" y2="58.2"><stop offset="0" stop-color="#E2A93B" stop-opacity="0"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0.791"/></linearGradient><linearGradient id="next-b" gradientUnits="userSpaceOnUse" x1="39.4" y1="59.3" x2="114.0" y2="8.0"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.786"/><stop offset="1" stop-color="#E2A93B" stop-opacity="1"/></linearGradient><radialGradient id="next-h"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.35"/><stop offset="0.3" stop-color="#E2A93B" stop-opacity="0.24"/><stop offset="0.62" stop-color="#E2A93B" stop-opacity="0.1"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0"/></radialGradient></defs><path fill="url(#next-a)" d="M4.0 68.0 L7.0 67.8 L9.9 67.5 L12.7 67.3 L15.4 66.9 L18.1 66.6 L20.8 66.1 L23.3 65.6 L25.9 65.1 L28.3 64.5 L30.8 63.8 L33.1 63.0 L35.4 62.2 L37.7 61.3 L39.9 60.4 L42.0 59.3 L41.0 57.2 L38.9 58.2 L36.8 59.2 L34.6 60.2 L32.4 61.1 L30.1 62.0 L27.8 62.9 L25.5 63.7 L23.0 64.5 L20.5 65.2 L18.0 65.8 L15.3 66.4 L12.6 67.0 L9.8 67.4 L7.0 67.7 L4.0 68.0 Z"/><path fill="url(#next-b)" d="M39.9 60.4 L42.0 59.3 L44.1 58.2 L46.2 57.1 L48.2 55.9 L50.2 54.7 L52.2 53.4 L54.2 52.1 L56.1 50.8 L58.0 49.4 L59.8 48.0 L61.7 46.6 L63.5 45.1 L65.4 43.6 L67.2 42.1 L69.0 40.5 L70.8 38.9 L72.6 37.3 L74.3 35.7 L76.0 34.2 L77.7 32.7 L79.3 31.3 L80.9 29.8 L82.5 28.4 L84.1 27.1 L85.6 25.8 L87.1 24.5 L88.5 23.2 L90.0 22.0 L91.4 20.9 L92.8 19.8 L94.2 18.7 L95.6 17.7 L97.0 16.7 L98.3 15.8 L99.6 15.0 L101.0 14.1 L102.3 13.4 L103.6 12.7 L104.9 12.0 L106.2 11.5 L107.6 10.9 L108.9 10.5 L110.2 10.0 L111.5 9.7 L112.8 9.4 L114.2 9.2 L113.8 6.8 L112.4 7.1 L110.9 7.4 L109.5 7.7 L108.1 8.2 L106.7 8.7 L105.3 9.2 L103.9 9.9 L102.5 10.6 L101.1 11.3 L99.8 12.1 L98.4 12.9 L97.0 13.8 L95.6 14.8 L94.2 15.8 L92.8 16.8 L91.4 17.9 L89.9 19.0 L88.5 20.2 L87.0 21.4 L85.5 22.6 L84.0 23.9 L82.5 25.3 L80.9 26.6 L79.3 28.0 L77.7 29.5 L76.1 30.9 L74.4 32.4 L72.7 34.0 L71.0 35.5 L69.2 37.1 L67.4 38.7 L65.6 40.2 L63.8 41.8 L62.0 43.2 L60.2 44.7 L58.4 46.1 L56.5 47.5 L54.7 48.9 L52.8 50.2 L50.9 51.4 L49.0 52.7 L47.0 53.9 L45.0 55.0 L43.0 56.1 L41.0 57.2 L38.9 58.2 Z"/><g class="seam-light"><circle class="seam-halo" cx="114.0" cy="8.0" r="21.0" fill="url(#next-h)"/><circle class="seam-dot" cx="114.0" cy="8.0" r="3.00"/></g></svg><span class="next-k">Next along the seam</span><span class="next-name">AI Work</span><span class="next-line">Ten AI systems, each with its test record</span></a></nav>
+<!--/NEXT-->
 
 <footer>
   <div class="end">
@@ -349,9 +299,11 @@
     </ul>
   </div>
 </footer>
-
 </div>
+</main>
 <script data-goatcounter="https://mjazzly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="site.js?v=20261109"></script>
+<script src="night.js?v=20261130q"></script>
+<script src="home.js?v=20261201b"></script>
 </body>
 </html>

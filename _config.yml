@@ -1,0 +1,6 @@
+# GitHub Pages builds this site with Jekyll. These files are for working on the site, never for a reader:
+# they stay out of what is published at mjazzly.github.io. (1 Dec 2026)
+exclude:
+  - CLAUDE.md
+  - README-CLAUDE-CODE.md
+  - scripts

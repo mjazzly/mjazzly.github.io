@@ -184,7 +184,7 @@ DIAGRAMS["case-01"] = dict(
 DIAGRAMS["case-02"] = dict(
     alt="Six stages from the export to the delivery pack; the assistant stops at every stage for the count to be confirmed, and the validation tool checks the emails outside the model",
     steps=["Export in", "Scope", "Emails out", "Verdicts in", "CRM format", "Delivery"],
-    lanes=["Me", "Claude with|the skill", "Validation|tool"],
+    lanes=["Me", "The assistant|with the skill", "Validation|tool"],
     nodes=[
         dict(at=(0, 0), lines=["drops the", "export in"]),
         dict(at=(1, 0), lines=["rows, columns", "and countries"], stop="count confirmed"),

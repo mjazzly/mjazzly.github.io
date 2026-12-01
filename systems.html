@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-sky="craft">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120"><link rel="stylesheet" href="night.css?v=20261201n"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0F2436">
+<title>Systems | Megat Jazly</title>
+<meta name="description" content="The systems behind Megat Jazly&#x27;s work: what each does, the principles they run on, the stack and the certifications."><meta property="og:type" content="website"><meta property="og:site_name" content="Megat Jazly"><meta property="og:title" content="Systems | Megat Jazly"><meta property="og:description" content="The systems behind Megat Jazly&#x27;s work: what each does, the principles they run on, the stack and the certifications."><meta property="og:url" content="https://mjazzly.github.io/systems.html"><meta property="og:image" content="https://mjazzly.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script src="sky.js?v=20261201d"></script>
+</head>
+<body>
+<!--ICONS-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="ic-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0115 5v2"/><path d="M3 12h18"/></symbol>
+<symbol id="ic-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+<symbol id="ic-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10 4l-2 16M16 4l-2 16"/></symbol>
+<symbol id="ic-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="ic-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 00-1 1v16a1 1 0 001 1h10a1 1 0 001-1V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></symbol>
+<symbol id="ic-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></symbol>
+<symbol id="ic-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a1.5 1.5 0 001.3 2.2h11.4A1.5 1.5 0 0019 18l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+<symbol id="ic-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></symbol>
+<symbol id="ic-funnel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></symbol>
+<symbol id="ic-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-9"/></symbol>
+<symbol id="ic-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 10h4v4h-4z"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M7 4v3M17 4v3M7 17v3M17 17v3"/></symbol>
+<symbol id="ic-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+<symbol id="ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="ic-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></symbol>
+<symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+<symbol id="ic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="ic-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a2 2 0 014 0v1h3a1 1 0 011 1v3h1a2 2 0 010 4h-1v3a1 1 0 01-1 1h-3v1a2 2 0 01-4 0v-1H7a1 1 0 01-1-1v-3H5a2 2 0 010-4h1V6a1 1 0 011-1h3z"/></symbol>
+<symbol id="ic-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a1 1 0 011-1h5l2 2h9a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1z"/></symbol>
+<symbol id="ic-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5a5 5 0 00-5.5 6.8L4 16.3V20h3.7l5-5a5 5 0 006.8-5.5l-3 3-3-3z"/></symbol>
+<symbol id="ic-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="ic-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="12" height="16" rx="1.5"/><path d="M9 5a1.5 1.5 0 013 0h0a1.5 1.5 0 013 0"/><path d="M9 14l2 2 4-4"/></symbol>
+<symbol id="ic-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H9l-5 4z"/></symbol>
+<symbol id="ic-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
+<symbol id="ic-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></symbol>
+<symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></symbol>
+<symbol id="ic-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6a1.5 1.5 0 013 0v6M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v8a6 6 0 01-6 6h-1a6 6 0 01-5.4-3.4L3.3 12a1.5 1.5 0 012.5-1.6L8 13"/></symbol>
+<symbol id="ic-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+<symbol id="ic-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M9 10v9M15 10v9"/></symbol>
+<symbol id="ic-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 002 2 2 2 0 010 4 2 2 0 00-2 2v2h16v-2a2 2 0 01-2-2 2 2 0 010-4 2 2 0 002-2V6H4z"/><path d="M12 6v12"/></symbol>
+<symbol id="ic-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M8 13a5 5 0 118 0c-1 1-1.5 2-1.5 3h-5c0-1-.5-2-1.5-3z"/></symbol>
+<symbol id="ic-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M4 7l1 1 2-2M4 12l1 1 2-2M4 17l1 1 2-2"/></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h5v17H6a2 2 0 01-2-2z"/><path d="M20 5a2 2 0 00-2-2h-5v17h5a2 2 0 002-2z"/></symbol>
+<symbol id="ic-stairs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4V8h4"/></symbol>
+<symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></symbol>
+<symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M21.5 20c0-3-2-4.8-4.5-5.3"/></symbol>
+<symbol id="ic-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></symbol>
+<symbol id="ic-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></symbol>
+<symbol id="ic-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 10c0-3.5 2.5-5.5 6.5-5.5 0 3.5-2.5 5.5-6.5 5.5z"/></symbol>
+<symbol id="ic-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l3 3-3 3"/><path d="M20 6H8a4 4 0 00-4 4v1"/><path d="M7 21l-3-3 3-3"/><path d="M4 18h12a4 4 0 004-4v-1"/></symbol>
+<symbol id="ic-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4a1 1 0 011-1h10a1 1 0 011 1v17l-6-4-6 4z"/></symbol>
+<symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></symbol>
+<symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="ic-frame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+<symbol id="ic-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 3.5a1.5 1.5 0 013 0V9l7 4v2l-7-2v4.5l2 1.5v1.5L12 19.5 8.5 20.5V19l2-1.5V13l-7 2v-2l7-4z"/></symbol>
+<symbol id="ic-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+<symbol id="ic-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16 4.5a2.1 2.1 0 013 3L8 18.5z"/><path d="M14.5 6l3.5 3.5"/></symbol>
+<symbol id="ic-unstack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10.5l8 3.75-8 3.75-8-3.75z"/><path d="M4 18l8 3.75 8-3.75"/><path d="M12 2.5l7.5 3.25-7.5 3.25-7.5-3.25z" transform="rotate(-8 12 5.75)"/></symbol>
+<symbol id="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0"/><path d="M12 17.5V21M9 21h6"/></symbol>
+</svg>
+<!--/ICONS-->
+<header class="arrival" data-seam="systems">
+  <canvas class="arrival-field" aria-hidden="true"></canvas>
+  <svg class="arrival-seam" aria-hidden="true"></svg>
+<nav class="top" aria-label="Site"><a class="skip" href="#main">Skip to the content</a><div class="wrap">
+  <a class="brand" href="index.html"><span class="seam silver" aria-hidden="true"></span><span class="brand-name">Megat Jazly</span><span class="seam" aria-hidden="true"></span></a>
+  <div class="shelves">
+    <details class="shelf active" data-shelf="craft">
+      <summary aria-controls="menu-craft">Craft<svg class="ic chev" aria-hidden="true"><use href="#ic-chevron"/></svg></summary>
+      <div class="menu" id="menu-craft"><div class="wrap"><div class="menu-card">
+        <div class="menu-head"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-wrench"/></svg></span><span><b>Craft</b><span class="menu-line">What I have made, and the test record behind each piece</span></span></div>
+        <div class="menu-items">
+          <a class="go" href="aiwork.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-cpu"/></svg></span><span><b>AI Work</b><span class="go-line">Ten AI systems, each with its test record</span></span></a>
+          <a class="go" href="dashboards.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span><span><b>Dashboards</b><span class="go-line">Two dashboards, two decisions, every number checked</span></span></a>
+          <a class="go" href="casefiles.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-folder"/></svg></span><span><b>Case Files</b><span class="go-line">Four cases from delivery work, told end to end</span></span></a>
+          <a class="go" href="built.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-puzzle"/></svg></span><span><b>Built</b><span class="go-line">Everything built with Claude, from prompt to app</span></span></a>
+          <a class="go" href="systems.html" aria-current="page"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
+        </div>
+      </div></div></div>
+    </details>
+    <details class="shelf" data-shelf="compass">
+      <summary aria-controls="menu-compass">Compass<svg class="ic chev" aria-hidden="true"><use href="#ic-chevron"/></svg></summary>
+      <div class="menu" id="menu-compass"><div class="wrap"><div class="menu-card">
+        <div class="menu-head"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-compass"/></svg></span><span><b>Compass</b><span class="menu-line">How I think, decide and work</span></span></div>
+        <div class="menu-items">
+          <a class="go" href="operator.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-user"/></svg></span><span><b>Operator</b><span class="go-line">How I work, read through three assessments</span></span></a>
+          <a class="go" href="models.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-repeat"/></svg></span><span><b>Models</b><span class="go-line">The five models I build by</span></span></a>
+          <a class="go" href="clarity.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-zap"/></svg></span><span><b>Clarity</b><span class="go-line">Four short games on working with AI</span></span></a>
+          <a class="go" href="frames.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-frame"/></svg></span><span><b>Frames</b><span class="go-line">Four frameworks for AI at work</span></span></a>
+          <a class="go" href="deconstruct.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-unstack"/></svg></span><span><b>Deconstruct</b><span class="go-line">Three outputs taken apart, one question at a time</span></span></a>
+        </div>
+      </div></div></div>
+    </details>
+    <details class="shelf" data-shelf="bookshelf">
+      <summary aria-controls="menu-bookshelf">Bookshelf<svg class="ic chev" aria-hidden="true"><use href="#ic-chevron"/></svg></summary>
+      <div class="menu" id="menu-bookshelf"><div class="wrap"><div class="menu-card">
+        <div class="menu-head"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg></span><span><b>Bookshelf</b><span class="menu-line">Ideas I keep, from other people and my own</span></span></div>
+        <div class="menu-items">
+          <a class="go" href="knowledge.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-bookmark"/></svg></span><span><b>Knowledge</b><span class="go-line">Ideas worth keeping, learned from other people</span></span></a>
+          <a class="go" href="chapters.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-sprout"/></svg></span><span><b>Chapters</b><span class="go-line">Lessons from the road, in my own words</span></span></a>
+        </div>
+      </div></div></div>
+    </details>
+  </div>
+</div></nav>
+  <div class="wrap arrival-in" id="main" tabindex="-1">
+    <p class="kicker"><i></i>Craft · Systems</p>
+    <h1>Systems <em>behind the work</em></h1>
+    <p class="arrival-line">I answer business questions with data, then turn the recurring parts into documented, validated systems for clients across the US, APAC and EMEA.</p>
+    <ul class="thread-knots" aria-label="Threads through this page">
+      <li><a href="index.html#thread-sys">Thinking in systems</a></li>
+      <li><a href="index.html#thread-chaos">Introduce chaos</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="systems">
+  <div class="sys fold" data-fold-below="860">
+    <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg></span>
+    <div class="sys-head"><span class="sys-id">SYS-01 / Validation protocol and data playbook</span><span class="sys-status"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>In use</span></div>
+    <h3>Output validation and the versioned data playbook</h3>
+    <div class="case-foot"><button type="button" class="case-toggle" data-open="Read the system" aria-expanded="true" aria-controls="sys-01-body" hidden><span class="case-toggle-label">Read the system</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
+    <div class="case-body" id="sys-01-body">
+      <p>The protocol makes two checks: that a workflow <b>agrees with a verified answer key</b> before it goes live, and that <b>every output meets the written checkpoint rules</b> before it enters a deliverable. <b>I sign off at both checkpoints.</b> The rules, metric definitions and delivery decisions live in one versioned playbook a colleague can run from.</p>
+      <p class="score-open"><a href="casefiles.html#case-01"><svg class="ic" aria-hidden="true"><use href="#ic-flask"/></svg>See the protocol</a><span>drawn step by step in CASE-01</span></p>
+    </div>
+  </div>
+  <div class="sys fold" data-fold-below="860">
+    <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-flask"/></svg></span>
+    <div class="sys-head"><span class="sys-id">SYS-02 / GenAI delivery workflows</span><span class="sys-status"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>In use</span></div>
+    <h3>Three recurring outputs, one structure every run</h3>
+    <div class="case-foot"><button type="button" class="case-toggle" data-open="Read the system" aria-expanded="true" aria-controls="sys-02-body" hidden><span class="case-toggle-label">Read the system</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
+    <div class="case-body" id="sys-02-body">
+      <p>Three outputs recur: <b>meeting notes turned into summaries and action lists</b>, <b>decks built to one template</b>, and <b>a recurring data expansion cycle</b>. Each keeps the <b>same structure every run, tested on a five-case rehearsal across three AI assistants</b>, and a person reviews every output before it leaves.</p>
+      <p class="score-open"><a href="casefiles.html#case-01"><svg class="ic" aria-hidden="true"><use href="#ic-flask"/></svg>See one run</a><a href="scorecard.html"><svg class="ic" aria-hidden="true"><use href="#ic-grid"/></svg>Scorecard</a><a href="clarity.html"><svg class="ic" aria-hidden="true"><use href="#ic-compass"/></svg>Clarity</a></p>
+    </div>
+  </div>
+  <div class="sys fold" data-fold-below="860">
+    <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-box"/></svg></span>
+    <div class="sys-head"><span class="sys-id">SYS-03 / Packaged AI assistants</span><span class="sys-status"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>In use</span></div>
+    <h3>Modular assistants with executable documentation</h3>
+    <div class="case-foot"><button type="button" class="case-toggle" data-open="Read the system" aria-expanded="true" aria-controls="sys-03-body" hidden><span class="case-toggle-label">Read the system</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
+    <div class="case-body" id="sys-03-body">
+      <p>Recurring workflows packaged as assistants (a guide, reference documents and scripts), so the same process runs the same way whoever runs it. The public builds carry their record: <b>34 tools across four tool servers</b>, and <b>10 assistants tested against answers written first</b>.</p>
+      <p class="score-open"><a href="aiwork.html"><svg class="ic" aria-hidden="true"><use href="#ic-cpu"/></svg>AI Work</a><a href="built.html"><svg class="ic" aria-hidden="true"><use href="#ic-wrench"/></svg>Built</a><a target="_blank" href="https://data-answers.vercel.app" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-message"/></svg>Try one live</a></p>
+    </div>
+  </div>
+  <div class="sys fold" data-fold-below="860">
+    <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-funnel"/></svg></span>
+    <div class="sys-head"><span class="sys-id">SYS-04 / Data quality pipeline</span><span class="sys-status"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>Handed over</span></div>
+    <h3>Validated data expansion for a CRM</h3>
+    <div class="case-foot"><button type="button" class="case-toggle" data-open="Read the system" aria-expanded="true" aria-controls="sys-04-body" hidden><span class="case-toggle-label">Read the system</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
+    <div class="case-body" id="sys-04-body">
+      <p>A staged pipeline for growing a contact database: the source export, scope and duplicates, email validation in a separate tool, results merged, then a CRM-ready file with a status on every record. <b>Every round runs the same steps and checks</b>, with a stop for the count at each stage, and <b>every record is logged in a quality ledger</b>.</p>
+      <div>
+      <p class="score-open"><a href="casefiles.html#case-02"><svg class="ic" aria-hidden="true"><use href="#ic-funnel"/></svg>See the workflow</a><span>drawn step by step in CASE-02</span></p>
+      <p class="score-open"><a href="aiwork.html#work-06"><svg class="ic" aria-hidden="true"><use href="#ic-cpu"/></svg>Open the build</a><span>a synthetic twin, tested, in WORK-06</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="sys fold" data-fold-below="860">
+    <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span>
+    <div class="sys-head"><span class="sys-id">SYS-05 / Reporting pipeline</span><span class="sys-status"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>Handed over</span></div>
+    <h3>Multi-source reporting pipeline, single source of truth</h3>
+    <div class="case-foot"><button type="button" class="case-toggle" data-open="Read the system" aria-expanded="true" aria-controls="sys-05-body" hidden><span class="case-toggle-label">Read the system</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
+    <div class="case-body" id="sys-05-body">
+      <p>Exports from several platforms (CRM and paid channels) are <b>consolidated by one refreshable query into one report</b>: every file read, names and formats standardised, the written cleaning rules applied, and the row counts reconciled before the report refreshes. <b>Every transformation rule is documented and inspectable.</b></p>
+      <p class="score-open"><a href="casefiles.html#case-03"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg>See the workflow</a><span>drawn step by step in CASE-03</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg></span>Operating principles</h2>
+  <div class="principles">
+    <div class="principle">
+      <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-compass"/></svg></span>
+      <h3>Foundations first, then automate</h3>
+      <p>Automation built on an unexamined process just makes mistakes faster. I map the workflow, fix the data quality, then build the system.</p>
+    </div>
+    <div class="principle">
+      <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg></span>
+      <h3>Validate before deployment</h3>
+      <p>Every number and every AI-assisted output passes verified checkpoints before it reaches a stakeholder. Speed is only useful when the answer is right.</p>
+    </div>
+    <div class="principle">
+      <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-file"/></svg></span>
+      <h3>Document so it survives handover</h3>
+      <p>A system that lives in one person's head is a liability. Everything I build ships with versioned guides a colleague can run without me.</p>
+    </div>
+  </div>
+</section>
+
+<section id="stack" class="fold" data-fold-below="860">
+  <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-briefcase"/></svg></span>Stack</h2>
+  <p class="fold-note">Generative AI, data, building and shipping, BI and reporting, and the platforms I work in.</p>
+  <div class="case-foot"><button type="button" class="case-toggle" data-open="Show the stack" aria-expanded="true" aria-controls="stack-body" hidden><span class="case-toggle-label">Show the stack</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
+  <div class="case-body" id="stack-body">
+  <div class="panel stack">
+  <div class="stack-group"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-cpu"/></svg></span><span class="label">Generative AI</span><div class="items">Claude (Projects, packaged Skills, Claude Code, Claude API), ChatGPT (custom GPTs), Gemini, Microsoft Copilot Studio, tool servers the model calls, blind test harnesses with answers written first, evals in CI, prompt libraries, output validation, AI workflow documentation</div></div>
+  <div class="stack-group"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-database"/></svg></span><span class="label">Data</span><div class="items">Power Query, Python (Pandas, NumPy, openpyxl), data modelling (star schema), SQL (DuckDB, BigQuery, T-SQL)</div></div>
+  <div class="stack-group"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-code"/></svg></span><span class="label">Building &amp; shipping</span><div class="items">JavaScript (Node.js, Next.js), Python (pytest), GitHub Actions, Vercel, Supabase, Upstash Redis, Google Drive API, DuckDB</div></div>
+  <div class="stack-group"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span><span class="label">BI &amp; Reporting</span><div class="items">Power BI, Tableau, Looker Studio, Excel</div></div>
+  <div class="stack-group"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-grid"/></svg></span><span class="label">Platforms</span><div class="items">Salesforce, HubSpot, GA4, ZoomInfo, D&amp;B Hoovers</div></div>
+  </div>
+  </div>
+</section>
+
+<section id="certs" class="fold" data-fold-below="860">
+  <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-award"/></svg></span>Certifications &amp; training</h2>
+  <p class="fold-note">Anthropic Academy, the Google AI Professional Certificate, and four more on data and databases.</p>
+  <div class="case-foot"><button type="button" class="case-toggle" data-open="Show all six" aria-expanded="true" aria-controls="certs-body" hidden><span class="case-toggle-label">Show all six</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
+  <div class="case-body" id="certs-body">
+  <ul class="certs">
+    <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Anthropic Academy: Claude 101, AI Fluency, Claude Platform 101, Claude Code</span><span class="year">2026</span></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Google AI Professional Certificate (7 courses), Google</span><span class="year">2026</span></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>BigQuery for Data Analysts (BQ4DA) Training Program</span><span class="year">2026</span></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Querying Data with Transact-SQL, Microsoft</span><span class="year"></span></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>Relational Databases &amp; SQL, Stanford Online</span><span class="year"></span></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg><span>SQL and Python tracks, DataCamp</span><span class="year"></span></li>
+  </ul>
+  </div>
+</section>
+
+<!--NEXT-->
+<nav class="next-seam" data-next-sky="compass" aria-label="Next along the seam"><a href="frames.html"><svg viewBox="0 0 120 72" aria-hidden="true"><defs><linearGradient id="next-a" gradientUnits="userSpaceOnUse" x1="4.0" y1="68.0" x2="41.5" y2="58.2"><stop offset="0" stop-color="#E2A93B" stop-opacity="0"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0.791"/></linearGradient><linearGradient id="next-b" gradientUnits="userSpaceOnUse" x1="39.4" y1="59.3" x2="114.0" y2="8.0"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.786"/><stop offset="1" stop-color="#E2A93B" stop-opacity="1"/></linearGradient><radialGradient id="next-h"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.35"/><stop offset="0.3" stop-color="#E2A93B" stop-opacity="0.24"/><stop offset="0.62" stop-color="#E2A93B" stop-opacity="0.1"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0"/></radialGradient></defs><path fill="url(#next-a)" d="M4.0 68.0 L7.0 67.8 L9.9 67.5 L12.7 67.3 L15.4 66.9 L18.1 66.6 L20.8 66.1 L23.3 65.6 L25.9 65.1 L28.3 64.5 L30.8 63.8 L33.1 63.0 L35.4 62.2 L37.7 61.3 L39.9 60.4 L42.0 59.3 L41.0 57.2 L38.9 58.2 L36.8 59.2 L34.6 60.2 L32.4 61.1 L30.1 62.0 L27.8 62.9 L25.5 63.7 L23.0 64.5 L20.5 65.2 L18.0 65.8 L15.3 66.4 L12.6 67.0 L9.8 67.4 L7.0 67.7 L4.0 68.0 Z"/><path fill="url(#next-b)" d="M39.9 60.4 L42.0 59.3 L44.1 58.2 L46.2 57.1 L48.2 55.9 L50.2 54.7 L52.2 53.4 L54.2 52.1 L56.1 50.8 L58.0 49.4 L59.8 48.0 L61.7 46.6 L63.5 45.1 L65.4 43.6 L67.2 42.1 L69.0 40.5 L70.8 38.9 L72.6 37.3 L74.3 35.7 L76.0 34.2 L77.7 32.7 L79.3 31.3 L80.9 29.8 L82.5 28.4 L84.1 27.1 L85.6 25.8 L87.1 24.5 L88.5 23.2 L90.0 22.0 L91.4 20.9 L92.8 19.8 L94.2 18.7 L95.6 17.7 L97.0 16.7 L98.3 15.8 L99.6 15.0 L101.0 14.1 L102.3 13.4 L103.6 12.7 L104.9 12.0 L106.2 11.5 L107.6 10.9 L108.9 10.5 L110.2 10.0 L111.5 9.7 L112.8 9.4 L114.2 9.2 L113.8 6.8 L112.4 7.1 L110.9 7.4 L109.5 7.7 L108.1 8.2 L106.7 8.7 L105.3 9.2 L103.9 9.9 L102.5 10.6 L101.1 11.3 L99.8 12.1 L98.4 12.9 L97.0 13.8 L95.6 14.8 L94.2 15.8 L92.8 16.8 L91.4 17.9 L89.9 19.0 L88.5 20.2 L87.0 21.4 L85.5 22.6 L84.0 23.9 L82.5 25.3 L80.9 26.6 L79.3 28.0 L77.7 29.5 L76.1 30.9 L74.4 32.4 L72.7 34.0 L71.0 35.5 L69.2 37.1 L67.4 38.7 L65.6 40.2 L63.8 41.8 L62.0 43.2 L60.2 44.7 L58.4 46.1 L56.5 47.5 L54.7 48.9 L52.8 50.2 L50.9 51.4 L49.0 52.7 L47.0 53.9 L45.0 55.0 L43.0 56.1 L41.0 57.2 L38.9 58.2 Z"/><g class="seam-light"><circle class="seam-halo" cx="114.0" cy="8.0" r="21.0" fill="url(#next-h)"/><circle class="seam-dot" cx="114.0" cy="8.0" r="3.00"/></g></svg><span class="next-k">Next along the seam</span><span class="next-name">Frames</span><span class="next-line">Four frameworks for AI at work</span></a></nav>
+<!--/NEXT-->
+
+<footer>
+  <div class="end">
+    <p>Thanks for reading. Say hello anytime.</p>
+    <ul class="icon-links">
+      <li><a href="mailto:megatjazly@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a></li>
+      <li><a target="_blank" href="https://linkedin.com/in/megatjazly" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+      <li><a target="_blank" href="https://github.com/mjazzly" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
+    </ul>
+  </div>
+</footer>
+
+</main>
+<script data-goatcounter="https://mjazzly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="site.js?v=20261109"></script>
+<script src="night.js?v=20261130q"></script>
+</body>
+</html>

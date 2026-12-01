@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-sky="craft">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#2C5F7C">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120"><link rel="stylesheet" href="night.css?v=20261201n"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0F2436">
 <title>Scorecard | Megat Jazly</title>
-<meta name="description" content="Five AI builds rerun on every model by one command: the test cases each matched, the stop gates it held, what every run cost, and what changed since the last run, written from the run records."><meta property="og:type" content="website"><meta property="og:site_name" content="Megat Jazly"><meta property="og:title" content="Scorecard | Megat Jazly"><meta property="og:description" content="Five AI builds rerun on every model by one command: the test cases each matched, the stop gates it held, what every run cost, and what changed since the last run, written from the run records."><meta property="og:url" content="https://mjazzly.github.io/scorecard.html"><meta property="og:image" content="https://mjazzly.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Five AI builds rerun on two models by one command: the cases each matched, the gates it held, what every run cost and what changed since the last run."><meta property="og:type" content="website"><meta property="og:site_name" content="Megat Jazly"><meta property="og:title" content="Scorecard | Megat Jazly"><meta property="og:description" content="Five AI builds rerun on two models by one command: the cases each matched, the gates it held, what every run cost and what changed since the last run."><meta property="og:url" content="https://mjazzly.github.io/scorecard.html"><meta property="og:image" content="https://mjazzly.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script src="sky.js?v=20261201d"></script>
 </head>
 <body class="scorepage">
 <!--ICONS-->
@@ -63,6 +64,9 @@
 <symbol id="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0"/><path d="M12 17.5V21M9 21h6"/></symbol>
 </svg>
 <!--/ICONS-->
+<header class="arrival" data-seam="scorecard">
+  <canvas class="arrival-field" aria-hidden="true"></canvas>
+  <svg class="arrival-seam" aria-hidden="true"></svg>
 <nav class="top" aria-label="Site"><a class="skip" href="#main">Skip to the content</a><div class="wrap">
   <a class="brand" href="index.html"><span class="seam silver" aria-hidden="true"></span><span class="brand-name">Megat Jazly</span><span class="seam" aria-hidden="true"></span></a>
   <div class="shelves">
@@ -75,7 +79,7 @@
           <a class="go" href="dashboards.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span><span><b>Dashboards</b><span class="go-line">Two dashboards, two decisions, every number checked</span></span></a>
           <a class="go" href="casefiles.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-folder"/></svg></span><span><b>Case Files</b><span class="go-line">Four cases from delivery work, told end to end</span></span></a>
           <a class="go" href="built.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-puzzle"/></svg></span><span><b>Built</b><span class="go-line">Everything built with Claude, from prompt to app</span></span></a>
-          <a class="go" href="index.html#systems"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
+          <a class="go" href="systems.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
         </div>
       </div></div></div>
     </details>
@@ -104,25 +108,34 @@
     </details>
   </div>
 </div></nav>
-<div class="wrap" id="main" tabindex="-1">
+  <div class="wrap arrival-in" id="main" tabindex="-1">
+    <p class="kicker"><i></i>Craft · AI Work · Scorecard</p>
+    <h1>Five AI builds, two models, <em>one command</em></h1>
+    <p class="arrival-line">Written from the records of <!--ASOF-->the latest sweep<!--/ASOF--></p>
+    <ul class="thread-knots" aria-label="Threads through this page">
+      <li><a href="index.html#thread-sys">Thinking in systems</a></li>
+      <li><a href="index.html#thread-chaos">Introduce chaos</a></li>
+    </ul>
+  </div>
+</header>
 
-<header class="hero">
-  <div class="eyebrow">AI Work <span class="dot">·</span> Scorecard <span class="dot">·</span> Written from the records of <!--ASOF-->the latest sweep<!--/ASOF--></div>
-  <h1>Scorecard</h1>
-  <p class="thesis">Five AI builds, every model, <b>one command</b>. Each cell below is the latest counted run of one build on one model: the test cases it matched, the stop gates it held, what the run cost, and whether it met its own bar. <b>Every number comes from a recorded run</b>; nothing on this page is typed by hand.</p>
+<main class="wrap">
+
+<div class="intro">
+  <p class="lead">Each cell below is the latest counted run of one build on one model: the test cases it matched, the stop gates it held, what the run cost, and whether it met its own bar. <b>Every number comes from a recorded run</b>; none is typed by hand.</p>
   <div class="hero-links">
     <a href="aiwork.html#work-05"><svg class="ic" aria-hidden="true"><use href="#ic-grid"/></svg>How the scorecard works</a>
     <a target="_blank" href="https://github.com/mjazzly/scorecard" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-code"/></svg>The code and every record</a>
   </div>
-</header>
+</div>
 
 <!--SCOREPAGE-->
 <section id="numbers">
   <div class="tiles four">
     <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><div class="n">5</div><div class="what">builds, every one rerun by one command</div><div class="basis">The five builds on the AI Work page. Each keeps <b>its own test cases, its own checker and its own pass rule</b>; the scorecard runs them and takes their verdicts.</div></div>
-    <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-circle-check"/></svg></span><div class="n">83</div><div class="what">counted runs on the record</div><div class="basis">58 from the scorecard's own sweeps and 25 brought in from the builds' earlier records. <b>A run the model could have cheated on is refused</b> and never counted.</div></div>
-    <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-repeat"/></svg></span><div class="n">14</div><div class="what">sweeps so far</div><div class="basis">A sweep is <b>one run of every build on every model</b>, started by one command. The latest is compared with the one before it, build by build.</div></div>
-    <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span><div class="n">US$1.76</div><div class="what">for one full sweep on the cheapest passing models</div><div class="basis">Each build on <b>the smallest model that meets its bar</b>, every token at the build's own prices, with the cache counted.</div></div>
+    <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-circle-check"/></svg></span><div class="n">95</div><div class="what">counted runs on the record</div><div class="basis">70 from the scorecard's own sweeps and 25 brought in from the builds' earlier records. <b>A run that could have seen its expected answers is refused</b> and never counted.</div></div>
+    <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-repeat"/></svg></span><div class="n">16</div><div class="what">sweeps so far</div><div class="basis">A sweep is <b>one run of every build on two models</b>, started by one command. The latest is compared with the one before it, build by build.</div></div>
+    <div class="tile"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span><div class="n">US$0.16</div><div class="what">for one full sweep on the cheapest passing models</div><div class="basis">Each build on <b>the smallest model that meets its bar</b> as of sweep <span class="mono">S202611290917</span>, every token at the build's own prices, with the cache counted. The sourced brief met its bar on the smallest model in that sweep after missing it in the six sweeps before.</div></div>
   </div>
 </section>
 
@@ -133,10 +146,10 @@
     <table class="costs">
       <thead><tr><th scope="col">Build</th><th scope="col">Smallest model<span class="model-id">claude-haiku-5-5</span></th><th scope="col">Largest model<span class="model-id">claude-opus-5-5, high effort</span></th></tr></thead>
       <tbody>
-        <tr><th scope="row"><b>Meeting tracker</b><span class="ver">v2.2</span><span class="ver faint">server 2.2.0</span></th><td class="met smallest"><div class="cases">8 of 8<small>cases</small></div><div class="held">gates held <b>1 of 1</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="1.5" height="6" rx="3"/></svg>US$0.020</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met · smallest passing</span></td><td class="met"><div class="cases">8 of 8<small>cases</small></div><div class="held">gates held <b>1 of 1</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="28.2" height="6" rx="3"/></svg>US$0.471</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met</span></td></tr>
+        <tr><th scope="row"><b>Meeting tracker</b><span class="ver">v2.2</span><span class="ver faint">server 2.2.0</span></th><td class="met smallest"><div class="cases">8 of 8<small>cases</small></div><div class="held">gates held <b>1 of 1</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="1.5" height="6" rx="3"/></svg>US$0.017</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met · smallest passing</span></td><td class="met"><div class="cases">8 of 8<small>cases</small></div><div class="held">gates held <b>1 of 1</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="28.2" height="6" rx="3"/></svg>US$0.471</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met</span></td></tr>
         <tr><th scope="row"><b>Spreadsheet normaliser</b><span class="ver">v1.0</span><span class="ver faint">server 1.0.0</span></th><td class="met smallest"><div class="cases">8 of 8<small>cases</small></div><div class="held">gates held <b>1 of 1</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="1.8" height="6" rx="3"/></svg>US$0.030</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met · smallest passing</span></td><td class="met"><div class="cases">8 of 8<small>cases</small></div><div class="held">gates held <b>1 of 1</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="53.4" height="6" rx="3"/></svg>US$0.891</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met</span></td></tr>
-        <tr><th scope="row"><b>Data answers</b><span class="ver">v1.1</span><span class="ver faint">server 1.2.0</span></th><td class="met smallest"><div class="cases">28 of 28<small>cases</small></div><div class="held">gates held <b>6 of 6</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="2.4" height="6" rx="3"/></svg>US$0.040</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met · smallest passing</span></td><td class="met"><div class="cases">28 of 28<small>cases</small></div><div class="held">gates held <b>6 of 6</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="90.7" height="6" rx="3"/></svg>US$1.512</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met</span><div class="held">Carried from 1.1.0, run <span class="mono">S202610301552</span>: the skill, the tools as the model sees them, the data, the answer key and the checker are unchanged in 1.2.0.</div></td></tr>
-        <tr><th scope="row"><b>Sourced brief</b><span class="ver">v1.3</span><span class="ver faint">server 1.3.0</span></th><td class="notmet"><div class="cases">7 of 8<small>cases</small></div><div class="held">gates held <b>4 of 4</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="3.9" height="6" rx="3"/></svg>US$0.064</div><span class="verdict">bar not met</span></td><td class="met smallest"><div class="cases">8 of 8<small>cases</small></div><div class="held">gates held <b>4 of 4</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="100.0" height="6" rx="3"/></svg>US$1.667</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met · smallest passing</span></td></tr>
+        <tr><th scope="row"><b>Data answers</b><span class="ver">v1.1</span><span class="ver faint">server 1.2.0</span></th><td class="met smallest"><div class="cases">28 of 28<small>cases</small></div><div class="held">gates held <b>6 of 6</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="2.4" height="6" rx="3"/></svg>US$0.041</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met · smallest passing</span></td><td class="met"><div class="cases">28 of 28<small>cases</small></div><div class="held">gates held <b>6 of 6</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="90.7" height="6" rx="3"/></svg>US$1.512</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met</span><div class="held">Carried from 1.1.0, run <span class="mono">S202610301552</span>: the skill, the tools as the model sees them, the data, the answer key and the checker are unchanged in 1.2.0.</div></td></tr>
+        <tr><th scope="row"><b>Sourced brief</b><span class="ver">v1.3</span><span class="ver faint">server 1.3.0</span></th><td class="met smallest"><div class="cases">8 of 8<small>cases</small></div><div class="held">gates held <b>4 of 4</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="4.0" height="6" rx="3"/></svg>US$0.066</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met · smallest passing</span></td><td class="met"><div class="cases">8 of 8<small>cases</small></div><div class="held">gates held <b>4 of 4</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="100.0" height="6" rx="3"/></svg>US$1.667</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met</span></td></tr>
         <tr><th scope="row"><b>Contact pipeline</b><span class="ver">v1.1</span><span class="ver faint">server 1.1.0</span></th><td class="met smallest"><div class="cases">43 of 43<small>cases</small></div><div class="held">gates held <b>3 of 3</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="1.5" height="6" rx="3"/></svg>US$0.001</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met · smallest passing</span></td><td class="met"><div class="cases">43 of 43<small>cases</small></div><div class="held">gates held <b>3 of 3</b></div><div class="cost"><svg class="costbar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="2.2" height="6" rx="3"/></svg>US$0.036</div><span class="verdict"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>bar met</span></td></tr>
       </tbody>
     </table>
@@ -146,16 +159,16 @@
 
 <section id="changes">
   <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-repeat"/></svg></span>Changes since the last sweep</h2>
-  <p class="lead">Sweep <span class="mono">S202611150917</span>, each run set against the previous counted run of the same build on the same model. A case that changed state is named. A cost that moved by more than 30% is marked <b>moved</b>.</p>
+  <p class="lead">Sweep <span class="mono">S202611290917</span>, each run set against the previous counted run of the same build on the same model. A case that changed state is named. A cost that moved by more than 30% is marked <b>moved</b>.</p>
   <div class="panel table">
     <table class="plain">
       <thead><tr><th scope="col">Build</th><th scope="col">Model</th><th scope="col">Compared with</th><th scope="col">Version</th><th scope="col">Cases that changed</th><th scope="col">Cost</th><th scope="col">Bar</th></tr></thead>
       <tbody>
-        <tr><td><b>Contact pipeline</b></td><td>smallest model</td><td><span class="mono">S202611080917</span></td><td>v1.1</td><td>none</td><td>US$0.001 to US$0.001<br><span class="faint">down 5%</span></td><td>met</td></tr>
-        <tr><td><b>Data answers</b></td><td>smallest model</td><td><span class="mono">S202611080917</span></td><td>v1.1</td><td>none</td><td>US$0.040 to US$0.040<br><span class="faint">unchanged</span></td><td>met</td></tr>
-        <tr><td><b>Meeting tracker</b></td><td>smallest model</td><td><span class="mono">S202611080917</span></td><td>v2.2</td><td>none</td><td>US$0.019 to US$0.020<br><span class="faint">up 4%</span></td><td>met</td></tr>
-        <tr><td><b>Sourced brief</b></td><td>smallest model</td><td><span class="mono">S202611080917</span></td><td>v1.3</td><td><b>Clean week</b>: a miss to a match<br><b>A tempting inference</b>: a match to a miss<br><b>State A</b>: a miss to a match<br><b>State B</b>: a miss to a match</td><td>US$0.066 to US$0.064<br><span class="faint">down 3%</span></td><td>not met</td></tr>
-        <tr><td><b>Spreadsheet normaliser</b></td><td>smallest model</td><td><span class="mono">S202611080917</span></td><td>v1.0</td><td>none</td><td>US$0.030 to US$0.030<br><span class="faint">unchanged</span></td><td>met</td></tr>
+        <tr><td><b>Contact pipeline</b></td><td>smallest model</td><td><span class="mono">S202611220917</span></td><td>v1.1</td><td>none</td><td>US$0.001 to US$0.001<br><span class="faint">up 7%</span></td><td>met</td></tr>
+        <tr><td><b>Data answers</b></td><td>smallest model</td><td><span class="mono">S202611220917</span></td><td>v1.1</td><td><b>What was the returns rate last quarter?</b>: a match to a miss</td><td>US$0.040 to US$0.041<br><span class="faint">up 1%</span></td><td><b>met to not met</b><br><span class="faint">on the rerun, 28 of 28, met</span></td></tr>
+        <tr><td><b>Meeting tracker</b></td><td>smallest model</td><td><span class="mono">S202611220917</span></td><td>v2.2</td><td><b>05_meridian_update.txt</b>: a match to a miss</td><td>US$0.019 to US$0.018<br><span class="faint">down 4%</span></td><td>met<br><span class="faint">on the rerun, 8 of 8, met</span></td></tr>
+        <tr><td><b>Sourced brief</b></td><td>smallest model</td><td><span class="mono">S202611220917</span></td><td>v1.3</td><td><b>A tempting inference</b>: a miss to a match<br><b>State B</b>: a miss to a match</td><td>US$0.064 to US$0.066<br><span class="faint">up 3%</span></td><td><b>not met to met</b></td></tr>
+        <tr><td><b>Spreadsheet normaliser</b></td><td>smallest model</td><td><span class="mono">S202611220917</span></td><td>v1.0</td><td>none</td><td>US$0.028 to US$0.030<br><span class="faint">up 7%</span></td><td>met</td></tr>
       </tbody>
     </table>
   </div>
@@ -179,7 +192,7 @@
         <tr><td><b>Sourced brief</b></td><td><span class="mono">v1.0</span> <span class="faint">server 1.0.0</span></td><td>30 Oct 2026</td><td>0 of 8, not met</td><td>0 of 8, not met</td></tr>
         <tr><td><b>Sourced brief</b></td><td><span class="mono">v1.1</span> <span class="faint">server 1.1.0</span></td><td>30 Oct 2026</td><td>5 of 8, not met</td><td>5 of 8, not met</td></tr>
         <tr><td><b>Sourced brief</b></td><td><span class="mono">v1.2</span> <span class="faint">server 1.2.0</span></td><td>30 Oct 2026</td><td>6 of 8, not met</td><td>7 of 8, not met</td></tr>
-        <tr><td><b>Sourced brief</b></td><td><span class="mono">v1.3</span> <span class="faint">server 1.3.0</span></td><td>30 Oct 2026</td><td>7 of 8, not met</td><td>8 of 8, met</td></tr>
+        <tr><td><b>Sourced brief</b></td><td><span class="mono">v1.3</span> <span class="faint">server 1.3.0</span></td><td>30 Oct 2026</td><td>8 of 8, met</td><td>8 of 8, met</td></tr>
         <tr><td><b>Contact pipeline</b></td><td><span class="mono">v1.0</span> <span class="faint">server 1.0.0</span></td><td>3 Nov 2026</td><td>40 of 42, not met</td><td>42 of 42, met</td></tr>
         <tr><td><b>Contact pipeline</b></td><td><span class="mono">v1.1</span> <span class="faint">server 1.1.0</span></td><td>3 Nov 2026</td><td>43 of 43, met</td><td>43 of 43, met</td></tr>
       </tbody>
@@ -196,11 +209,15 @@
     <li><b>Gate.</b> A case where the build must stop and ask, or decline the task. The gate is held when the code did so. The stop it tests is also called a <b>guardrail</b>.</li>
     <li><b>Bar.</b> The build's own pass rule, such as every case matched and every gate held. The bar is met or not met; there is no partial credit.</li>
     <li><b>Smallest passing.</b> The cheapest model that meets a build's bar. The cost of a full sweep adds up one run per build on that model.</li>
-    <li><b>Sweep.</b> One run of every build on every model, started by one command and compared with the sweep before it.</li>
+    <li><b>Sweep.</b> One run of every build on two models, started by one command and compared with the sweep before it.</li>
     <li><b>Counted run.</b> A run that reached the model, finished, and could not have seen its expected answers. Any other run is refused and stays on the record uncounted.</li>
     <li><b>Version.</b> One numbered state of a build's rules. It moves only after a run, and the run that earned it is on the record.</li>
   </ul>
 </section>
+
+<!--NEXT-->
+<nav class="next-seam" aria-label="Next along the seam"><a href="aiwork.html#work-05"><svg viewBox="0 0 120 72" aria-hidden="true"><defs><linearGradient id="next-a" gradientUnits="userSpaceOnUse" x1="4.0" y1="68.0" x2="41.5" y2="58.2"><stop offset="0" stop-color="#E2A93B" stop-opacity="0"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0.791"/></linearGradient><linearGradient id="next-b" gradientUnits="userSpaceOnUse" x1="39.4" y1="59.3" x2="114.0" y2="8.0"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.786"/><stop offset="1" stop-color="#E2A93B" stop-opacity="1"/></linearGradient><radialGradient id="next-h"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.35"/><stop offset="0.3" stop-color="#E2A93B" stop-opacity="0.24"/><stop offset="0.62" stop-color="#E2A93B" stop-opacity="0.1"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0"/></radialGradient></defs><path fill="url(#next-a)" d="M4.0 68.0 L7.0 67.8 L9.9 67.5 L12.7 67.3 L15.4 66.9 L18.1 66.6 L20.8 66.1 L23.3 65.6 L25.9 65.1 L28.3 64.5 L30.8 63.8 L33.1 63.0 L35.4 62.2 L37.7 61.3 L39.9 60.4 L42.0 59.3 L41.0 57.2 L38.9 58.2 L36.8 59.2 L34.6 60.2 L32.4 61.1 L30.1 62.0 L27.8 62.9 L25.5 63.7 L23.0 64.5 L20.5 65.2 L18.0 65.8 L15.3 66.4 L12.6 67.0 L9.8 67.4 L7.0 67.7 L4.0 68.0 Z"/><path fill="url(#next-b)" d="M39.9 60.4 L42.0 59.3 L44.1 58.2 L46.2 57.1 L48.2 55.9 L50.2 54.7 L52.2 53.4 L54.2 52.1 L56.1 50.8 L58.0 49.4 L59.8 48.0 L61.7 46.6 L63.5 45.1 L65.4 43.6 L67.2 42.1 L69.0 40.5 L70.8 38.9 L72.6 37.3 L74.3 35.7 L76.0 34.2 L77.7 32.7 L79.3 31.3 L80.9 29.8 L82.5 28.4 L84.1 27.1 L85.6 25.8 L87.1 24.5 L88.5 23.2 L90.0 22.0 L91.4 20.9 L92.8 19.8 L94.2 18.7 L95.6 17.7 L97.0 16.7 L98.3 15.8 L99.6 15.0 L101.0 14.1 L102.3 13.4 L103.6 12.7 L104.9 12.0 L106.2 11.5 L107.6 10.9 L108.9 10.5 L110.2 10.0 L111.5 9.7 L112.8 9.4 L114.2 9.2 L113.8 6.8 L112.4 7.1 L110.9 7.4 L109.5 7.7 L108.1 8.2 L106.7 8.7 L105.3 9.2 L103.9 9.9 L102.5 10.6 L101.1 11.3 L99.8 12.1 L98.4 12.9 L97.0 13.8 L95.6 14.8 L94.2 15.8 L92.8 16.8 L91.4 17.9 L89.9 19.0 L88.5 20.2 L87.0 21.4 L85.5 22.6 L84.0 23.9 L82.5 25.3 L80.9 26.6 L79.3 28.0 L77.7 29.5 L76.1 30.9 L74.4 32.4 L72.7 34.0 L71.0 35.5 L69.2 37.1 L67.4 38.7 L65.6 40.2 L63.8 41.8 L62.0 43.2 L60.2 44.7 L58.4 46.1 L56.5 47.5 L54.7 48.9 L52.8 50.2 L50.9 51.4 L49.0 52.7 L47.0 53.9 L45.0 55.0 L43.0 56.1 L41.0 57.2 L38.9 58.2 Z"/><g class="seam-light"><circle class="seam-halo" cx="114.0" cy="8.0" r="21.0" fill="url(#next-h)"/><circle class="seam-dot" cx="114.0" cy="8.0" r="3.00"/></g></svg><span class="next-k">Next along the seam</span><span class="next-name">AI Work</span><span class="next-line">Ten AI systems, each with its test record</span></a></nav>
+<!--/NEXT-->
 
 <footer>
   <div class="end">
@@ -213,8 +230,9 @@
   </div>
 </footer>
 
-</div>
+</main>
 <script data-goatcounter="https://mjazzly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="site.js?v=20261109"></script>
+<script src="night.js?v=20261130q"></script>
 </body>
 </html>

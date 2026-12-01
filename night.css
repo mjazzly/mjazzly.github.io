@@ -1,0 +1,896 @@
+/* ==========================================================================
+   mjazzly.github.io, the night: the shared system (round 0, 30 Nov 2026)
+   Loaded after style.css and motion.css, and before any page stylesheet,
+   on every page that has moved to the night. A page joins by linking this
+   file; nothing here reaches a page that does not.
+
+   Every page arrives, reads and ends the same way: the header over a short
+   night band (the arrival) with its own gold seam, the content on cards one
+   step lighter, anything drawn light inside a lit frame, then "Next along
+   the seam" and the footer. Gold marks only what matters: seams, the chosen
+   item, key words in headings and quotes. Never a highlighter under text,
+   never a coloured side bar on a card.
+   ========================================================================== */
+
+:root{
+  --night:#0F2436; --night-2:#183B55; --card:#13304A; --gold:#E2A93B; --gold-hi:#F0BC55;
+  --ice:#C9DCE8; --body:#A9C2D3; --quiet:#7E9DB3; --kick:#8DAAC0; --silver:#7FB0CF;
+  --veil:rgba(255,255,255,.06); --veil-2:rgba(255,255,255,.1); --rule:rgba(255,255,255,.1);
+  --wide:1120px; --radius-n:16px;
+}
+
+/* ---------- The skies (30 Nov 2026) ----------
+   Each shelf has its own sky, lighter the further it is from home, chosen by one attribute on <html> (data-sky):
+   home the night (no attribute), Craft the brighter night, Compass early morning, Bookshelf morning light. Every rule
+   below reads from these tokens, and night.js reads the field's colours from them. No middle tones: every page is
+   either clearly dark or clearly light, so text never sits on a mid blue. Gold never colours text on a light sky. */
+:root,html[data-sky="craft"]{
+  --sky-bg:#0F2436; --sky-band:radial-gradient(120% 90% at 78% 30%,#1D4766 0%,#183B55 38%,#0F2436 100%);
+  --sky-heading:#fff; --sky-em:#E2A93B; --sky-text:#A9C2D3; --sky-soft:#C9DCE8; --sky-quiet:#7E9DB3; --sky-kick:#8DAAC0;
+  --sky-mark:#E2A93B; --sky-mark-rgb:226,169,59; --sky-mark-hi:#F0BC55; --sky-silver:#7FB0CF; --sky-halo:#E2A93B; --sky-halo-peak:.35;
+  --sky-link:#C9DCE8; --sky-link-line:rgba(201,220,232,.3); --sky-focus:#E2A93B;
+  --sky-veil:rgba(255,255,255,.06); --sky-veil-2:rgba(255,255,255,.1); --sky-veil-3:rgba(255,255,255,.2); --sky-rule:rgba(255,255,255,.1);
+  --sky-nav:#DCE8F0; --sky-nav-strong:#fff; --sky-nav-hover:rgba(255,255,255,.12); --sky-nav-bar:rgba(255,255,255,.08);
+  --sky-tile-bg:rgba(255,255,255,.1); --sky-tile-fg:#C9DCE8; --sky-tile-hover-bg:#C9DCE8; --sky-tile-hover-fg:#0F2436;
+  --sky-pill-bg:rgba(255,255,255,.1); --sky-pill-fg:#fff; --sky-pill-hover-bg:rgba(255,255,255,.2); --sky-toggle-hover-bg:#C9DCE8; --sky-toggle-hover-fg:#0F2436;
+  --sky-status-bg:rgba(127,176,207,.14); --sky-status-fg:#C9DCE8;
+  --sky-card-bg:radial-gradient(circle at 0 0,rgba(201,220,232,.13),rgba(201,220,232,0) 60%),#163754;
+  --sky-card-edge:rgba(201,220,232,.12); --sky-card-shadow:inset 0 1px 0 rgba(201,220,232,.16);
+  --sky-card-title:#fff; --sky-card-text:#D6E3EC; --sky-card-ident:#A4BDCF; --sky-card-soft:#C9DCE8; --sky-card-rule:rgba(255,255,255,.1);
+  --sky-footer-bg:rgba(255,255,255,.06); --sky-footer-fg:#fff; --sky-icon-bg:rgba(255,255,255,.1); --sky-icon-fg:#fff; --sky-icon-hover-bg:#E2A93B; --sky-icon-hover-fg:#0F2436;
+  --sky-skip-bg:#E2A93B; --sky-skip-fg:#0F2436; --sky-totop-bg:#C9DCE8; --sky-totop-fg:#0F2436; --sky-totop-hover:#fff; --sky-next-hover:#E2A93B;
+  --sky-menu-shadow:0 18px 40px rgba(5,14,22,.38); --sky-dim:rgba(5,14,22,.5);
+  --sky-cell:201,220,232; --sky-cell-lift:255,255,255; --sky-cell-strength:1;
+  --sky-panel:#13304A; --sky-panel-edge:rgba(255,255,255,.06); --sky-panel-shadow:none; --sky-tip:#0B1B29;
+  --sky-tour-dim:rgba(5,14,22,.55); --sky-tour-shadow:0 18px 40px rgba(5,14,22,.4);
+  color-scheme:dark;
+}
+/* the Craft band's kicker sits on the band's brightest blue (#1D4766 on a phone): #9DB8CB keeps it at 4.7:1 or better
+   there (1 Dec 2026, was #8DAAC0 at 4.0:1); home's kickers sit on the night and keep the shared value */
+html[data-sky="craft"]{--sky-kick:#9DB8CB}
+/* early morning (Compass) and morning light (Bookshelf): the night's blues carried into the light, never black. Deep blue
+   text, white cards, bluer skies in the band, the seam a deeper amber that still reads as gold. Measured on the page, the
+   band's bluest edge, the white cards and the tiles: headings #0F3A5F 8.2 to 11.7:1, the arrival line #1D4A6E 6.5 to
+   9.3:1, key words in headings #2C5F7C 5.0 to 6.9:1, body #2D5574 5.5 to 7.9:1, quiet #365C7A 5.1 to 7.1:1, card identifiers #456B88 4.9 to 5.7:1, marine icons
+   4.8 to 6.0:1, the marine focus ring 5.6 to 6.4:1. */
+html[data-sky="compass"],html[data-sky="bookshelf"]{
+  --sky-heading:#0F3A5F; --sky-em:#2C5F7C; --sky-text:#2D5574; --sky-soft:#1D4A6E; --sky-quiet:#365C7A; --sky-kick:#365C7A;
+  --sky-mark:#C08A1E; --sky-mark-rgb:192,138,30; --sky-mark-hi:#CF9A2E; --sky-silver:#4F7EA0; --sky-halo:#F3C45C; --sky-halo-peak:.45;
+  --sky-link:#2C5F7C; --sky-link-line:rgba(44,95,124,.35); --sky-focus:#2C5F7C;
+  --sky-veil:rgba(20,34,46,.04); --sky-veil-2:rgba(20,34,46,.06); --sky-veil-3:rgba(20,34,46,.1); --sky-rule:rgba(20,34,46,.1);
+  --sky-nav:#2D5574; --sky-nav-strong:#0F3A5F; --sky-nav-hover:rgba(20,34,46,.07); --sky-nav-bar:rgba(20,34,46,.05);
+  --sky-tile-bg:rgba(44,95,124,.1); --sky-tile-fg:#2C5F7C; --sky-tile-hover-bg:#2C5F7C; --sky-tile-hover-fg:#fff;
+  --sky-pill-bg:rgba(44,95,124,.1); --sky-pill-fg:#0F3A5F; --sky-pill-hover-bg:rgba(44,95,124,.18); --sky-toggle-hover-bg:rgba(44,95,124,.18); --sky-toggle-hover-fg:#0F3A5F;
+  --sky-status-bg:rgba(44,95,124,.1); --sky-status-fg:#0F3A5F;
+  --sky-card-bg:#FFFFFF; --sky-card-edge:transparent; --sky-card-shadow:0 1px 2px rgba(15,36,54,.06),0 8px 24px rgba(15,36,54,.08);
+  --sky-card-title:#0F3A5F; --sky-card-text:#2D5574; --sky-card-ident:#456B88; --sky-card-soft:#0F3A5F; --sky-card-rule:rgba(15,58,95,.1);
+  --sky-footer-bg:#FFFFFF; --sky-footer-fg:#0F3A5F; --sky-icon-bg:rgba(44,95,124,.1); --sky-icon-fg:#0F3A5F; --sky-icon-hover-bg:#2C5F7C; --sky-icon-hover-fg:#fff;
+  --sky-skip-bg:#0F3A5F; --sky-skip-fg:#fff; --sky-totop-bg:#0F3A5F; --sky-totop-fg:#fff; --sky-totop-hover:#2C5F7C; --sky-next-hover:#2C5F7C;
+  --sky-menu-shadow:0 18px 40px rgba(15,36,54,.16); --sky-dim:rgba(15,36,54,.18);
+  --sky-cell:44,95,124; --sky-cell-lift:44,95,124; --sky-cell-strength:.55;
+  --sky-panel:#FFFFFF; --sky-panel-edge:transparent; --sky-panel-shadow:0 1px 2px rgba(15,36,54,.06),0 8px 24px rgba(15,36,54,.08); --sky-tip:#0F3A5F;
+  --sky-tour-dim:rgba(15,36,54,.38); --sky-tour-shadow:0 0 0 1px rgba(15,58,95,.12),0 18px 40px rgba(15,36,54,.22);
+  color-scheme:light;
+}
+/* the light skies keep a blue sky in the band: brighter where the seam's light falls, a clearer blue toward the edges */
+html[data-sky="compass"]{--sky-bg:#DCE8F1; --sky-band:radial-gradient(120% 90% at 78% 30%,#F4F9FD 0%,#DCEAF5 42%,#CBDDED 100%)}
+html[data-sky="bookshelf"]{--sky-bg:#F4F7FA; --sky-band:radial-gradient(120% 90% at 78% 30%,#FFFFFF 0%,#EEF4FA 42%,#E2ECF5 100%)}
+
+/* ---------- Base ---------- */
+body{background:var(--sky-bg);color:var(--sky-text)}
+.wrap{max-width:var(--wide);padding-left:32px;padding-right:32px}
+h1,h2,h3{color:var(--sky-heading)}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--sky-em)}
+b,strong{color:var(--sky-heading)}
+a{color:var(--sky-link);border-bottom-color:var(--sky-link-line)}
+a:hover,a:focus-visible{border-bottom-color:var(--sky-link)}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sky-focus);outline-offset:3px;border-radius:6px}
+#main:focus{outline:none}
+section{padding:56px 0 8px}
+.lead{color:var(--sky-text);max-width:660px;font-size:17px}
+.lead b{color:var(--sky-heading)}
+.kicker{font-family:var(--mono);font-size:12.5px;color:var(--sky-kick);display:flex;align-items:center;gap:10px}
+.kicker i{display:inline-block;width:24px;height:3px;flex:none}
+/* gold marks are plain lines and plain dots, never outlined or ringed; a line tapers at its start, like a brushstroke,
+   and grows brighter toward where the reader is */
+.kicker i,.field .saying .from i{background:linear-gradient(90deg,rgba(var(--sky-mark-rgb),0),rgba(var(--sky-mark-rgb),.7) 45%,var(--sky-mark));clip-path:polygon(0 50%,45% 0,100% 0,100% 100%,45% 100%)}
+
+/* the lit end of a rising seam (Night.light in night.js, and the ending's seam from scripts/nav.py): a plain gold dot
+   over a soft warm halo that fades to nothing and breathes slowly, about five seconds a breath. It pauses while its
+   drawing is off screen or the tab is hidden, and rests at full strength with reduced motion. Where the seam draws
+   itself in, the light comes up as the line reaches the end (.is-waiting until then). */
+.seam-dot{fill:var(--sky-mark)}
+.seam-halo{animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.6}}
+.is-away .seam-halo,html.is-hidden .seam-halo{animation-play-state:paused}
+.seam-light{transition:opacity .7s ease}
+.seam-light.is-waiting{opacity:0}
+/* the ending's seam is written by scripts/nav.py in gold; on a light sky its ink and its light follow the sky */
+.next-seam path[fill="#E2A93B"]{fill:var(--sky-mark)}
+.next-seam linearGradient stop{stop-color:var(--sky-mark)}
+.next-seam radialGradient stop{stop-color:var(--sky-halo)}
+
+/* pictograms: a tile in the sky's tint; a card under the pointer fills it */
+.badge{background:var(--sky-tile-bg);color:var(--sky-tile-fg)}
+.panel:hover .badge,.card:hover .badge,.sys:hover .badge,.principle:hover .badge{background:var(--sky-tile-hover-bg);color:var(--sky-tile-hover-fg)}
+
+/* ---------- Header: the existing nav (scripts/nav.py), in the sky ----------
+   The two seams keep their behaviour exactly: they join on hover and keyboard focus,
+   and on the home page they arrive joined, then part (site.js). Only their colours change. */
+nav.top{background:transparent;border-bottom:none;position:relative;z-index:20}
+nav.top .wrap{padding-top:22px;padding-bottom:14px}
+nav.top .brand{color:var(--sky-nav-strong)}
+nav.top .brand .seam{background:var(--sky-mark)}
+nav.top .brand .seam.silver{background:var(--sky-silver)}
+nav.top .shelf summary{color:var(--sky-nav)}
+@media(hover:hover){ nav.top .shelf summary:hover{background:var(--sky-nav-hover);color:var(--sky-nav-strong)} }
+nav.top .shelf.is-open summary,html:not(.js) nav.top .shelf[open] summary{background:var(--sky-nav-hover);color:var(--sky-nav-strong)}
+nav.top .shelf.active summary{background:transparent;color:var(--sky-nav-strong)}
+nav.top .shelf.active summary::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sky-mark);flex:none}   /* the shelf this page sits on: one plain gold dot */
+nav.top .shelf.active.is-open summary,html:not(.js) nav.top .shelf.active[open] summary{background:var(--sky-nav-hover);color:var(--sky-nav-strong)}
+nav.top .shelf summary:focus-visible{outline:3px solid var(--sky-focus)}
+/* the shelf's card stays a white card, as on the mock: its tiles keep the light tokens */
+nav.top .menu-card{color:var(--ink);box-shadow:var(--sky-menu-shadow)}
+nav.top .menu-card b{color:var(--ink)}
+nav.top .menu-card a:focus-visible{outline-color:var(--marine)}
+.shelf-dim{background:var(--sky-dim)}
+@media(max-width:600px){
+  nav.top .shelves{background:var(--sky-nav-bar)}
+}
+
+/* ---------- Arrival: a short band under the header, in the page's sky ----------
+   A quiet field of marks already in order (drawn by night.js on the canvas, in the sky's colours), with a gold seam
+   rising from lower left to upper right, its path seeded from the page's own name (data-seam).
+   Without the script the band shows its gradient and its words; nothing is hidden. */
+header.arrival{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(340px,40vh,460px);background:var(--sky-band)}
+header.arrival::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--sky-bg));pointer-events:none;z-index:1}
+.arrival-field{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.arrival-seam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.arrival-seam mask path{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}   /* draws the seam in as the grid forms (night.js) */
+.arrival-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;padding-top:28px;padding-bottom:64px;pointer-events:none}
+.arrival-in > *{pointer-events:auto;max-width:560px}
+.arrival h1{font-weight:800;font-size:clamp(38px,5.6vw,62px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 14px}
+.arrival-line{font-weight:600;font-size:clamp(17px,2vw,20px);line-height:1.45;color:var(--sky-soft);letter-spacing:-.01em}
+/* the threads that run through the page: small gold knots, each back to its thread on the home page */
+.thread-knots{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px}
+.thread-knots a{display:inline-flex;align-items:center;gap:9px;color:var(--sky-soft);font-weight:600;font-size:14px;border-bottom:none;padding:3px 0}
+.thread-knots a::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(var(--sky-mark-rgb),.4);flex:none;transition:background-color .2s}
+.thread-knots a:hover,.thread-knots a:focus-visible{color:var(--sky-nav-strong)}
+.thread-knots a:hover::before,.thread-knots a:focus-visible::before{background:var(--sky-mark)}
+@media(max-width:700px){
+  header.arrival{min-height:0}
+  .arrival-in{justify-content:flex-start;padding-top:20px;padding-bottom:150px}   /* the field sits in the strip under the words, with room for the seam's light */
+}
+
+/* ---------- Body: cards ---------- */
+.n-card,.panel,.card{background:var(--sky-panel);border:1px solid var(--sky-panel-edge);box-shadow:var(--sky-panel-shadow)}
+/* reading cards: the brighter night on the dark skies, white on the light ones */
+.sys,.principle,.panel.stack,.certs,.model{background:var(--sky-card-bg);border:1px solid var(--sky-card-edge);box-shadow:var(--sky-card-shadow)}
+.sys h3,.principle h3,.stack-group .label{color:var(--sky-card-title)}
+.sys p,.principle p,.stack-group .items,.certs li{color:var(--sky-card-text);font-size:17.5px;line-height:1.72}
+.sys p b,.principle p b,.stack-group .items b,.certs li b{color:var(--sky-card-title)}
+.sys-id,.certs .year,.sys .score-open{color:var(--sky-card-ident)}
+.sys-status{color:var(--sky-status-fg);background:var(--sky-status-bg)}
+.sys-status .ic,.certs li .ic{color:var(--sky-mark)}
+.sys .impact{color:var(--sky-card-soft);border-top-color:var(--sky-card-rule)}
+.stack-group,.certs li{border-top-color:var(--sky-card-rule)}
+/* reading width: lines near 65 characters, left edges in line with the arrival's title */
+.sys,.panel.stack,.certs,.principles{max-width:880px}
+/* links that open a drawing or a page from a card: pills in the sky's tint */
+.work .score-open{color:var(--sky-card-ident)}
+.work .score-open a,.sys .score-open a{background:var(--sky-pill-bg);color:var(--sky-pill-fg)}
+.work .score-open a:hover,.sys .score-open a:hover{background:var(--sky-pill-hover-bg)}
+/* the folds' buttons */
+.case-toggle{background:var(--sky-pill-bg);color:var(--sky-pill-fg)}
+.case-toggle:hover,.case-toggle:focus-visible{background:var(--sky-toggle-hover-bg);color:var(--sky-toggle-hover-fg)}
+.fold-note{color:var(--sky-text)}
+
+/* ---------- Lit frame: anything drawn light keeps its light colours inside ----------
+   Drawings, swimlanes, dashboards, screenshots and game stages sit in one, the way the posters
+   sit on the home page; the light tokens come back inside, so nothing in it needs redrawing. */
+/* the frames are applied by selector, so the generated regions keep their markup: every drawing, version record and
+   table inside an entry, a case or the deepest build, the harness panel, the report's picture and the live report.
+   The faint ink inside is one shade darker than on the paper (#647579, 4.8:1 on white), so captions pass AA. */
+.lit-frame,:is(.work,.case,.deep) :is(figure.figure,.record,.scoretable),#harness .panel,.db-pic,.db-frame{--ink:#172529;--ink-soft:#4F6166;--ink-faint:#647579;--marine:#2C5F7C;--amber:#B07E23;--panel:#FFFFFF;color-scheme:light}
+.lit-frame{background:var(--paper);color:var(--ink);border-radius:var(--radius-n);overflow:hidden}
+.lit-frame :is(h1,h2,h3,b,strong){color:var(--ink)}
+/* inside a frame the keyboard's ring is marine: gold on white would be too faint to see */
+.lit-frame :focus-visible,:is(.work,.case,.deep) :where(figure.figure,.record,.scoretable) :focus-visible,#harness .panel :focus-visible{outline-color:var(--marine)}
+
+/* ---------- Ending: next along the seam ----------
+   Written by scripts/nav.py between <!--NEXT--> markers: one link to the next page in the reading order,
+   drawn as a short gold seam that rises to it. */
+.next-seam{padding:72px 0 0}
+.next-seam a{display:grid;grid-template-columns:120px 1fr;grid-template-rows:auto auto auto;column-gap:20px;align-items:end;max-width:560px;border-bottom:none;color:inherit}
+.next-seam svg{grid-row:1 / span 3;width:120px;height:72px;overflow:visible;align-self:end}
+/* the seam that rises to the link is a brushstroke drawn by scripts/nav.py: thin at its start, lit at its end */
+.next-k{font-family:var(--mono);font-size:12.5px;color:var(--sky-kick)}
+.next-name{font-weight:800;font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.025em;color:var(--sky-heading);margin-top:4px;transition:color .2s}
+.next-line{font-size:15px;color:var(--sky-text);margin-top:4px}
+.next-seam a:hover .next-name,.next-seam a:focus-visible .next-name{color:var(--sky-next-hover)}
+@media(max-width:600px){ .next-seam a{grid-template-columns:72px 1fr;column-gap:14px} .next-seam svg{width:72px;height:48px} }
+
+/* ---------- Footer: the same words and links on every page, in the sky ---------- */
+footer{padding:56px 0 64px}
+footer .end{background:var(--sky-footer-bg)}
+footer .end p{color:var(--sky-footer-fg)}
+.icon-links a{background:var(--sky-icon-bg);color:var(--sky-icon-fg)}
+.icon-links a:hover,.icon-links a:focus-visible{background:var(--sky-icon-hover-bg);color:var(--sky-icon-hover-fg)}
+
+/* ---------- Shared widgets ---------- */
+.skip{background:var(--sky-skip-bg);color:var(--sky-skip-fg)}
+.skip:focus,.skip:focus-visible{color:var(--sky-skip-fg);outline-color:#fff}
+.to-top{background:var(--sky-totop-bg);color:var(--sky-totop-fg)}
+.to-top:hover{background:var(--sky-totop-hover)}
+.to-top:focus-visible{outline:3px solid var(--sky-focus)}
+/* the tour start pills: the AI tour in gold, the data tour as a ghost; the small card naming the stops stays dark */
+.tour-pick a{background:var(--veil-2);color:#fff}
+.tour-pick a:hover{background:rgba(255,255,255,.2)}
+.tour-pick:first-child a{background:var(--gold);color:var(--night)}
+.tour-pick:first-child a:hover{background:var(--gold-hi)}
+.tour-pick a:focus-visible{outline:3px solid var(--gold)}
+.tour-card{background:#0B1B29;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.tour-pick:last-child .tour-card{left:auto;right:0}   /* the last pill's card opens leftward, so it never runs past a phone's edge */
+.tour-note{color:var(--sky-quiet)}
+/* the tour card stays light on every page; over the dark skies its dim is darker, over the light ones lighter, with an edge */
+.tour{color:var(--ink);box-shadow:var(--sky-tour-shadow)}
+.tour b,.tour strong{color:var(--ink)}
+.tour-lit{box-shadow:0 0 0 200vmax var(--sky-tour-dim)}
+.def-card{background:#0B1B29;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.def-card .prac span{color:var(--gold)}
+
+/* ---------- Between pages: cross-document view transitions ----------
+   The header holds still and the arrival's seam reshapes into the next page's; the rest crossfades.
+   A browser without them, or a reader who reduces motion, simply loads the page. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  nav.top{view-transition-name:site-header}
+  .arrival-seam{view-transition-name:arrival-seam}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+  ::view-transition-group(arrival-seam){animation-duration:.45s;animation-timing-function:cubic-bezier(.35,.6,.2,1)}
+  /* between two skies (sky.js marks the arriving page for the length of the move): slower, and staged so the two
+     pages' words are never both strong on screen. The old page goes first, the sky shifts behind it from the one
+     left to the one arrived in, then the new page comes in. A middle blue shows for a moment with no words on it. */
+  html.is-sky-change::view-transition{animation:sky-shift .6s cubic-bezier(.45,0,.35,1) both}
+  html.is-sky-change::view-transition-group(*){animation-duration:.6s}
+  html.is-sky-change::view-transition-old(*){animation:sky-out .25s ease-in both;mix-blend-mode:normal}
+  html.is-sky-change::view-transition-new(*){animation:sky-in .4s ease-out .2s both;mix-blend-mode:normal}
+}
+/* the ground of each sky, for the move between them */
+html[data-from-sky="night"]{--from-sky:#0F2436}
+html[data-from-sky="compass"]{--from-sky:#DCE8F1}
+html[data-from-sky="bookshelf"]{--from-sky:#F4F7FA}
+@keyframes sky-shift{from{background-color:var(--from-sky)}to{background-color:var(--sky-bg)}}
+@keyframes sky-out{from{opacity:1}to{opacity:0}}
+@keyframes sky-in{from{opacity:0}to{opacity:1}}
+
+/* ---------- The horizon between skies (1 Dec 2026) ----------
+   On the last page of a shelf in the reading order, the ending glimpses the next shelf's sky: a faint, wide horizon
+   low behind "Next along the seam", in the gap under its words, never under them, lit from below and fading to
+   nothing at every edge. scripts/nav.py writes data-next-sky; the colours sit here on :root, since a page must know
+   the next sky as well as its own. It is still: only the seams' halos breathe. */
+:root{--hz-compass:178,210,236; --hz-bookshelf:236,244,250; --hz-night:24,59,85}
+body{overflow-x:clip}   /* the horizon spans the window; nothing here may scroll sideways */
+.next-seam[data-next-sky]{position:relative;padding-bottom:150px}
+.next-seam[data-next-sky]::after{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;bottom:-40px;height:190px;pointer-events:none;
+  background:radial-gradient(46% 40% at 32% 50%,rgba(var(--hz),.34) 0%,rgba(var(--hz),.2) 36%,rgba(var(--hz),.07) 70%,rgba(var(--hz),0) 100%),
+             radial-gradient(64% 44% at 44% 52%,rgba(var(--hz),.12) 0%,rgba(var(--hz),0) 100%)}
+.next-seam[data-next-sky="compass"]{--hz:var(--hz-compass)}
+.next-seam[data-next-sky="bookshelf"]{--hz:var(--hz-bookshelf)}
+.next-seam[data-next-sky="night"]{--hz:var(--hz-night)}
+/* Chapters' dusk (the night under a light page) was judged in a render on 1 Dec 2026 and read as a smudge, not sky:
+   the ending keeps its data-next-sky, and the horizon is left undrawn there; the slow dissolve carries the change alone */
+.next-seam[data-next-sky="night"]{padding-bottom:0}
+.next-seam[data-next-sky="night"]::after{content:none}
+@media(max-width:600px){
+  .next-seam[data-next-sky]{padding-bottom:112px}
+  .next-seam[data-next-sky]::after{bottom:-30px;height:140px;background:radial-gradient(66% 42% at 40% 50%,rgba(var(--hz),.34) 0%,rgba(var(--hz),.18) 40%,rgba(var(--hz),0) 100%)}
+}
+
+/* ==========================================================================
+   AI Work (round 1, 1 Dec 2026): the Craft sky, the brighter night
+   The three groups and ten entries are reading cards, as Systems' are. Everything drawn light (every drawing,
+   version record and table) is framed by selector, so the generated regions and their markup stay as they are.
+   AI Work's frames are white: everything in them was drawn on the white panel each entry used to be.
+   ========================================================================== */
+/* one measure for the page, as on Systems: the intro, the index, the group heads and the entries hold to 880px */
+.arrival[data-seam="aiwork"] ~ main > :is(.intro,section){max-width:880px}
+.arrival[data-seam="aiwork"] ~ main section[id]{scroll-margin-top:24px}
+.intro{padding-top:8px}
+.intro .lead{margin-bottom:0}
+.hero-note{color:var(--sky-text)}
+
+/* the index and the reading guide: tiles as reading cards; no lift */
+.tile{background:var(--sky-card-bg);border:1px solid var(--sky-card-edge);box-shadow:var(--sky-card-shadow);border-radius:var(--radius-n)}
+.tile .n,.tile .what{color:var(--sky-card-title)}
+.tile .basis,.tile.entry .for{color:var(--sky-card-text)}
+.tile .basis b,.tile.entry .for b{color:var(--sky-card-title)}
+.tile.entry .sys-id,.tile.entry .k{color:var(--sky-card-ident)}
+.tile.entry:hover .badge,.tile.entry:focus-visible .badge{background:var(--sky-tile-hover-bg);color:var(--sky-tile-hover-fg)}
+.tile.entry:hover .what,.tile.entry:focus-visible .what{color:var(--sky-card-soft)}
+.entry-group h3 a{color:var(--sky-heading)}
+.entry-group h3 a:hover,.entry-group h3 a:focus-visible{color:var(--sky-link)}
+
+/* an entry: one reading card */
+.work{background:var(--sky-card-bg);border:1px solid var(--sky-card-edge);box-shadow:var(--sky-card-shadow);border-radius:var(--radius-n);padding:28px 32px}
+.work h3{color:var(--sky-card-title)}
+.work > p,.work .fit p,.work .how,.work .case-body > p.task{color:var(--sky-card-text);font-size:17.5px;line-height:1.72;max-width:68ch}
+.work > p b,.work .fit b,.work .how b,.work .case-body > p.task b{color:var(--sky-card-title)}
+.work .replaces{background:none;padding:0;border-radius:0;color:var(--sky-card-text);font-size:17.5px}   /* no highlighter under text: "Replaces:" leads in, bold */
+.work .replaces b{color:var(--sky-card-title)}
+.work .replaces b:first-child,.work .fit b:first-child{color:var(--sky-card-title)}
+.work .fit{border-top-color:var(--sky-card-rule)}
+.work .measure div{background:var(--sky-veil)}
+.work .measure dt{font-family:var(--mono);font-weight:500;color:var(--sky-card-ident)}
+.work .measure dd{color:var(--sky-card-title)}
+.work .case-body{border-top-color:var(--sky-card-rule)}
+.stats.four .stat{background:var(--sky-veil)}
+.stat .n,.stat .what,.stat .basis b{color:var(--sky-card-title)}
+.stat .basis{color:var(--sky-card-text)}
+.work h4{color:var(--sky-card-title)}
+.work h4 .ic{color:var(--sky-card-soft)}
+.work .score-note,.pred-key{color:var(--sky-card-ident)}
+.work .score-note b,.pred-key b{color:var(--sky-card-text)}
+.checks li{background:var(--sky-veil);color:var(--sky-card-text)}
+.checks li a,.checks li a b{color:var(--sky-link)}
+/* the words on this page */
+.words li{background:var(--sky-card-bg);border:1px solid var(--sky-card-edge);color:var(--sky-card-text)}
+.words li b{color:var(--sky-card-title)}
+.work .words li{background:var(--sky-veil);border-color:transparent}   /* a list inside a card (Dashboards' records): rows on the veil, never a card in a card */
+
+/* the frames: every drawing (with its caption), every version record, and the scorecard and predictions tables */
+:is(.work,.case,.deep) :is(figure.figure,.record,.scoretable),#harness .panel{background:var(--panel);color:var(--ink);border-radius:var(--radius-n)}
+:is(.work,.case,.deep) :where(figure.figure,.record,.scoretable) :where(b,strong),:where(#harness) .panel :where(b,strong){color:var(--ink)}   /* low specificity, so a caption's amber word keeps its amber */
+.work figure.figure{padding:20px 22px 4px;margin:22px 0 6px}
+.work .record{padding:16px 22px 14px;margin-top:22px;border-top:none}
+.work .scoretable{padding:6px 16px 4px;margin-top:4px}
+@media(max-width:600px){
+  .work{padding:22px 18px}
+  .work :is(figure.figure,.record,.scoretable){margin-left:-10px;margin-right:-10px;border-radius:12px}   /* a drawing keeps its width on a phone */
+  .work figure.figure{padding:16px 14px 4px}
+  .work .record{padding:14px 14px 12px}
+  .work .scoretable{padding:4px 10px}
+}
+
+/* ==========================================================================
+   Dashboards (round 2, 1 Dec 2026): the Craft sky
+   The heads and records are reading cards as AI Work's entries are. The guided read keeps its breakout width but
+   loses its pale band (no middle tones): the report's picture is the lit frame, the words beside it a reading card.
+   dashboards.css loads after this file, so every rule here is scoped to the page and wins on specificity.
+   ========================================================================== */
+.arrival[data-seam="dashboards"] ~ main > :is(.intro,section:not(.db-film),.coda){max-width:880px}
+.arrival[data-seam="dashboards"] ~ main > section[id]:not(.db-film){scroll-margin-top:24px}
+.arrival[data-seam="dashboards"] ~ main section.db-film{background:none;box-shadow:none;clip-path:none;padding:40px 0 8px;margin-top:0}
+.arrival[data-seam="dashboards"] ~ main section.db-film + section{padding-top:56px}
+/* the picture: the screenshot's own white edge is the frame; no padding, since the lens is placed in its box */
+.arrival[data-seam="dashboards"] ~ main .db-pic{border-radius:14px;background:#fff}
+.arrival[data-seam="dashboards"] ~ main .db-pic.is-lit .db-cut{border-radius:12px}
+/* the words beside it */
+.arrival[data-seam="dashboards"] ~ main .db-guide{background:var(--sky-card-bg);border:1px solid var(--sky-card-edge);box-shadow:var(--sky-card-shadow);border-radius:var(--radius-n);padding:24px 24px 22px}
+.arrival[data-seam="dashboards"] ~ main .db-tag{color:var(--sky-card-ident)}
+.arrival[data-seam="dashboards"] ~ main .db-q{color:var(--sky-card-title)}
+.arrival[data-seam="dashboards"] ~ main .db-line{color:var(--sky-card-text)}
+.arrival[data-seam="dashboards"] ~ main .db-line b{color:var(--sky-card-title)}
+.arrival[data-seam="dashboards"] ~ main .db-answer{color:var(--sky-card-soft)}
+.arrival[data-seam="dashboards"] ~ main .db-go{background:var(--gold);color:var(--night)}
+.arrival[data-seam="dashboards"] ~ main .db-go:hover{background:var(--gold-hi)}
+.arrival[data-seam="dashboards"] ~ main :is(.db-go,.db-backlink):focus-visible{outline:3px solid var(--sky-focus);outline-offset:3px}
+.arrival[data-seam="dashboards"] ~ main .db-backlink{color:var(--sky-card-soft)}
+/* without JavaScript: the parts as reading cards under the picture */
+.arrival[data-seam="dashboards"] ~ main .db-steps li{background:var(--sky-card-bg);border:1px solid var(--sky-card-edge);box-shadow:var(--sky-card-shadow);border-radius:var(--radius-n)}
+.arrival[data-seam="dashboards"] ~ main .db-steps :is(.db-part,.db-on){color:var(--sky-card-ident)}
+.arrival[data-seam="dashboards"] ~ main .db-steps h3{color:var(--sky-card-title)}
+.arrival[data-seam="dashboards"] ~ main .db-feeds{color:var(--sky-card-text)}
+.arrival[data-seam="dashboards"] ~ main .db-feeds b{color:var(--sky-card-title)}
+.arrival[data-seam="dashboards"] ~ main .db-say{color:var(--sky-card-soft)}
+.arrival[data-seam="dashboards"] ~ main .db-rule,.arrival[data-seam="dashboards"] ~ main .db-live-line{color:var(--sky-text)}
+.arrival[data-seam="dashboards"] ~ main .db-rule b{color:var(--sky-heading)}
+.arrival[data-seam="dashboards"] ~ main .db-frame{background:#fff;border-radius:var(--radius-n)}
+/* the records */
+.arrival[data-seam="dashboards"] ~ main .db-run{color:var(--sky-text)}
+.arrival[data-seam="dashboards"] ~ main .db-run .ic{color:var(--sky-mark)}
+.arrival[data-seam="dashboards"] ~ main .db-run b{color:var(--sky-heading)}
+.arrival[data-seam="dashboards"] ~ main .db-run b:first-of-type{color:var(--sky-card-ident)}
+.arrival[data-seam="dashboards"] ~ main .db-left{color:var(--sky-card-text)}
+.arrival[data-seam="dashboards"] ~ main .db-left b{color:var(--sky-card-title)}
+.arrival[data-seam="dashboards"] ~ main .work code{color:var(--sky-card-soft)}
+.arrival[data-seam="dashboards"] ~ main .coda{color:var(--sky-soft)}
+@media(max-width:860px){
+  /* the question card at the foot of the screen: a solid night card, with a shadow above it */
+  .arrival[data-seam="dashboards"] ~ main .db-guide{background:#163754;border:none;border-radius:16px 16px 0 0;box-shadow:inset 0 1px 0 rgba(201,220,232,.16),0 -12px 28px rgba(5,14,22,.55);padding:16px 18px 18px}
+}
+
+/* ==========================================================================
+   Case Files (round 2, 1 Dec 2026): the Craft sky
+   Each case is a reading card; its swimlanes are white frames by selector (above); the beats' labels that were
+   marine and amber are in Plex Mono in the identifier colour, as AI Work's are.
+   ========================================================================== */
+.arrival[data-seam="casefiles"] ~ main > :is(.intro,section){max-width:880px}
+.arrival[data-seam="casefiles"] ~ main :is(section,.case)[id]{scroll-margin-top:24px}
+.arrival[data-seam="casefiles"] ~ main .tiles.four.entries{grid-template-columns:repeat(2,1fr)}
+.case{background:var(--sky-card-bg);border:1px solid var(--sky-card-edge);box-shadow:var(--sky-card-shadow);border-radius:var(--radius-n)}
+.case .case-top h3{color:var(--sky-card-title)}
+.case .case-top .sys-id{color:var(--sky-card-ident)}
+.case .measure.shift div{background:var(--sky-veil)}
+.case .measure.shift dt{font-family:var(--mono);font-weight:500;color:var(--sky-card-ident)}
+.case .measure.shift dd{color:var(--sky-card-text);font-size:16px;font-weight:500}
+.case figure.figure{margin:18px 28px 6px;padding:18px 22px 4px;border-top:none}
+.case .case-body{border-top-color:var(--sky-card-rule)}
+.case .beat .beat-label,.case .beat.principle .beat-label{font-family:var(--mono);font-weight:500;letter-spacing:0;color:var(--sky-card-ident)}
+.case .beat p,.case .beat.result p{color:var(--sky-card-text);font-size:17.5px;line-height:1.72;max-width:68ch}
+.case .beat p b,.case .beat.result p b{color:var(--sky-card-title)}
+.case .beat.approach,.case .beat.principle{background:var(--sky-veil)}
+.case .beat.principle p{color:var(--sky-card-title);font-weight:600}
+/* the cue between cases: a way on, so no gold */
+.case-next{color:var(--sky-text)}
+.case-next .ic{color:var(--sky-soft)}
+.case-next:hover,.case-next:hover .ic{color:var(--sky-heading)}
+/* a card under the pointer keeps its own light; no ring (the drawing replaying already says which) */
+.case.is-focus,.deep.is-focus{box-shadow:var(--sky-card-shadow)}
+.panel.is-focus{box-shadow:var(--sky-panel-shadow)}
+@media(max-width:600px){
+  .arrival[data-seam="casefiles"] ~ main .tiles.four.entries{grid-template-columns:1fr}
+  .case figure.figure{margin:14px 10px 4px;padding:14px 12px 4px;border-radius:12px}
+  .case .beat p,.case .beat.result p{font-size:16.5px}
+}
+
+/* ==========================================================================
+   Built (round 2, 1 Dec 2026): the Craft sky
+   The grids (the numbers, the staircase, the tiles) keep the full width; the reading sections hold to 880px.
+   ========================================================================== */
+.arrival[data-seam="built"] ~ main > :is(.intro,#tracker,#harness,#words){max-width:880px}
+.arrival[data-seam="built"] ~ main section[id]{scroll-margin-top:24px}
+.arrival[data-seam="built"] ~ main .stats .stat,.stair,.deep{background:var(--sky-card-bg);border:1px solid var(--sky-card-edge);box-shadow:var(--sky-card-shadow);border-radius:var(--radius-n)}
+/* the staircase: each step's bar rises in strength as it rises in height; nothing on it is gold */
+.stair::before{background:rgba(var(--sky-cell),.14)}
+.stair:nth-child(2)::before{background:rgba(var(--sky-cell),.24)}
+.stair:nth-child(3)::before{background:rgba(var(--sky-cell),.36)}
+.stair:nth-child(4)::before{background:rgba(var(--sky-cell),.5)}
+.stair:nth-child(5)::before{background:rgba(var(--sky-cell),.7)}
+.stair .shape{font-family:var(--mono);font-weight:500;color:var(--sky-card-ident)}
+.stair .shape .ic{color:var(--sky-card-soft)}
+.stair h3,.stair li b{color:var(--sky-card-title)}
+.stair li{border-top-color:var(--sky-card-rule)}
+.stair li span{color:var(--sky-card-text)}
+/* the deepest one */
+.deep{padding:28px 32px}
+.deep .goal,.deep .goal b{color:var(--sky-card-title)}
+.deep figure.figure{padding:20px 22px 4px;margin:0 0 6px}
+.deep .record{padding:16px 22px 14px;margin-top:22px;border-top:none}
+.gate{background:var(--sky-veil);color:var(--sky-card-text)}
+.gate b,.gate .g{color:var(--sky-card-title)}
+.gate .g .ic{color:var(--sky-mark)}   /* a stop point: a plain gold mark */
+.deep .how{color:var(--sky-card-text);font-size:17.5px;line-height:1.72;max-width:68ch}
+.deep .how b{color:var(--sky-card-title)}
+/* the harness: the panel holds only the drawing, so the panel is the frame */
+#harness .panel{border:none;box-shadow:none;padding:20px 22px 4px}
+.strip span{background:var(--sky-veil-2);color:var(--sky-soft)}
+@media(max-width:600px){
+  .deep{padding:22px 18px}
+  .deep :is(figure.figure,.record){margin-left:-10px;margin-right:-10px;border-radius:12px}
+  .deep figure.figure{padding:16px 14px 4px}
+  .deep .record{padding:14px 14px 12px}
+  #harness .panel{padding:16px 14px 4px;border-radius:12px}
+  .deep .how{font-size:16.5px}
+}
+
+/* ==========================================================================
+   Chapters (round 1, 1 Dec 2026): the Bookshelf sky, morning light
+   White note cards with the night's blues as ink; the sixteen drawings keep their light style, unredrawn.
+   ========================================================================== */
+.model h3{color:var(--sky-card-title)}
+.model .src{color:var(--sky-card-ident)}
+.model .src b{color:var(--sky-card-text)}
+.model .saying{color:var(--sky-card-title)}
+.model .viz{border-bottom-color:var(--sky-card-rule)}
+.model .practice{border-top-color:var(--sky-card-rule)}
+.model .practice .lab{color:var(--sky-card-title)}
+.model .practice .txt{color:var(--sky-card-text)}
+.model .practice .txt b{color:var(--sky-card-title)}
+.model.is-focus{box-shadow:var(--sky-card-shadow)}   /* the others step back; no ring on the card */
+.shelf-note{color:var(--sky-card-text)}
+.shelf-note b{color:var(--sky-card-title)}
+/* the timeline: quiet marine dots on a quiet line; the chosen one a plain amber dot of the same size, no ring;
+   the keyboard alone gets a thin ring round the dot it reaches */
+.timeline .k-axis{stroke-opacity:.3}
+.timeline .k-faint{stroke:rgba(44,95,124,.25)}
+.timeline .k-text{fill:var(--sky-quiet)}
+.timeline .note{fill:var(--marine);fill-opacity:.7;transition:fill .2s ease,fill-opacity .2s ease}
+.timeline .note.undated{fill:var(--sky-mark);fill-opacity:.4;stroke:none}
+.timeline a:focus-visible .note{fill:var(--sky-mark);fill-opacity:1}
+@media (hover:hover){ .timeline a:hover .note{fill:var(--sky-mark);fill-opacity:1} }
+.timeline a:focus-visible .hit-dot{stroke:var(--sky-focus);stroke-width:1.5}
+.diagram .tip rect{fill:var(--sky-tip)}
+
+/* ==========================================================================
+   Frames, Clarity and Deconstruct (round 3, 1 Dec 2026): the Compass sky, early morning
+   The page's own words take the sky's blues; anything a reader plays with is a stage and keeps its light colours
+   inside, unredrawn: Clarity's game panels, Deconstruct's scenes and Frames' films. The films and scenes keep a soft
+   tone each, carried into the morning's hue. frames.css and deconstruct.css load after this file, so every rule here
+   is scoped to its page and wins on specificity.
+   ========================================================================== */
+/* the stages' ink in the morning's blues, never black: the near-black ink becomes the heading blue, the soft ink the body
+   blue and the faint ink the identifier blue (4.5:1 on the sky, 4.8:1 on the tones, 5.7:1 on white), so the old faint
+   grey (2.7:1 here) no longer fails; marine and amber, the drawings' colours, are unchanged */
+:is(.arrival[data-seam="frames"],.arrival[data-seam="clarity"],.arrival[data-seam="deconstruct"]) ~ main{--ink:#0F3A5F;--ink-soft:#2D5574;--ink-faint:#456B88}
+:is(.arrival[data-seam="frames"],.arrival[data-seam="clarity"],.arrival[data-seam="deconstruct"]) ~ main > :is(.intro,.coda,#words){max-width:880px}
+:is(.arrival[data-seam="frames"],.arrival[data-seam="clarity"],.arrival[data-seam="deconstruct"]) ~ main > .intro{padding-bottom:30px}
+:is(.arrival[data-seam="frames"],.arrival[data-seam="clarity"],.arrival[data-seam="deconstruct"]) ~ main section[id]{scroll-margin-top:24px}
+:is(.arrival[data-seam="frames"],.arrival[data-seam="deconstruct"]) ~ main > .coda{color:var(--sky-soft)}
+
+/* ---- Frames: the film ---- */
+/* each frame's tone carried into the morning's hue at the lightness it had (FRAME-01's was already there) */
+.arrival[data-seam="frames"] ~ main #frame-02{--tone:#E4EBF3}
+.arrival[data-seam="frames"] ~ main #frame-03{--tone:#EAF0F5}
+.arrival[data-seam="frames"] ~ main #frame-04{--tone:#E6EDF2}
+/* the drawings sit on their tone, not on cards: no card shadow inside a film */
+.arrival[data-seam="frames"] ~ main .film .tile{box-shadow:none}
+/* the cues between screens: a way on, so no amber */
+.arrival[data-seam="frames"] ~ main .cue{color:var(--sky-text)}
+.arrival[data-seam="frames"] ~ main .cue .ic{color:var(--sky-soft)}
+.arrival[data-seam="frames"] ~ main .cue:hover{color:var(--sky-heading)}
+.arrival[data-seam="frames"] ~ main .privacy{color:var(--sky-quiet)}
+/* the dark islands (the film strip, the strip at the top of the window, the departures board): the keyboard's ring
+   is ice there, since the morning's marine ring would vanish on marine-deep */
+.tiles.entries.frames :focus-visible,.tiles.entries.frames .tile.entry:focus-visible,.reel :focus-visible,.says.board :focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+/* during a tour stop the strip at the top of the window steps aside: it would sit over the dim and read as part of the stop */
+html.touring .reel{visibility:hidden}
+
+/* ---- Clarity: the games ---- */
+.arrival[data-seam="clarity"] ~ main > :is(.tiles,section){max-width:880px}
+.arrival[data-seam="clarity"] ~ main .tiles.entries.games{grid-template-columns:repeat(2,1fr)}
+.arrival[data-seam="clarity"] ~ main .ex{box-shadow:var(--sky-card-shadow);border-radius:var(--radius-n)}
+.arrival[data-seam="clarity"] ~ main .tile .tell{color:var(--sky-card-text)}
+.arrival[data-seam="clarity"] ~ main .tile .tell b{color:var(--sky-card-title)}
+@media(max-width:600px){ .arrival[data-seam="clarity"] ~ main .tiles.entries.games{grid-template-columns:1fr} }
+
+/* ---- Deconstruct: the scenes ---- */
+.arrival[data-seam="deconstruct"] ~ main > .tiles{max-width:880px}
+.arrival[data-seam="deconstruct"] ~ main #deconstruct-02{--tone:#E4EBF3}
+.arrival[data-seam="deconstruct"] ~ main #deconstruct-03{--tone:#EAF0F5}
+.arrival[data-seam="deconstruct"] ~ main .dx-run .ic{color:var(--sky-mark)}
+@media(max-width:860px){
+  /* the question card at the foot of a phone: white, with a soft shadow above it, so the rows sliding under it stay apart */
+  .arrival[data-seam="deconstruct"] ~ main .dx-guide{box-shadow:0 -10px 26px rgba(15,36,54,.13)}
+}
+
+/* ==========================================================================
+   Models, Operator and Knowledge (round 4, 1 Dec 2026): the reading pages
+   Models and Operator in the Compass sky, Knowledge in the Bookshelf sky. White cards with the sky's blues as ink;
+   every drawing keeps its light style, unredrawn. Knowledge's bookshelf stays exactly as it was, in its white panel.
+   ========================================================================== */
+:is(.arrival[data-seam="models"],.arrival[data-seam="operator"],.arrival[data-seam="knowledge"]) ~ main > .intro{max-width:880px}
+/* an idea's or a model's definition, in the card's inks (Chapters' cards carry a saying instead) */
+.model .def{color:var(--sky-card-text)}
+.model .def b{color:var(--sky-card-title)}
+
+/* ---- Models ---- */
+/* the strip that names the five in order: a white card; the names stay marine */
+.arrival[data-seam="models"] ~ main div.spine{background:var(--sky-card-bg);box-shadow:var(--sky-card-shadow);color:var(--sky-card-text)}
+
+/* ---- Operator: one reading measure, as Systems ---- */
+.arrival[data-seam="operator"] ~ main > section{max-width:880px}
+/* the five bars sat on the paper; on the morning their tracks would vanish, so they share one white card.
+   Each bar is a small drawing: its width is the rect's own attribute, and it still fills once from the left (motion.css) */
+.traits{background:var(--sky-card-bg);border-radius:var(--radius);box-shadow:var(--sky-card-shadow);padding:24px 26px 12px}
+.trait .trait-head{color:var(--sky-card-title)}
+.traits .bar svg{display:block;width:100%;height:100%}
+.traits .bar .fill{fill:var(--marine);transform-box:fill-box}
+.traits + .lead{margin-top:22px;margin-bottom:0}
+.strength,.belbin .b-card,.interlock{background:var(--sky-card-bg);border:1px solid var(--sky-card-edge);box-shadow:var(--sky-card-shadow)}
+.strength h3,.belbin .b-card h3{color:var(--sky-card-title)}
+.strength p,.belbin .b-card p,.chain .desc{color:var(--sky-card-text)}
+.strength p,.chain .desc{font-size:16.5px;line-height:1.65;max-width:68ch}
+.belbin .b-card p{font-size:15.5px;line-height:1.6}
+.chain .desc b{color:var(--sky-card-title)}
+.chain .link-row+.link-row{border-top-color:var(--sky-card-rule)}
+/* the ranks are identifiers: Plex Mono in the identifier blue on the sky's tint (they were amber, and gold never colours text here) */
+.rank{background:var(--sky-tile-bg);color:var(--sky-card-ident)}
+.belbin .b-card .b-rank{font-family:var(--mono);font-weight:400;color:var(--sky-card-ident)}
+@media(max-width:600px){ .traits{padding:20px 18px 8px} .strength p,.chain .desc{font-size:16px} }
+
+/* ---- Operator: the ring and the four steps, one card under the thesis ----
+   The constellation that sat on the home hero, in the morning's inks: the ring on the left, the four interlock steps
+   on the right (the ring above them on a phone). A step lights its arc and its names; a name lights its step, shows
+   its small card and is a way to its own card further down (operator.js; the ring itself is still run by site.js).
+   It draws itself in once as it comes into view, then holds still. */
+.arrival[data-seam="operator"] ~ main :is(section[id],.strength[id],.b-card[id]){scroll-margin-top:24px}
+.ring-card{padding:28px 30px 26px}
+.ring-card h2{margin-bottom:10px}
+.ring-card .lead{margin-bottom:18px}
+/* the ring takes the wider half: about a fifth larger than it was drawn on the home hero, its names with it */
+.ring-body{display:grid;grid-template-columns:minmax(0,480fr) minmax(0,314fr);gap:8px 26px;align-items:center}
+/* the figure is the ring, then one slot under it: the caption sits there, and so does the small card beside a name
+   while it is up (operator.js sizes the slot to the tallest card, so nothing below moves). The card is pinned to the
+   slot over whatever place site.js gives it, so it never covers the ring, its lit arc or the lit name. */
+.ring-card .hero-map{display:grid;grid-template-columns:minmax(0,1fr);position:relative;max-width:none;margin:0;--t0:0s}
+.ring-card .hero-map > svg{grid-area:1 / 1}
+.ring-card .hero-map > :is(.map-cap,.def-card){grid-area:2 / 1;align-self:start}
+.ring-card .map-cap{color:var(--sky-card-ident);font-size:13px;margin:6px 6px 0;transition:opacity .15s ease}
+.ring-card .hero-map.has-card .map-cap{opacity:0;visibility:hidden}
+.ring-card .map-hint .by-touch{display:none}
+@media(hover:none),(pointer:coarse){ .ring-card .map-hint .by-point{display:none} .ring-card .map-hint .by-touch{display:inline} }
+.ring-card .hero-map .def-card{position:relative;left:0!important;top:0!important;width:auto!important;margin:4px 0 0}
+.ring-card .hero-map .def-card.is-ghost{visibility:hidden;opacity:0;box-shadow:none}
+/* the drawing in the sky's blues; the thread is the seam's deeper amber, as drawing */
+.ring-card .constellation .bg-star{fill:var(--sky-card-ident);opacity:.28}
+.ring-card .constellation .orbit{stroke:var(--sky-card-rule)}
+.ring-card .constellation .thread{stroke:var(--sky-mark);stroke-width:1.6;stroke-linecap:round;opacity:.9;transition:opacity .2s ease,stroke-width .2s ease}
+.ring-card .constellation .star-halo.lead{fill:var(--sky-mark)}
+.ring-card .constellation .core{fill:#fff;stroke:var(--sky-mark)}
+.ring-card .constellation :is(.star-label,.core-label,.stage){stroke:#fff}
+.ring-card .constellation .core-label{stroke:none}
+.ring-card .constellation .star-label{fill:var(--sky-card-text)}
+.ring-card .constellation .star-label.lead,.ring-card .constellation .core-label{fill:var(--sky-card-title)}
+.ring-card .constellation .stage{fill:#8A6215;cursor:default;transition:opacity .2s ease}   /* the step words on the ring: amber that passes AA on white */
+/* the thread draws round once, arc after arc, each for its own share of the ring */
+.is-playing .ring-card .constellation .thread.d-draw,.ring-card .is-playing .constellation .thread.d-draw{animation-duration:var(--dur,.6s);animation-timing-function:linear}
+/* a name reached by keyboard: one thin ring in the sky's focus blue round the name (the shared outline for focusable
+   parts would draw a second, heavier one outside it) */
+.ring-card .constellation .hit:focus-visible{outline:none;stroke:var(--sky-focus);stroke-width:1.8}
+/* a step lit: its arc and its names stay, the others step back */
+.ring-card .constellation.has-step:not(.has-def) [data-step]:not(.is-lit){opacity:.24}
+.ring-card .constellation .thread.is-lit{opacity:1;stroke-width:2.6}
+.ring-card .constellation.has-def .thread:not(.is-lit){opacity:.12}   /* a name's card is up: only its own step's arc stays */
+.ring-card .constellation.has-def .stage:not(.is-lit){opacity:.22}
+/* the steps beside it: the stage word over its line; the lit one on the sky's tint, the others stepping back */
+.ring-card .chain .link-row{grid-template-columns:1fr;gap:3px;padding:13px 12px;margin:0 -12px;border-radius:12px;cursor:pointer;transition:background-color .2s ease,opacity .2s ease}
+.ring-card .chain .link-row+.link-row{border-top-color:transparent}
+.ring-card .chain .stage{color:var(--sky-em)}
+.ring-card .chain.has-step .link-row:not(.is-lit){opacity:.5}
+.ring-card .chain .link-row.is-lit{background:var(--sky-tile-bg)}
+html:not(.js) .ring-card .chain .link-row{cursor:auto}
+/* the small card beside a name: the night's navy, never near black */
+.ring-card .def-card{background:#0F2436;box-shadow:0 8px 20px rgba(15,36,54,.16);font-size:13.5px}
+.ring-card .def-card .src{color:rgba(201,220,232,.78)}
+.ring-card .def-card p{color:#E6EEF4}
+.ring-card .def-card .prac{color:#C9DCE8}
+.ring-card .def-card .prac span{color:#E2A93B}
+.ring-card .def-card p + p:not(.prac){margin-top:6px}
+/* the card a name leads to: a soft outline all round it in the heading blue, which fades after about two seconds
+   (operator.js adds is-landed and takes it off again); never a bar on one side. With reduced motion it simply shows,
+   then goes. The card takes the keyboard's focus without the hard ring, since the outline already says where it is. */
+.is-landed{outline:2px solid rgba(15,58,95,.5);outline-offset:5px;border-radius:var(--radius);animation:landed 2.4s ease-out both}
+section.is-landed{outline-offset:12px}
+@keyframes landed{0%,62%{outline-color:rgba(15,58,95,.5)}100%{outline-color:rgba(15,58,95,0)}}
+.arrival[data-seam="operator"] ~ main :is(section,.strength,.b-card)[tabindex="-1"]:focus{outline:none;border-radius:var(--radius)}
+.arrival[data-seam="operator"] ~ main :is(section,.strength,.b-card).is-landed[tabindex="-1"]:focus{outline:2px solid rgba(15,58,95,.5)}
+@media(max-width:860px){
+  .ring-body{grid-template-columns:minmax(0,1fr)}
+  .ring-card .hero-map{max-width:480px;margin:0 auto 6px;width:100%}
+  /* one column: the slot is only as tall as what is in it, so no gap is left under the caption; a card that opens
+     takes the caption's place and the steps make room for it. While it is down the card is out of the flow. */
+  .ring-card .hero-map .def-card.is-ghost{display:none}
+  .ring-card .hero-map .def-card:not(.is-on){position:absolute;opacity:0;transition:none}
+}
+@media(max-width:600px){ .ring-card{padding:22px 18px 16px} }
+/* a phone: the ring's names at 12px or more on the screen (13 of the drawing's units at 390 wide); the step words a size under */
+@media(max-width:480px){
+  .ring-card .constellation .star-label,.ring-card .constellation .core-label{font-size:13px}
+  .ring-card .constellation .stage{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ring-card .constellation .thread,.ring-card .constellation .stage,.ring-card .chain .link-row,.ring-card .map-cap{transition:none}
+  .is-landed{animation:none}
+}
+
+/* ---- Knowledge ---- */
+/* "Try it" is the card's own mark and stays amber, in the deeper shade that passes AA on white (5.5:1) */
+.arrival[data-seam="knowledge"] ~ main .model .practice .lab{color:#8A6215}
+
+/* ---- Operator's horizon: the morning light over the early morning is 1.04:1, so it cannot be seen. As on Chapters,
+   the ending keeps its data-next-sky and the horizon is left undrawn; the slow dissolve carries the change alone.
+   (Placed after the phone rule above it, so the padding comes back on a phone too, for both.) ---- */
+.next-seam:is([data-next-sky="night"],[data-next-sky="bookshelf"]){padding-bottom:0}
+.next-seam[data-next-sky="bookshelf"]::after{content:none}
+
+/* ==========================================================================
+   The pages that hang from AI Work (round 5, 1 Dec 2026): Scorecard, the five output pages and the released
+   board, in the Craft sky. Everything the scripts write between their markers stays as written: every panel is
+   a white lit frame, applied by selector, as AI Work's are. The words round the frames (headings, leads, the run
+   line, the notes) sit on the sky.
+   ========================================================================== */
+:is(.outpage,.scorepage) main section[id]{scroll-margin-top:24px}
+/* the links under the band: pills in the sky's tint */
+.intro .hero-links{margin-top:22px}
+.intro .hero-links a{background:var(--sky-pill-bg);color:var(--sky-pill-fg)}
+.intro .hero-links a:hover,.intro .hero-links a:focus-visible{background:var(--sky-pill-hover-bg)}
+.scorepage #numbers{padding-top:26px}
+/* the frames: each panel a script writes, the board's picture, the board itself, and the tray that copies whatever
+   lit up off screen. Inside, the faint ink is #5A6B6F, which passes AA on white (5.6:1), on a sheet's grey header
+   row (5.1), on a held row's amber tint (4.9) and on a lit row's marine tint (4.7); it was #7E8E92, 3.4:1 on white. */
+:is(.outpage,.scorepage) main .panel,.board-shot,.board-stage,.peek{--ink:#172529;--ink-soft:#4F6166;--ink-faint:#5A6B6F;--marine:#2C5F7C;--amber:#B07E23;--panel:#FFFFFF;color-scheme:light;background:#fff;color:var(--ink);border:none;box-shadow:none;border-radius:var(--radius-n)}
+:is(.outpage,.scorepage) main .panel :where(b,strong),.peek :where(b,strong){color:var(--ink)}   /* low specificity, so a drawn label keeps its own colour */
+:is(.outpage,.scorepage) main .panel :where(a){color:var(--marine);border-bottom-color:rgba(44,95,124,.35)}
+:is(.outpage,.scorepage) main .panel .badge{background:var(--marine-tint);color:var(--marine)}
+:is(.outpage,.scorepage) main .panel:hover .badge{background:var(--marine);color:#fff}
+:is(.outpage,.scorepage) main .panel .badge.amber{background:var(--amber-tint);color:var(--amber)}
+:is(.outpage,.scorepage) main .panel:hover .badge.amber{background:var(--amber);color:#fff}
+:is(.outpage,.scorepage) main .panel :focus-visible,.board-shot:focus-visible{outline-color:var(--marine)}
+.linked [data-src]:focus-visible{outline:none}   /* a linked item keeps its own inset marine ring; never a second ring round it */
+.peek{box-shadow:0 0 0 2px var(--marine),0 18px 40px rgba(5,14,22,.5)}
+/* the verdicts written in amber on an amber tint ("bar not met", "confirm", "refused"): the deeper amber, 4.8:1 there */
+.costs td.notmet .verdict,.rows .st.confirm,.ans .st.refused{color:#8A6215}
+/* on the sky: the run line is an identifier on the veil, its tick a gold mark; the notes under a frame */
+.out-run{background:var(--sky-veil-2);color:var(--sky-card-ident)}
+.out-run b{color:var(--sky-card-title)}
+.out-run .ic{color:var(--sky-mark)}
+:is(.outpage,.scorepage) section > .note{color:var(--sky-card-ident)}
+:is(.outpage,.scorepage) section > .note b{color:var(--sky-card-text)}
+:is(.outpage,.scorepage) section > .note a{color:var(--sky-link)}
+/* a stop's pictogram beside a heading: a gold mark on a gold tint, as Built's gates are */
+:is(.outpage,.scorepage) h2 .badge.amber{background:rgba(var(--sky-mark-rgb),.16);color:var(--sky-mark)}
+/* the released board's own page: the band and the board share its wider measure */
+.boardview .intro{padding-bottom:12px}
+.board-wide{padding-left:32px;padding-right:32px}
+@media(max-width:640px){ .board-wide{padding-left:12px;padding-right:12px} }
+
+/* ==========================================================================
+   Home: the field, the four threads, the nine works (home.js)
+   ========================================================================== */
+body.home .wrap{max-width:var(--wide)}
+.field{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 78% 30%,#1D4766 0%,var(--night-2) 38%,var(--night) 100%)}
+.field::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(rgba(15,36,54,0),var(--night));pointer-events:none;z-index:1}
+.field canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.field-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}   /* the settled seam's lit end, over the canvas */
+.field-light mask path{fill:none;stroke:#fff;stroke-width:18;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}   /* on a phone, draws the continuous seam in */
+.field-in{position:relative;z-index:2;min-height:clamp(540px,76vh,700px);display:flex;flex-direction:column;justify-content:center;padding-top:24px;padding-bottom:64px;pointer-events:none}
+.field-in .wrap{width:100%}
+.hero-copy{max-width:520px;pointer-events:auto}
+.field .eyebrow{color:#9FBCD0}
+.field .eyebrow .dot{color:var(--gold)}
+.field h1{font-weight:800;font-size:clamp(44px,7vw,80px);line-height:1;letter-spacing:-.035em;margin:16px 0 16px}
+.field .role{font-weight:600;font-size:clamp(18px,2.2vw,21px);line-height:1.42;color:var(--ice);max-width:500px;letter-spacing:-.01em;margin-bottom:0}
+.field .saying{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);max-width:460px}
+.field .saying .from{font-family:var(--mono);font-size:12px;color:var(--kick);display:flex;align-items:center;gap:8px}
+.field .saying .from i{display:inline-block;width:18px;height:2px;background:var(--gold);border-radius:2px}
+.field .saying .say-line{font-weight:700;font-size:clamp(21px,2.6vw,26px);line-height:1.3;letter-spacing:-.015em;margin-top:8px;min-height:2.6em;color:#fff}
+.field .saying .say-line em{font-style:normal;color:var(--gold)}
+.hero-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.field .btn{font:inherit;font-weight:700;font-size:14.5px;border:none;border-radius:999px;padding:10px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background-color .15s,color .15s,transform .15s}
+.field .btn.gold{background:var(--gold);color:var(--night)}
+.field .btn.gold:hover{background:var(--gold-hi);transform:translateY(-1px)}
+.field .btn.ghost{background:var(--veil-2);color:#fff}
+.field .btn.ghost:hover{background:rgba(255,255,255,.2)}
+.field .btn svg{width:16px;height:16px}
+.field .hint{font-size:12.5px;color:var(--quiet);margin-top:14px;font-family:var(--mono)}
+
+.home-sec h2{display:block;font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.025em;margin:12px 0 12px;text-wrap:balance}
+.home-sec .lead{margin-bottom:0}
+.home-sec .lead + .lead{margin-top:12px}
+
+/* the loom: one seam comes in at the lower left and splits into four threads, one for each idea */
+.loom{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.strands{position:relative;height:360px}
+.strand-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.strand-svg > path{fill:none;stroke-linecap:round}   /* the threads; a brushstroke's filled shapes sit in g.brush */
+.strand-svg .trunk{stroke:none}   /* measured for the light's way; the trunk itself is inked as a brushstroke */
+.strand-svg .str{stroke:rgba(226,169,59,.28);stroke-width:1.6;transition:stroke .4s,stroke-width .4s}
+.strand-svg .str.on{stroke:var(--gold);stroke-width:2.6}
+.strand-svg .knot{fill:var(--gold);fill-opacity:.35;transition:fill-opacity .4s}
+.strand-svg .knot.on{fill-opacity:1}
+.strand-svg .join{fill:var(--gold)}
+.strand-svg .spark{fill:#FFE6A8}
+.spools{position:absolute;right:0;top:0;bottom:0;width:52%;display:flex;flex-direction:column;justify-content:space-between;padding:8px 0}
+.spool{font:inherit;text-align:left;background:none;border:none;color:var(--quiet);cursor:pointer;padding:8px 10px 8px 26px;border-radius:12px;display:flex;flex-direction:column;gap:2px;transition:color .3s,background-color .3s}
+.spool .sp-name{scroll-margin-top:120px}   /* the thread's anchor sits on its name, so arriving by a knot never focuses the button */
+.spool:hover{color:#fff;background:rgba(255,255,255,.04)}
+.spool .sp-name{font-weight:800;font-size:clamp(17px,1.9vw,21px);letter-spacing:-.015em;line-height:1.2}
+.spool .sp-src{font-family:var(--mono);font-size:11.5px;color:var(--quiet);transition:color .3s}
+.spool[aria-pressed="true"]{color:#fff}
+.spool[aria-pressed="true"] .sp-src{color:var(--gold)}
+.spool.lit:not([aria-pressed="true"]){color:var(--ice)}
+.reading{border-left:1px solid var(--rule);padding:6px 0 6px 36px;min-height:280px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.r-num{font-family:var(--mono);font-size:12px;color:var(--quiet);letter-spacing:.04em}
+.r-quote{font-weight:700;font-size:clamp(23px,2.7vw,31px);line-height:1.28;letter-spacing:-.02em;color:#fff;min-height:3.9em}
+.r-quote em{font-style:normal;color:var(--gold)}
+.r-src{font-family:var(--mono);font-size:12.5px;color:var(--kick)}
+.r-src a{color:var(--ice)}
+.r-go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--night);background:var(--gold);padding:9px 16px;border-radius:999px;border-bottom:none;transition:background-color .15s,transform .15s}
+.r-go:hover{background:var(--gold-hi);transform:translateY(-1px)}
+.r-go svg{width:15px;height:15px}
+.q-in{animation:qin .5s cubic-bezier(.2,.75,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* the works: nine pieces, each poster in a lit frame, the gold running in the joins between the ones a thread holds */
+.works-wrap{position:relative;margin-top:30px}
+.works-wrap .pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative;z-index:1}   /* scoped: Deconstruct's index is .tiles.pieces too */
+.piece{display:flex;flex-direction:column;background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius-n);overflow:hidden;color:inherit;border-bottom:1px solid rgba(255,255,255,.06);position:relative;
+  transition:transform .35s cubic-bezier(.2,.75,.2,1),box-shadow .3s,opacity .35s,filter .35s;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px))}
+.piece:hover,.piece:focus-visible{--lift:-4px;box-shadow:0 20px 44px rgba(0,0,0,.35)}
+.piece .art{aspect-ratio:3/2;display:block;position:relative;overflow:hidden;border-radius:0}
+.piece .art svg{width:100%;height:100%;display:block}
+.art.tint-ice{background:#E4EDF3}
+.art.tint-deep{background:#1F4C6E}
+.art.tint-sand{background:#F7EFDD}
+.art.tint-sky{background:#DCEBF4}
+.piece .body{padding:16px 18px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.piece .kind{font-family:var(--mono);font-size:11.5px;color:var(--quiet)}
+.piece h3{font-size:17.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25;color:#fff}
+.piece .line{font-size:14px;color:var(--body);line-height:1.5}
+.piece .ties{display:flex;gap:6px;margin-top:auto;padding-top:10px}
+.tie{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.07);color:var(--kick);display:inline-flex;align-items:center;justify-content:center;transition:background-color .2s,color .2s}
+.tie .ic{width:14px;height:14px}
+.pieces.filtering .piece:not(.on){opacity:.42;filter:saturate(.6)}
+.piece.on .tie.on{background:var(--gold);color:var(--night)}
+.works-seam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+/* the seam's halo, on its own layer under the ink, screened over the page: over the night it glows as before, over a
+   pale poster it lifts the colour warmer and lighter, never into a stain (screen can only lighten) */
+.works-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible;mix-blend-mode:screen}
+.works-seam.is-away ~ .works-light .seam-halo{animation-play-state:paused}
+/* the seam is inked as a brushstroke (#seamInk); the wide white path in the mask draws it in, and its lit end (#seamLight) comes up as the line arrives */
+.works-seam mask path{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.works-seam #joints circle{fill:var(--gold);transition:opacity .3s}
+/* the posters answer the pointer */
+.mv{transform-box:fill-box;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.2,.75,.2,1),opacity .4s}
+.grow{transform-origin:50% 100%}
+.lean{transform-origin:100% 100%}
+.piece:hover .up,.piece:focus-visible .up{transform:translateY(-6px)}
+.piece:hover .l1,.piece:focus-visible .l1{transform:translate(-8px,-12px)}
+.piece:hover .l3,.piece:focus-visible .l3{transform:translate(8px,12px)}
+.piece:hover .grow,.piece:focus-visible .grow{transform:scaleY(1.18)}
+.piece:hover .fly,.piece:focus-visible .fly{transform:translate(10px,-8px) rotate(-6deg)}
+.piece:hover .tilt,.piece:focus-visible .tilt{transform:rotate(-8deg)}
+.piece:hover .lean,.piece:focus-visible .lean{transform:rotate(10deg)}
+.piece:hover .pop,.piece:focus-visible .pop{transform:scale(1.14)}
+/* the two loops (the plane's bob, the live dot); home.js pauses them off screen or in a hidden tab */
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.idle{animation:bob 4.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+.is-away .idle,.is-away .pulse,html.is-hidden .idle,html.is-hidden .pulse{animation-play-state:paused}
+
+#tours{padding-top:40px}
+/* without JavaScript the controls that need it step aside; the words, the threads' names and the works all show */
+html:not(.js) #orderBtn,html:not(.js) .field .hint,html:not(.js) .reading{display:none}
+
+@media(max-width:980px){
+  .works-wrap .pieces{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .loom{grid-template-columns:1fr;gap:18px}
+  .reading{border-left:none;border-top:1px solid var(--rule);padding:24px 0 0;min-height:0}
+}
+@media(max-width:640px){
+  .wrap,body.home .wrap{padding-left:18px;padding-right:18px}
+  .field-in{justify-content:flex-start;padding-top:20px;min-height:700px}
+  .works-wrap .pieces{grid-template-columns:1fr;padding:0 14px}   /* room at the sides for the seam's light */
+  .strands{height:300px}
+  .spools{width:60%}
+  .spool{padding:6px 6px 6px 24px}
+  .r-quote{min-height:0}
+  section{padding:48px 0 4px}
+}
+
+/* ---------- The sweep before going live (1 Dec 2026): four places a reader could not read or reach ---------- */
+/* Frames' departures board: the lit checkpoint's ground was lightened twice (white at 12 and 18 per cent over the navy),
+   so its white words fell under AA. The highlight is a shade darker (8 and 10 per cent, ground #47697D) and the lit
+   checkpoint's words are full white (5.9:1), its small labels 85 per cent (4.8:1); the column heads 70 per cent on the
+   navy (5.6:1). A stage not yet reached stays dimmed, as drawn. frames.css is untouched. */
+html[data-sky] .board .board-k{color:rgba(255,255,255,.7)}   /* html[data-sky] lifts these over frames.css, which loads after this file */
+html[data-sky] .is-stepping .board .say.is-now{background:rgba(255,255,255,.08)}
+html[data-sky] .is-stepping .board .post.is-now{background:rgba(255,255,255,.1)}
+html[data-sky] .is-stepping .board .post.is-now,html[data-sky] .is-stepping .board .post.is-now :is(.tell,.plever){color:#fff}
+html[data-sky] .is-stepping .board .post.is-now .k{color:rgba(255,255,255,.85)}
+/* a swimlane's caption names its own key, "Amber", in amber: the deeper amber on the white frame (5.5:1; it was 3.6) */
+.figure .fig-note b{color:#8A6215}
+/* home on a phone: the two small lines under the saying sit where the field is brightest; the Craft kicker's blue
+   keeps them at 4.7:1 or better there */
+@media(max-width:640px){ .field .saying .from,.field .hint{color:#9DB8CB} }
+/* Chapters' timeline under a finger: each dot has its own share of the space round it (rect.tap, written by
+   scripts/taps.py: up to 24px across on a phone, split half way to a neighbour, so stacked dots share a column and
+   no target covers another dot). A mouse keeps the small round target it had, so a name never shows from far off. */
+.timeline .tap{display:none;fill:transparent}
+@media (pointer:coarse){
+  .timeline .tap{display:inline}
+  .timeline a .hit-dot{pointer-events:none}
+}
+
+/* ---------- Reduced motion: everything complete, nothing moves ---------- */
+@media (prefers-reduced-motion:reduce){
+  .idle,.pulse,.q-in,.seam-halo{animation:none}
+  .seam-halo{opacity:1}
+  .seam-light{transition:none}
+  .piece,.mv,.strand-svg .str,.next-name{transition:none}
+  .piece:hover,.piece:focus-visible{--lift:0px}
+  .piece:hover .mv,.piece:focus-visible .mv{transform:none}
+}

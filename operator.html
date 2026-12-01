@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-sky="compass">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#2C5F7C">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120"><link rel="stylesheet" href="night.css?v=20261201n"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#DCE8F1">
 <title>Operator | Megat Jazly</title>
 <meta name="description" content="How Megat Jazly works: INFJ-A, CliftonStrengths top 5 (Ideation, Strategic, Input, Empathy, Deliberative), Belbin Monitor Evaluator and Implementer, and how they interlock."><meta property="og:type" content="website"><meta property="og:site_name" content="Megat Jazly"><meta property="og:title" content="Operator | Megat Jazly"><meta property="og:description" content="How Megat Jazly works: INFJ-A, CliftonStrengths top 5 (Ideation, Strategic, Input, Empathy, Deliberative), Belbin Monitor Evaluator and Implementer, and how they interlock."><meta property="og:url" content="https://mjazzly.github.io/operator.html"><meta property="og:image" content="https://mjazzly.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script src="sky.js?v=20261201d"></script>
 </head>
 <body>
 <!--ICONS-->
@@ -63,6 +64,9 @@
 <symbol id="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0"/><path d="M12 17.5V21M9 21h6"/></symbol>
 </svg>
 <!--/ICONS-->
+<header class="arrival" data-seam="operator">
+  <canvas class="arrival-field" aria-hidden="true"></canvas>
+  <svg class="arrival-seam" aria-hidden="true"></svg>
 <nav class="top" aria-label="Site"><a class="skip" href="#main">Skip to the content</a><div class="wrap">
   <a class="brand" href="index.html"><span class="seam silver" aria-hidden="true"></span><span class="brand-name">Megat Jazly</span><span class="seam" aria-hidden="true"></span></a>
   <div class="shelves">
@@ -75,7 +79,7 @@
           <a class="go" href="dashboards.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span><span><b>Dashboards</b><span class="go-line">Two dashboards, two decisions, every number checked</span></span></a>
           <a class="go" href="casefiles.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-folder"/></svg></span><span><b>Case Files</b><span class="go-line">Four cases from delivery work, told end to end</span></span></a>
           <a class="go" href="built.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-puzzle"/></svg></span><span><b>Built</b><span class="go-line">Everything built with Claude, from prompt to app</span></span></a>
-          <a class="go" href="index.html#systems"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
+          <a class="go" href="systems.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
         </div>
       </div></div></div>
     </details>
@@ -104,13 +108,94 @@
     </details>
   </div>
 </div></nav>
-<div class="wrap" id="main" tabindex="-1">
-
-<header class="hero">
-  <div class="eyebrow">Operator Profile <span class="dot">·</span> How I Work</div>
-  <h1>The operating manual</h1>
-  <p class="thesis">Three assessments taken years apart, 16Personalities, CliftonStrengths and Belbin, show the same pattern in how I work: <b>I generate options, weigh them carefully, then build the chosen one into a system</b>. Below are the results, and <b>how the three fit together in day-to-day delivery</b>.</p>
+  <div class="wrap arrival-in" id="main" tabindex="-1">
+    <p class="kicker"><i></i>Compass · Operator</p>
+    <h1>The <em>operating manual</em></h1>
+    <p class="arrival-line">How I work, read through three assessments</p>
+    <ul class="thread-knots" aria-label="Threads through this page">
+      <li><a href="index.html#thread-hood">Under the hood</a></li>
+      <li><a href="index.html#thread-sys">Thinking in systems</a></li>
+    </ul>
+  </div>
 </header>
+
+<main class="wrap">
+
+<div class="intro">
+  <p class="lead">Three assessments taken years apart, 16Personalities, CliftonStrengths and Belbin, show the same pattern in how I work: <b>I generate options, weigh them carefully, then build the chosen one into a system</b>. Below are the results, and <b>how the three fit together in day-to-day work</b>.</p>
+</div>
+
+<section id="interlock">
+  <div class="interlock ring-card">
+    <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-link"/></svg></span>How they interlock</h2>
+    <p class="lead">Assessments are only useful if they predict behaviour. Together, these three describe one repeatable way of working, and you can see it in the systems on the <a href="systems.html">Systems</a> page.</p>
+    <div class="ring-body">
+      <figure class="figure hero-map" data-round="6000">
+        <svg class="diagram constellation" viewBox="-4 34 340 246" role="img" aria-label="How I work, drawn as a compass: INFJ-A at the centre, ringed by my top strengths and team roles in the order I use them. Generate: Ideation and Input. Filter: Strategic, Deliberative and Monitor Evaluator. Build: Implementer. Land: Empathy.">
+          <circle class="bg-star d-fade" cx="322" cy="112" r="1.1" style="--delay:0.21s"/>
+          <circle class="bg-star d-fade" cx="10" cy="104" r="1.1" style="--delay:0.26s"/>
+          <circle class="bg-star d-fade" cx="104" cy="104" r="1.5" style="--delay:0.31s"/>
+          <circle class="bg-star d-fade" cx="214" cy="110" r="1.1" style="--delay:0.36s"/>
+          <circle class="bg-star d-fade" cx="318" cy="232" r="1.1" style="--delay:0.42s"/>
+          <circle class="bg-star d-fade" cx="12" cy="224" r="1.5" style="--delay:0.47s"/>
+          <circle class="bg-star d-fade" cx="98" cy="196" r="1.1" style="--delay:0.52s"/>
+          <circle class="bg-star d-fade" cx="214" cy="196" r="1.1" style="--delay:0.57s"/>
+          <circle class="bg-star d-fade" cx="86" cy="46" r="1.1" style="--delay:0.83s"/>
+          <circle class="bg-star d-fade" cx="28" cy="206" r="1.5" style="--delay:0.94s"/>
+          <circle class="orbit d-fade" cx="156" cy="148" r="90"/>
+          <line class="spoke d-draw" pathLength="1" x1="143.7" y1="129.8" x2="105.7" y2="73.4" style="--delay:0.33s"/>
+          <line class="spoke d-draw" pathLength="1" x1="168.3" y1="129.8" x2="206.3" y2="73.4" style="--delay:0.52s"/>
+          <line class="spoke d-draw" pathLength="1" x1="174.7" y1="136.3" x2="232.3" y2="100.3" style="--delay:0.71s"/>
+          <line class="spoke d-draw" pathLength="1" x1="178.0" y1="148.0" x2="246.0" y2="148.0" style="--delay:0.91s"/>
+          <line class="spoke d-draw" pathLength="1" x1="174.7" y1="159.7" x2="232.3" y2="195.7" style="--delay:1.10s"/>
+          <line class="spoke d-draw" pathLength="1" x1="156.0" y1="170.0" x2="156.0" y2="238.0" style="--delay:1.30s"/>
+          <line class="spoke d-draw" pathLength="1" x1="134.0" y1="148.0" x2="66.0" y2="148.0" style="--delay:1.50s"/>
+          <path class="thread d-draw" pathLength="1" data-step="generate" d="M78.1 103.0 A90 90 0 0 1 218.5 83.3" style="--delay:2.10s;--dur:0.75s"/>
+          <path class="thread d-draw" pathLength="1" data-step="filter" d="M222.9 87.8 A90 90 0 0 1 202.4 225.1" style="--delay:2.85s;--dur:0.73s"/>
+          <path class="thread d-draw" pathLength="1" data-step="build" d="M196.9 228.2 A90 90 0 0 1 94.6 213.8" style="--delay:3.58s;--dur:0.51s"/>
+          <path class="thread d-draw" pathLength="1" data-step="land" d="M90.2 209.4 A90 90 0 0 1 75.1 108.5" style="--delay:4.09s;--dur:0.50s"/>
+          <g class="d-pop" data-def="ideation" data-step="generate" style="--delay:0.46s"><circle class="star-halo" cx="105.7" cy="73.4" r="6.5"/><circle class="star" cx="105.7" cy="73.4" r="3.2"/></g>
+          <text class="star-label d-fade" data-def="ideation" data-step="generate" x="99.7" y="68.4" text-anchor="end" style="--delay:0.58s">Ideation</text>
+          <g class="d-pop" data-def="input" data-step="generate" style="--delay:0.65s"><circle class="star-halo" cx="206.3" cy="73.4" r="6.5"/><circle class="star" cx="206.3" cy="73.4" r="3.2"/></g>
+          <text class="star-label d-fade" data-def="input" data-step="generate" x="212.3" y="68.4" text-anchor="start" style="--delay:0.78s">Input</text>
+          <g class="d-pop" data-def="strategic" data-step="filter" style="--delay:0.84s"><circle class="star-halo" cx="232.3" cy="100.3" r="6.5"/><circle class="star" cx="232.3" cy="100.3" r="3.2"/></g>
+          <text class="star-label d-fade" data-def="strategic" data-step="filter" x="242.3" y="103.8" text-anchor="start" style="--delay:0.97s">Strategic</text>
+          <g class="d-pop" data-def="deliberative" data-step="filter" style="--delay:1.04s"><circle class="star-halo" cx="246.0" cy="148.0" r="6.5"/><circle class="star" cx="246.0" cy="148.0" r="3.2"/></g>
+          <text class="star-label d-fade" data-def="deliberative" data-step="filter" x="256.0" y="151.5" text-anchor="start" style="--delay:1.17s">Deliberative</text>
+          <g class="d-pop" data-def="monitor" data-step="filter" style="--delay:1.24s"><circle class="star-halo lead" cx="232.3" cy="195.7" r="7.5"/><circle class="star lead" cx="232.3" cy="195.7" r="4"/></g>
+          <text class="star-label lead d-fade" data-def="monitor" data-step="filter" x="243" y="201" text-anchor="start" style="--delay:1.36s"><tspan x="243">Monitor </tspan><tspan x="243" dy="1.15em">Evaluator</tspan></text>
+          <g class="d-pop" data-def="implementer" data-step="build" style="--delay:1.43s"><circle class="star-halo" cx="156.0" cy="238.0" r="6.5"/><circle class="star" cx="156.0" cy="238.0" r="3.2"/></g>
+          <text class="star-label d-fade" data-def="implementer" data-step="build" x="156.0" y="258.0" text-anchor="middle" style="--delay:1.56s">Implementer</text>
+          <g class="d-pop" data-def="empathy" data-step="land" style="--delay:1.62s"><circle class="star-halo" cx="66.0" cy="148.0" r="6.5"/><circle class="star" cx="66.0" cy="148.0" r="3.2"/></g>
+          <text class="star-label d-fade" data-def="empathy" data-step="land" x="56.0" y="151.5" text-anchor="end" style="--delay:1.76s">Empathy</text>
+          <text class="stage d-fade" data-step="generate" x="156.0" y="101.5" text-anchor="middle" style="--delay:2.90s">Generate</text>
+          <text class="stage d-fade" data-step="filter" x="208" y="141" text-anchor="middle" style="--delay:3.15s">Filter</text>
+          <text class="stage d-fade" data-step="build" x="162" y="205" text-anchor="start" style="--delay:3.40s">Build</text>
+          <text class="stage d-fade" data-step="land" x="104" y="141" text-anchor="middle" style="--delay:3.65s">Land</text>
+          <g class="d-pop" data-def="infj" style="--delay:0.00s"><circle class="core" cx="156" cy="148" r="25"/></g>
+          <text class="core-label d-fade" data-def="infj" x="156" y="152" text-anchor="middle" style="--delay:0.20s">INFJ-A</text>
+        </svg>
+        <figcaption class="map-cap">How I work, read from three assessments. <span class="map-hint" hidden><span class="by-point">Point at a name for what it means.</span><span class="by-touch">Tap a name for what it means.</span></span></figcaption>
+        <template data-defs>
+          <div data-def="ideation" data-src="CliftonStrengths #1" data-go="#ideation"><b>Ideation</b><p>Fascinated by ideas and by finding the simple elegant explanation inside complex procedures.</p><p class="prac"><span>In practice</span> I usually arrive with another way the workflow could run.</p></div>
+          <div data-def="input" data-src="CliftonStrengths #3" data-go="#input"><b>Input</b><p>Collects, archives, and cross-references.</p><p class="prac"><span>In practice</span> I write down what I learn, as playbooks, definitions and reference notes, so it can be reused.</p></div>
+          <div data-def="strategic" data-src="CliftonStrengths #2" data-go="#strategic"><b>Strategic</b><p>Sorts through clutter to find the route that matters.</p><p class="prac"><span>In practice</span> turns Ideation's ten options into the two worth testing, and sees the second-order effects before committing.</p></div>
+          <div data-def="deliberative" data-src="CliftonStrengths #5" data-go="#deliberative"><b>Deliberative</b><p>Careful, vigilant, risk-aware.</p><p class="prac"><span>In practice</span> I check numbers and outputs before anyone else sees them.</p></div>
+          <div data-def="monitor" data-src="Belbin, role 1" data-go="#monitor"><b>Monitor Evaluator</b><p>Sober, strategic, discerning. Weighs options impartially and judges accurately. The team member who weighs the risks before the team commits.</p></div>
+          <div data-def="implementer" data-src="Belbin, role 2" data-go="#implementer"><b>Implementer</b><p>Turns decisions into organised, working systems. Disciplined execution of a chosen plan; the bridge between a good idea and a running process.</p></div>
+          <div data-def="empathy" data-src="CliftonStrengths #4" data-go="#empathy"><b>Empathy</b><p>Notices how the people in a room are feeling.</p><p class="prac"><span>In practice</span> I try to answer a concern before it is raised, and I frame a dashboard or a finding around what its audience worries about.</p></div>
+          <div data-def="infj" data-src="16Personalities" data-go="#mbti"><b>INFJ-A</b><p>The Assertive Advocate profile: driven by an internal standard rather than external approval, oriented toward long-range purpose, and steady under pressure.</p><p>The clearest trait is Assertive at 65%: confidence that comes from preparation.</p></div>
+        </template>
+      </figure>
+      <div class="chain">
+        <div class="link-row" data-step="generate"><span class="stage">Generate</span><span class="desc"><b>Ideation</b> proposes a better version of the workflow; <b>Input</b> supplies the collected reference material to build from.</span></div>
+        <div class="link-row" data-step="filter"><span class="stage">Filter</span><span class="desc"><b>Strategic</b> selects the route; <b>Deliberative</b> and <b>Monitor Evaluator</b> stress-test it for risk before anything is promised.</span></div>
+        <div class="link-row" data-step="build"><span class="stage">Build</span><span class="desc"><b>Implementer</b> converts the chosen design into a documented, versioned system that can be run again.</span></div>
+        <div class="link-row" data-step="land"><span class="stage">Land</span><span class="desc"><b>Empathy</b> shapes how the system is handed over: it is framed around what its audience needs in order to trust it.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="mbti">
   <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-user"/></svg></span>16Personalities: INFJ-A</h2>
@@ -118,60 +203,51 @@
   <div class="traits">
     <div class="trait">
       <div class="trait-head"><span>Introverted</span><span class="pct" data-to="54">54%</span></div>
-      <div class="bar"><div class="fill" style="width:54%"></div></div>
+      <div class="bar"><svg aria-hidden="true"><rect class="fill" width="54%" height="100%" rx="4"/></svg></div>
     </div>
     <div class="trait">
       <div class="trait-head"><span>Intuitive</span><span class="pct" data-to="62">62%</span></div>
-      <div class="bar"><div class="fill" style="width:62%"></div></div>
+      <div class="bar"><svg aria-hidden="true"><rect class="fill" width="62%" height="100%" rx="4"/></svg></div>
     </div>
     <div class="trait">
       <div class="trait-head"><span>Feeling</span><span class="pct" data-to="60">60%</span></div>
-      <div class="bar"><div class="fill" style="width:60%"></div></div>
+      <div class="bar"><svg aria-hidden="true"><rect class="fill" width="60%" height="100%" rx="4"/></svg></div>
     </div>
     <div class="trait">
       <div class="trait-head"><span>Judging</span><span class="pct" data-to="58">58%</span></div>
-      <div class="bar"><div class="fill" style="width:58%"></div></div>
+      <div class="bar"><svg aria-hidden="true"><rect class="fill" width="58%" height="100%" rx="4"/></svg></div>
     </div>
     <div class="trait">
       <div class="trait-head"><span>Assertive</span><span class="pct" data-to="65">65%</span></div>
-      <div class="bar"><div class="fill" style="width:65%"></div></div>
+      <div class="bar"><svg aria-hidden="true"><rect class="fill" width="65%" height="100%" rx="4"/></svg></div>
     </div>
   </div>
-  <p class="lead" style="margin-top:22px;margin-bottom:0">The clearest trait is Assertive at 65%: confidence that comes from preparation, not bravado. The mild 54% introversion means client-facing work is sustainable, not draining; it is presence by choice, recharged by focused solo work.</p>
+  <p class="lead">The clearest trait is Assertive at 65%: confidence that comes from preparation. The mild 54% introversion means a day spent with people suits me, as long as focused solo work follows.</p>
 </section>
 
 <section id="strengths">
-  <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-star"/></svg></span>CliftonStrengths: Top 5</h2>
+  <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-star"/></svg></span>CliftonStrengths: top 5</h2>
   <p class="lead">Gallup ranks 34 talent themes. These five lead mine, and the order tells a story: two themes that generate, two that filter, one that fuels.</p>
-  <div class="strength"><span class="rank">#1</span><div><h3>Ideation</h3><p>Fascinated by ideas and by finding the simple elegant explanation inside complex procedures. In practice: the first person in the room to propose a different way the workflow could run.</p></div></div>
-  <div class="strength"><span class="rank">#2</span><div><h3>Strategic</h3><p>Sorts through clutter to find the route that matters. In practice: turns Ideation's ten options into the two worth testing, and sees the second-order effects before committing.</p></div></div>
-  <div class="strength"><span class="rank">#3</span><div><h3>Input</h3><p>Collects, archives, and cross-references. In practice: the reason my playbooks, style guides, metric definitions, and reference documentation exist; knowledge is stored so it can be reused, not just remembered.</p></div></div>
-  <div class="strength"><span class="rank">#4</span><div><h3>Empathy</h3><p>Reads the emotional state of a room accurately. In practice: stakeholder management that anticipates concerns before they are raised, and dashboards and findings framed around what the audience actually worries about.</p></div></div>
-  <div class="strength"><span class="rank">#5</span><div><h3>Deliberative</h3><p>Careful, vigilant, risk-aware. In practice: the validation protocol. Nothing ships on optimism; numbers and outputs are checked before they reach a stakeholder, and praise is only given when deserved.</p></div></div>
+  <div class="strength" id="ideation"><span class="rank">#1</span><div><h3>Ideation</h3><p>Fascinated by ideas and by finding the simple elegant explanation inside complex procedures. In practice: I usually arrive with another way the workflow could run.</p></div></div>
+  <div class="strength" id="strategic"><span class="rank">#2</span><div><h3>Strategic</h3><p>Sorts through clutter to find the route that matters. In practice: turns Ideation's ten options into the two worth testing, and sees the second-order effects before committing.</p></div></div>
+  <div class="strength" id="input"><span class="rank">#3</span><div><h3>Input</h3><p>Collects, archives, and cross-references. In practice: I write down what I learn, as playbooks, definitions and reference notes, so it can be reused.</p></div></div>
+  <div class="strength" id="empathy"><span class="rank">#4</span><div><h3>Empathy</h3><p>Notices how the people in a room are feeling. In practice: I try to answer a concern before it is raised, and I frame a dashboard or a finding around what its audience worries about.</p></div></div>
+  <div class="strength" id="deliberative"><span class="rank">#5</span><div><h3>Deliberative</h3><p>Careful, vigilant, risk-aware. In practice: I check numbers and outputs before anyone else sees them.</p></div></div>
 </section>
 
 <section id="belbin">
-  <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-users"/></svg></span>Belbin Team Roles: Top 3</h2>
-  <p class="lead">Belbin measures the role a person naturally plays in a team. My profile is unusually consistent with the Gallup result: evaluate first, then build.</p>
+  <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-users"/></svg></span>Belbin team roles: top 3</h2>
+  <p class="lead">Belbin measures the role a person naturally plays in a team. My profile agrees with the Gallup result: evaluate first, then build.</p>
   <div class="belbin">
-    <div class="b-card"><span class="b-rank">Role 1</span><h3>Monitor Evaluator</h3><p>Sober, strategic, discerning. Weighs options impartially and judges accurately. The team member who weighs the risks before the team commits.</p></div>
-    <div class="b-card"><span class="b-rank">Role 2</span><h3>Implementer</h3><p>Turns decisions into organised, working systems. Disciplined execution of a chosen plan; the bridge between a good idea and a running process.</p></div>
-    <div class="b-card"><span class="b-rank">Role 3</span><h3>Specialist</h3><p>Builds deep, self-directed expertise in a chosen domain and supplies it to the team. Currently: tested AI workflows for analytics delivery, with a validation protocol as the gate before anything ships.</p></div>
+    <div class="b-card" id="monitor"><span class="b-rank">Role 1</span><h3>Monitor Evaluator</h3><p>Sober, strategic, discerning. Weighs options impartially and judges accurately. The team member who weighs the risks before the team commits.</p></div>
+    <div class="b-card" id="implementer"><span class="b-rank">Role 2</span><h3>Implementer</h3><p>Turns decisions into organised, working systems. Disciplined execution of a chosen plan; the bridge between a good idea and a running process.</p></div>
+    <div class="b-card"><span class="b-rank">Role 3</span><h3>Specialist</h3><p>Builds deep, self-directed expertise in a chosen domain and supplies it to the team. My chosen domain: AI workflows, each tested before it is trusted.</p></div>
   </div>
 </section>
 
-<section id="interlock">
-  <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-link"/></svg></span>How they interlock</h2>
-  <p class="lead">Assessments are only useful if they predict behaviour. Together, these three describe a repeatable production line, and it is visible in every system on the <a href="index.html">Systems</a> page.</p>
-  <div class="interlock">
-    <div class="chain">
-      <div class="link-row"><span class="stage">Generate</span><span class="desc"><b>Ideation</b> proposes a better version of the workflow; <b>Input</b> supplies the collected reference material to build from.</span></div>
-      <div class="link-row"><span class="stage">Filter</span><span class="desc"><b>Strategic</b> selects the route; <b>Deliberative</b> and <b>Monitor Evaluator</b> stress-test it for risk before anything is promised.</span></div>
-      <div class="link-row"><span class="stage">Build</span><span class="desc"><b>Implementer</b> converts the chosen design into a documented, versioned, runnable system rather than a one-off fix.</span></div>
-      <div class="link-row"><span class="stage">Land</span><span class="desc"><b>Empathy</b> and INFJ-A stakeholder reading make the system adopted, not just delivered: it is framed around what the audience needs to trust it.</span></div>
-    </div>
-  </div>
-</section>
+<!--NEXT-->
+<nav class="next-seam" data-next-sky="bookshelf" aria-label="Next along the seam"><a href="knowledge.html"><svg viewBox="0 0 120 72" aria-hidden="true"><defs><linearGradient id="next-a" gradientUnits="userSpaceOnUse" x1="4.0" y1="68.0" x2="41.5" y2="58.2"><stop offset="0" stop-color="#E2A93B" stop-opacity="0"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0.791"/></linearGradient><linearGradient id="next-b" gradientUnits="userSpaceOnUse" x1="39.4" y1="59.3" x2="114.0" y2="8.0"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.786"/><stop offset="1" stop-color="#E2A93B" stop-opacity="1"/></linearGradient><radialGradient id="next-h"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.35"/><stop offset="0.3" stop-color="#E2A93B" stop-opacity="0.24"/><stop offset="0.62" stop-color="#E2A93B" stop-opacity="0.1"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0"/></radialGradient></defs><path fill="url(#next-a)" d="M4.0 68.0 L7.0 67.8 L9.9 67.5 L12.7 67.3 L15.4 66.9 L18.1 66.6 L20.8 66.1 L23.3 65.6 L25.9 65.1 L28.3 64.5 L30.8 63.8 L33.1 63.0 L35.4 62.2 L37.7 61.3 L39.9 60.4 L42.0 59.3 L41.0 57.2 L38.9 58.2 L36.8 59.2 L34.6 60.2 L32.4 61.1 L30.1 62.0 L27.8 62.9 L25.5 63.7 L23.0 64.5 L20.5 65.2 L18.0 65.8 L15.3 66.4 L12.6 67.0 L9.8 67.4 L7.0 67.7 L4.0 68.0 Z"/><path fill="url(#next-b)" d="M39.9 60.4 L42.0 59.3 L44.1 58.2 L46.2 57.1 L48.2 55.9 L50.2 54.7 L52.2 53.4 L54.2 52.1 L56.1 50.8 L58.0 49.4 L59.8 48.0 L61.7 46.6 L63.5 45.1 L65.4 43.6 L67.2 42.1 L69.0 40.5 L70.8 38.9 L72.6 37.3 L74.3 35.7 L76.0 34.2 L77.7 32.7 L79.3 31.3 L80.9 29.8 L82.5 28.4 L84.1 27.1 L85.6 25.8 L87.1 24.5 L88.5 23.2 L90.0 22.0 L91.4 20.9 L92.8 19.8 L94.2 18.7 L95.6 17.7 L97.0 16.7 L98.3 15.8 L99.6 15.0 L101.0 14.1 L102.3 13.4 L103.6 12.7 L104.9 12.0 L106.2 11.5 L107.6 10.9 L108.9 10.5 L110.2 10.0 L111.5 9.7 L112.8 9.4 L114.2 9.2 L113.8 6.8 L112.4 7.1 L110.9 7.4 L109.5 7.7 L108.1 8.2 L106.7 8.7 L105.3 9.2 L103.9 9.9 L102.5 10.6 L101.1 11.3 L99.8 12.1 L98.4 12.9 L97.0 13.8 L95.6 14.8 L94.2 15.8 L92.8 16.8 L91.4 17.9 L89.9 19.0 L88.5 20.2 L87.0 21.4 L85.5 22.6 L84.0 23.9 L82.5 25.3 L80.9 26.6 L79.3 28.0 L77.7 29.5 L76.1 30.9 L74.4 32.4 L72.7 34.0 L71.0 35.5 L69.2 37.1 L67.4 38.7 L65.6 40.2 L63.8 41.8 L62.0 43.2 L60.2 44.7 L58.4 46.1 L56.5 47.5 L54.7 48.9 L52.8 50.2 L50.9 51.4 L49.0 52.7 L47.0 53.9 L45.0 55.0 L43.0 56.1 L41.0 57.2 L38.9 58.2 Z"/><g class="seam-light"><circle class="seam-halo" cx="114.0" cy="8.0" r="21.0" fill="url(#next-h)"/><circle class="seam-dot" cx="114.0" cy="8.0" r="3.00"/></g></svg><span class="next-k">Next along the seam</span><span class="next-name">Knowledge</span><span class="next-line">Ideas worth keeping, learned from other people</span></a></nav>
+<!--/NEXT-->
 
 <footer>
   <div class="end">
@@ -184,8 +260,10 @@
   </div>
 </footer>
 
-</div>
+</main>
 <script data-goatcounter="https://mjazzly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="site.js?v=20261109"></script>
+<script src="night.js?v=20261130q"></script>
+<script src="operator.js?v=20261201b"></script>
 </body>
 </html>

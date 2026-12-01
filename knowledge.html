@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-sky="bookshelf">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#2C5F7C">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#F4F7FA">
 <title>Knowledge | Megat Jazly</title>
 <meta name="description" content="A growing library of ideas Megat Jazly has learned from other people, from Taleb and Meadows to James Clear and Matt Pocock, each with one way to try it yourself."><meta property="og:type" content="website"><meta property="og:site_name" content="Megat Jazly"><meta property="og:title" content="Knowledge | Megat Jazly"><meta property="og:description" content="A growing library of ideas Megat Jazly has learned from other people, from Taleb and Meadows to James Clear and Matt Pocock, each with one way to try it yourself."><meta property="og:url" content="https://mjazzly.github.io/knowledge.html"><meta property="og:image" content="https://mjazzly.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120">
+<link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120"><link rel="stylesheet" href="night.css?v=20261201n">
+<script src="sky.js?v=20261201d"></script>
 </head>
 <body>
 <!--ICONS-->
@@ -69,6 +70,9 @@
 <symbol id="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0"/><path d="M12 17.5V21M9 21h6"/></symbol>
 </svg>
 <!--/ICONS-->
+<header class="arrival" data-seam="knowledge">
+  <canvas class="arrival-field" aria-hidden="true"></canvas>
+  <svg class="arrival-seam" aria-hidden="true"></svg>
 <nav class="top" aria-label="Site"><a class="skip" href="#main">Skip to the content</a><div class="wrap">
   <a class="brand" href="index.html"><span class="seam silver" aria-hidden="true"></span><span class="brand-name">Megat Jazly</span><span class="seam" aria-hidden="true"></span></a>
   <div class="shelves">
@@ -81,7 +85,7 @@
           <a class="go" href="dashboards.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span><span><b>Dashboards</b><span class="go-line">Two dashboards, two decisions, every number checked</span></span></a>
           <a class="go" href="casefiles.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-folder"/></svg></span><span><b>Case Files</b><span class="go-line">Four cases from delivery work, told end to end</span></span></a>
           <a class="go" href="built.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-puzzle"/></svg></span><span><b>Built</b><span class="go-line">Everything built with Claude, from prompt to app</span></span></a>
-          <a class="go" href="index.html#systems"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
+          <a class="go" href="systems.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
         </div>
       </div></div></div>
     </details>
@@ -110,13 +114,22 @@
     </details>
   </div>
 </div></nav>
-<div class="wrap" id="main" tabindex="-1">
-
-<header class="hero">
-  <div class="eyebrow">Knowledge <span class="dot">·</span> Learned From Others</div>
-  <h1>Ideas worth keeping</h1>
-  <p class="thesis">A growing library of ideas I have taken from other people: authors, builders and a few good stories. Each card gives <b>what the idea says, where it comes from, and one way to try it</b>, so it works for your life as much as mine.</p>
+  <div class="wrap arrival-in" id="main" tabindex="-1">
+    <p class="kicker"><i></i>Bookshelf · Knowledge</p>
+    <h1>Ideas <em>worth keeping</em></h1>
+    <p class="arrival-line">A growing library of ideas I have taken from other people: authors, builders and a few good stories.</p>
+    <ul class="thread-knots" aria-label="Threads through this page">
+      <li><a href="index.html#thread-hood">Under the hood</a></li>
+      <li><a href="index.html#thread-sys">Thinking in systems</a></li>
+    </ul>
+  </div>
 </header>
+
+<main class="wrap">
+
+<div class="intro">
+  <p class="lead">Each card gives <b>what the idea says, where it comes from, and one way to try it</b>, so it works for your life as much as mine.</p>
+</div>
 
 <section>
   <div class="panel shelf-panel">
@@ -154,7 +167,7 @@
       </div>
       <h3>Antifragile</h3>
       <p class="src">From <b>Nassim Nicholas Taleb</b>, <i>Antifragile</i></p>
-      <p class="def">Some things break under stress, some survive it, and some <b>grow stronger because of it</b>: muscles, immune systems, a team after a hard quarter. Taleb calls that third kind <b>antifragile</b>.</p>
+      <p class="def">Under stress some break, some survive, and some <b>grow stronger because of it</b>: muscles, immune systems, a team after a hard quarter. Taleb calls that third kind <b>antifragile</b>.</p>
       <div class="practice"><span class="lab">Try it</span><span class="txt">After a setback, ask what it just made stronger, and lean on that.</span></div>
     </div>
 
@@ -275,8 +288,8 @@
         </svg>
       </div>
       <h3>The makings of greatness</h3>
-      <p class="src">From <b>Jim Hawkins</b>, <i>Treasure Planet</i></p>
-      <p class="def">Jim starts as a kid few people expect much from. Long John Silver tells him he has <b>&ldquo;the makings of greatness&rdquo;</b>, if he takes the helm and charts his own course. <b>Greatness comes from what you do with the conditions you are handed.</b></p>
+      <p class="src">From <b>John Silver</b> to Jim Hawkins, <i>Treasure Planet</i></p>
+      <p class="def">Jim starts as a kid few people expect much from. John Silver tells him he has <b>&ldquo;the makings of greatness&rdquo;</b>, if he takes the helm and charts his own course. <b>Greatness comes from what you do with the conditions you are handed.</b></p>
       <div class="practice"><span class="lab">Try it</span><span class="txt">Name one condition you did not choose, then pick one course you can steer anyway.</span></div>
     </div>
 
@@ -365,7 +378,7 @@
       </div>
       <h3>Study outside your field</h3>
       <p class="src">From <b>Hayao Miyazaki</b>, in a conversation retold on Unpacking Japan</p>
-      <p class="def">Miyazaki once said the trouble with young animators is that <b>the only thing they study is anime</b>. His generation read Dostoevsky, studied French literature and Impressionism, took it all in, and then made original work. The Shinkansen tells the same story: engineer Eiji Nakatsu <b>reshaped the 500 Series nose after a kingfisher&#8217;s beak</b>, and the loud boom of compressed air it made when bursting out of tunnels went away.</p>
+      <p class="def">Miyazaki once said the trouble with young animators is that <b>anime is all they study</b>. His generation read widely and studied art far outside animation, took it all in, and then made original work. The Shinkansen tells the same story: engineer Eiji Nakatsu <b>reshaped the 500 Series nose after a kingfisher&#8217;s beak</b>, and the loud boom of compressed air it made when bursting out of tunnels went away.</p>
       <div class="practice"><span class="lab">Try it</span><span class="txt">Spend an hour this week on something outside your field, then ask what it would change in your own work.</span></div>
     </div>
 
@@ -389,7 +402,7 @@
       </div>
       <h3>The two-minute rule</h3>
       <p class="src">From <b>James Clear</b>, <i>Atomic Habits</i></p>
-      <p class="def"><b>A new habit should take less than two minutes to start.</b> &ldquo;Read every night&rdquo; becomes &ldquo;read one page&rdquo;. Showing up comes first; getting better follows once the habit exists.</p>
+      <p class="def"><b>A new habit should take less than two minutes to start.</b> &ldquo;Read before bed each night&rdquo; becomes &ldquo;Read one page.&rdquo; Showing up comes first; getting better follows once the habit exists.</p>
       <div class="practice"><span class="lab">Try it</span><span class="txt">Shrink the habit you keep putting off until it fits inside two minutes, and do that version today.</span></div>
     </div>
 
@@ -408,8 +421,8 @@
         </svg>
       </div>
       <h3>Practice makes improvement</h3>
-      <p class="src">From <b>Les Brown</b>, in his talks</p>
-      <p class="def">Perfection is a state you never reach. <b>What practice gives you is improvement</b>: you can always better your best and go beyond anything you have done before.</p>
+      <p class="src">From <b>Les Brown</b></p>
+      <p class="def">Perfection is a state you never reach. In his words, &ldquo;<b>Practice only makes for improvement</b>&rdquo;: you can always go beyond anything you have done before.</p>
       <div class="practice"><span class="lab">Try it</span><span class="txt">Compare this week&#8217;s attempt with last month&#8217;s, and count the gap as progress.</span></div>
     </div>
 
@@ -449,13 +462,17 @@
         </svg>
       </div>
       <h3>Ideas come away from the desk</h3>
-      <p class="src">From <b>Yoshiro Nakamatsu</b> and <b>Marc Benioff</b></p>
-      <p class="def">Dr. NakaMats, the Japanese inventor, did his deepest thinking <b>in water</b> and wrote ideas on a waterproof pad. Marc Benioff came up with Salesforce on <b>a six-month sabbatical</b> in India and Hawaii. <b>A change of place gives the mind room.</b></p>
+      <p class="src">From <b>Yoshiro Nakamatsu</b>, by his own account, and <b>Marc Benioff</b>, <i>Behind the Cloud</i></p>
+      <p class="def">Dr. NakaMats, the Japanese inventor, says he does his deepest thinking <b>in water</b>, writing ideas on a waterproof pad. Marc Benioff came up with Salesforce on <b>a sabbatical</b> in India and Hawaii. <b>A change of place gives the mind room.</b></p>
       <div class="practice"><span class="lab">Try it</span><span class="txt">When you are stuck, move: swim, walk, or work somewhere new, and keep something to write on.</span></div>
     </div>
 
   </div>
 </section>
+
+<!--NEXT-->
+<nav class="next-seam" aria-label="Next along the seam"><a href="chapters.html"><svg viewBox="0 0 120 72" aria-hidden="true"><defs><linearGradient id="next-a" gradientUnits="userSpaceOnUse" x1="4.0" y1="68.0" x2="41.5" y2="58.2"><stop offset="0" stop-color="#E2A93B" stop-opacity="0"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0.791"/></linearGradient><linearGradient id="next-b" gradientUnits="userSpaceOnUse" x1="39.4" y1="59.3" x2="114.0" y2="8.0"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.786"/><stop offset="1" stop-color="#E2A93B" stop-opacity="1"/></linearGradient><radialGradient id="next-h"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.35"/><stop offset="0.3" stop-color="#E2A93B" stop-opacity="0.24"/><stop offset="0.62" stop-color="#E2A93B" stop-opacity="0.1"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0"/></radialGradient></defs><path fill="url(#next-a)" d="M4.0 68.0 L7.0 67.8 L9.9 67.5 L12.7 67.3 L15.4 66.9 L18.1 66.6 L20.8 66.1 L23.3 65.6 L25.9 65.1 L28.3 64.5 L30.8 63.8 L33.1 63.0 L35.4 62.2 L37.7 61.3 L39.9 60.4 L42.0 59.3 L41.0 57.2 L38.9 58.2 L36.8 59.2 L34.6 60.2 L32.4 61.1 L30.1 62.0 L27.8 62.9 L25.5 63.7 L23.0 64.5 L20.5 65.2 L18.0 65.8 L15.3 66.4 L12.6 67.0 L9.8 67.4 L7.0 67.7 L4.0 68.0 Z"/><path fill="url(#next-b)" d="M39.9 60.4 L42.0 59.3 L44.1 58.2 L46.2 57.1 L48.2 55.9 L50.2 54.7 L52.2 53.4 L54.2 52.1 L56.1 50.8 L58.0 49.4 L59.8 48.0 L61.7 46.6 L63.5 45.1 L65.4 43.6 L67.2 42.1 L69.0 40.5 L70.8 38.9 L72.6 37.3 L74.3 35.7 L76.0 34.2 L77.7 32.7 L79.3 31.3 L80.9 29.8 L82.5 28.4 L84.1 27.1 L85.6 25.8 L87.1 24.5 L88.5 23.2 L90.0 22.0 L91.4 20.9 L92.8 19.8 L94.2 18.7 L95.6 17.7 L97.0 16.7 L98.3 15.8 L99.6 15.0 L101.0 14.1 L102.3 13.4 L103.6 12.7 L104.9 12.0 L106.2 11.5 L107.6 10.9 L108.9 10.5 L110.2 10.0 L111.5 9.7 L112.8 9.4 L114.2 9.2 L113.8 6.8 L112.4 7.1 L110.9 7.4 L109.5 7.7 L108.1 8.2 L106.7 8.7 L105.3 9.2 L103.9 9.9 L102.5 10.6 L101.1 11.3 L99.8 12.1 L98.4 12.9 L97.0 13.8 L95.6 14.8 L94.2 15.8 L92.8 16.8 L91.4 17.9 L89.9 19.0 L88.5 20.2 L87.0 21.4 L85.5 22.6 L84.0 23.9 L82.5 25.3 L80.9 26.6 L79.3 28.0 L77.7 29.5 L76.1 30.9 L74.4 32.4 L72.7 34.0 L71.0 35.5 L69.2 37.1 L67.4 38.7 L65.6 40.2 L63.8 41.8 L62.0 43.2 L60.2 44.7 L58.4 46.1 L56.5 47.5 L54.7 48.9 L52.8 50.2 L50.9 51.4 L49.0 52.7 L47.0 53.9 L45.0 55.0 L43.0 56.1 L41.0 57.2 L38.9 58.2 Z"/><g class="seam-light"><circle class="seam-halo" cx="114.0" cy="8.0" r="21.0" fill="url(#next-h)"/><circle class="seam-dot" cx="114.0" cy="8.0" r="3.00"/></g></svg><span class="next-k">Next along the seam</span><span class="next-name">Chapters</span><span class="next-line">Lessons from the road, in my own words</span></a></nav>
+<!--/NEXT-->
 
 <footer>
   <div class="end">
@@ -468,8 +485,9 @@
   </div>
 </footer>
 
-</div>
+</main>
 <script data-goatcounter="https://mjazzly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="site.js?v=20261109"></script>
+<script src="night.js?v=20261130q"></script>
 </body>
 </html>

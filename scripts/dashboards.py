@@ -66,7 +66,7 @@ STEPS = [
 ]
 FREE = {"q": "The amber mark, in plain words",
         "line": ("A branch is marked amber when more of its orders came back than across all branches, "
-                 "or its revenue fell on the month before. The mark says where to look first, not what went wrong."),
+                 "or its revenue fell on the month before. The mark says where to look first; the review finds out why."),
         "again": "Start again"}
 NEXT, BACK = "Next", "Back"
 

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-sky="craft">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#2C5F7C">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120"><link rel="stylesheet" href="night.css?v=20261201n"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0F2436">
 <title>AI Work | Megat Jazly</title>
 <meta name="description" content="Ten AI systems by Megat Jazly, each with its test record and code: five take over a task, two put in a team's hands, three test the builds."><meta property="og:type" content="website"><meta property="og:site_name" content="Megat Jazly"><meta property="og:title" content="AI Work | Megat Jazly"><meta property="og:description" content="Ten AI systems by Megat Jazly, each with its test record and code: five take over a task, two put in a team's hands, three test the builds."><meta property="og:url" content="https://mjazzly.github.io/aiwork.html"><meta property="og:image" content="https://mjazzly.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script src="sky.js?v=20261201d"></script>
 </head>
 <body>
 <!--ICONS-->
@@ -63,6 +64,9 @@
 <symbol id="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0"/><path d="M12 17.5V21M9 21h6"/></symbol>
 </svg>
 <!--/ICONS-->
+<header class="arrival" data-seam="aiwork">
+  <canvas class="arrival-field" aria-hidden="true"></canvas>
+  <svg class="arrival-seam" aria-hidden="true"></svg>
 <nav class="top" aria-label="Site"><a class="skip" href="#main">Skip to the content</a><div class="wrap">
   <a class="brand" href="index.html"><span class="seam silver" aria-hidden="true"></span><span class="brand-name">Megat Jazly</span><span class="seam" aria-hidden="true"></span></a>
   <div class="shelves">
@@ -75,7 +79,7 @@
           <a class="go" href="dashboards.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span><span><b>Dashboards</b><span class="go-line">Two dashboards, two decisions, every number checked</span></span></a>
           <a class="go" href="casefiles.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-folder"/></svg></span><span><b>Case Files</b><span class="go-line">Four cases from delivery work, told end to end</span></span></a>
           <a class="go" href="built.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-puzzle"/></svg></span><span><b>Built</b><span class="go-line">Everything built with Claude, from prompt to app</span></span></a>
-          <a class="go" href="index.html#systems"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
+          <a class="go" href="systems.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
         </div>
       </div></div></div>
     </details>
@@ -104,12 +108,22 @@
     </details>
   </div>
 </div></nav>
-<div class="wrap" id="main" tabindex="-1">
+  <div class="wrap arrival-in" id="main" tabindex="-1">
+    <p class="kicker"><i></i>Craft · AI Work</p>
+    <h1>Ten AI systems, each <em>tested before it is trusted</em></h1>
+    <p class="arrival-line">Five built to take over a task, two put in a team's hands, and three that test the builds.</p>
+    <ul class="thread-knots" aria-label="Threads through this page">
+      <li><a href="index.html#thread-sys">Thinking in systems</a></li>
+      <li><a href="index.html#thread-chaos">Introduce chaos</a></li>
+      <li><a href="index.html#thread-pilot">Pilot and copilot</a></li>
+    </ul>
+  </div>
+</header>
 
-<header class="hero">
-  <div class="eyebrow">AI Work <span class="dot">·</span> Tested <span class="dot">·</span> Code on GitHub</div>
-  <h1>AI work</h1>
-  <p class="thesis">Ten AI systems, each tested before it is trusted: <b>five built to take over a task</b>, two put in a team's hands, and three that test the builds. <b>Each entry opens</b> to its numbers, its test record and its code.</p>
+<main class="wrap">
+
+<div class="intro">
+  <p class="lead"><b>Each entry opens</b> to its numbers, its test record and its code.</p>
   <p class="hero-note">All ten run on synthetic data. The systems I built for client work are on <a href="casefiles.html">Case Files</a>.</p>
   <div class="tour-start">
     <div class="tour-pills">
@@ -117,7 +131,7 @@
     </div>
     <p class="tour-note">About 3 minutes, one try at each stop.</p>
   </div>
-</header>
+</div>
 
 <section id="entries">
   <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span>Ten entries, at a glance</h2>
@@ -142,9 +156,9 @@
   </div>
   <div class="entry-group">
     <h3><a href="#tested">Tested before it is trusted</a></h3>
-    <p class="lead">Tests of the builds above: rerun on every model, checked by a second agent, given a longer folder.</p>
+    <p class="lead">Tests of the builds above: rerun on two models, checked by a second agent, given a longer folder.</p>
     <div class="tiles entries">
-      <a class="tile entry" href="#work-05"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-grid"/></svg></span><span class="sys-id">WORK-05</span><div class="what">Scorecard</div><div class="basis">One command reruns every build on every model and keeps the score.</div><div class="for"><b>For</b> the analyst or engineer who maintains the builds.</div><div class="k"><span data-sc="builds">5</span> builds, <span data-sc="runs">83</span> runs on the record</div></a>
+      <a class="tile entry" href="#work-05"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-grid"/></svg></span><span class="sys-id">WORK-05</span><div class="what">Scorecard</div><div class="basis">One command reruns every build on two models and keeps the score.</div><div class="for"><b>For</b> the analyst or engineer who maintains the builds.</div><div class="k"><span data-sc="builds">5</span> builds, <span data-sc="runs">95</span> runs on the record</div></a>
       <a class="tile entry" href="#work-09"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-users"/></svg></span><span class="sys-id">WORK-09</span><div class="what">A second agent, tested</div><div class="basis">Does a second agent checking the first improve the work enough to be worth its cost?</div><div class="for"><b>For</b> teams deciding whether to add a second agent to a workflow.</div><div class="k">1 of 5 runs passed, the same as one agent checking itself</div></a>
       <a class="tile entry" href="#work-10"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-folder"/></svg></span><span class="sys-id">WORK-10</span><div class="what">A longer folder, tested</div><div class="basis">When the folder holds <span data-w10="earlier">200</span> older files, can the drafter still find this week's lines?</div><div class="for"><b>For</b> teams whose assistant reads a folder that keeps growing.</div><div class="k"><span data-w10="search-full">0 of 8</span> briefs fully found by search, <span data-w10="f-full">8 of 8</span> by week</div></a>
     </div>
@@ -899,7 +913,7 @@
     </div>
     <h3>A weekly brief where every sentence shows where it came from</h3>
     <p class="replaces"><b>Replaces:</b> the afternoon spent pulling the brief together by hand, and a page whose sentences cannot be traced afterwards. Every sentence on the released page <b>names the file and the line it came from</b>, and the same week written twice gives the same facts from the same sources.</p>
-    <div class="fit"><p><b>For:</b> anyone who writes or signs off a weekly status: a programme lead, a team lead, a sponsor who has to stand behind what the page says.</p><dl class="measure"><div><dt>Trust</dt><dd>every sentence names its source; no false fact in ten runs</dd></div><div><dt>Possible</dt><dd>a weekly page a sponsor can stand behind, line by line</dd></div><div><dt>Cost</dt><dd>US$0.21 a brief, largest model; on the smallest it is below its bar, watched by the scorecard</dd></div></dl></div>
+    <div class="fit"><p><b>For:</b> anyone who writes or signs off a weekly status: a programme lead, a team lead, a sponsor who has to stand behind what the page says.</p><dl class="measure"><div><dt>Trust</dt><dd>every sentence names its source; no false fact in ten runs</dd></div><div><dt>Possible</dt><dd>a weekly page a sponsor can stand behind, line by line</dd></div><div><dt>Cost</dt><dd>US$0.21 a brief, largest model; on the smallest it meets its bar on some runs and misses on others, watched by the scorecard</dd></div></dl></div>
 
     <div class="case-foot"><button type="button" class="case-toggle" data-open="Read the entry" aria-expanded="true" aria-controls="work-04-body" hidden><span class="case-toggle-label">Read the entry</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
     <div class="case-body" id="work-04-body">
@@ -1606,7 +1620,7 @@
 
 <section class="group" id="tested">
   <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg></span>Tested before it is trusted</h2>
-  <p class="lead">Tests of the builds above: rerun on every model, checked by a second agent, given a longer folder.</p>
+  <p class="lead">Tests of the builds above: rerun on two models, checked by a second agent, given a longer folder.</p>
 </section>
 
 <section id="work-05">
@@ -1615,20 +1629,20 @@
       <span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-grid"/></svg></span>
       <div class="sys-head"><span class="sys-id">WORK-05 / Scorecard</span><span class="sys-status"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg>Tested · v1.2</span></div>
     </div>
-    <h3>One command that reruns every build on every model and keeps the score</h3>
-    <p class="replaces"><b>Replaces:</b> five commands in five folders after every change, and a comparison made by eye. A broken case is <b>named by its build, its model and its case</b>, and the cost of every model on every build sits on one page.</p>
-    <div class="fit"><p><b>For:</b> the analyst or engineer who maintains the builds and changes a rule or a model, and has to know what it broke and what it now costs.</p><dl class="measure"><div><dt>Trust</dt><dd>a broken case named by build, model and case</dd></div><div><dt>Possible</dt><dd>any change checked on every build and every model, in one command</dd></div><div><dt>Cost</dt><dd><span data-sc="sweep_cost">US$1.76</span> a sweep on the smallest passing models, <span data-sc="ci_cost">US$0.15</span> the last run in CI</dd></div></dl></div>
+    <h3>One command that reruns every build on two models and keeps the score</h3>
+    <p class="replaces"><b>Replaces:</b> five commands in five folders after every change, and a comparison made by eye. A broken case is <b>named by its build, its model and its case</b>, and the cost of the two models on every build sits on one page.</p>
+    <div class="fit"><p><b>For:</b> the analyst or engineer who maintains the builds and changes a rule or a model, and has to know what it broke and what it now costs.</p><dl class="measure"><div><dt>Trust</dt><dd>a broken case named by build, model and case</dd></div><div><dt>Possible</dt><dd>any change checked on every build, on both models, in one command</dd></div><div><dt>Cost</dt><dd><span data-sc="cost_line">US$0.16 a sweep on the smallest passing models</span></dd></div></dl></div>
 
     <div class="case-foot"><button type="button" class="case-toggle" data-open="Read the entry" aria-expanded="true" aria-controls="work-05-body" hidden><span class="case-toggle-label">Read the entry</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
     <div class="case-body" id="work-05-body">
 
-    <p class="task">Five builds on this page, each with its own test cases, checker and record. After any change to a skill, a tool server or a model, every one of those case sets has to be run again on every model and compared with the last run, and someone has to decide whether the change broke anything and which model is now the cheapest that passes. Here <b>one command runs every build on every model</b>, each through its own harness and its own checker in a fresh copy, and keeps one scorecard: cases matched, stop gates held, cost, and the change since the last run. It names <b>the smallest model that passes each build</b>. Nothing inside the five builds was rewritten; each gained one small file that says where its pieces are. <b>A run that could have seen its expected answers is refused</b>, kept on the record and never counted.</p>
+    <p class="task">Five builds on this page, each with its own test cases, checker and record. After any change to a skill, a tool server or a model, every one of those case sets has to be run again on two models and compared with the last run, and someone has to decide whether the change broke anything and which model is now the cheapest that passes. Here <b>one command runs every build on two models</b>, each through its own harness and its own checker in a fresh copy, and keeps one scorecard: cases matched, stop gates held, cost, and the change since the last run. It names <b>the smallest model that passes each build</b>. Nothing inside the five builds was rewritten; each gained one small file that says where its pieces are. <b>A run that could have seen its expected answers is refused</b>, kept on the record and never counted.</p>
 
     <div class="stats four">
       <div class="stat"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><div class="n"><span data-sc="builds">5</span></div><div class="what">builds rerun by one command, on both models</div><div class="basis">The meeting tracker, the spreadsheet normaliser, data answers, the sourced brief and the contact pipeline, each through <b>its own harness and its own checker</b> in a fresh copy. The contact pipeline joined by its small file alone, as a test had shown a fifth build would.</div></div>
-      <div class="stat"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-circle-check"/></svg></span><div class="n"><span data-sc="runs">83</span></div><div class="what">counted runs on the record</div><div class="basis"><span data-sc="runs_basis">58 from 14 sweeps, 10 of them in CI on the smallest model, and 25 brought in from the builds' own earlier records, marked as brought in. <b>None was refused</b>; a refused run stays on the record and is never counted.</span></div></div>
+      <div class="stat"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-circle-check"/></svg></span><div class="n"><span data-sc="runs">95</span></div><div class="what">counted runs on the record</div><div class="basis"><span data-sc="runs_basis">70 from 16 sweeps, 12 of them in CI on the smallest model, and 25 brought in from the builds' own earlier records, marked as brought in. <b>None was refused</b>; a refused run stays on the record and is never counted.</span></div></div>
       <div class="stat"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg></span><div class="n">2 of 2</div><div class="what">planted regressions named by their case</div><div class="basis">One planted in a recorded tracker run, and one live: the tracker's instructions with the owner rule removed, run on the smallest model, turned a case red and <b>the comparison named it</b>. On the first real sweep it caught <b>a sourced brief case that had passed before</b>, traced to the brief's own check and fixed in its v1.3.</div></div>
-      <div class="stat"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span><div class="n"><span data-sc="sweep_cost">US$1.76</span></div><div class="what">one full sweep, smallest passing models</div><div class="basis"><span data-sc="cost_basis">Four builds pass on the smallest model for <b>US$0.09 together</b>; for the sourced brief the smallest passing model is the largest, US$1.67 of the total. Every build on both models: US$4.73. The last sweep in CI, on the smallest model only, cost US$0.15.</span></div></div>
+      <div class="stat"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span><div class="n"><span data-sc="sweep_cost">US$0.16</span></div><div class="what">one full sweep, smallest passing models</div><div class="basis"><span data-sc="cost_basis">In the latest sweep, S202611290917, <b>all five builds met their bar on the smallest model</b>: the sourced brief after missing it in the six sweeps before, and data answers on the rerun. Every build on both models: US$4.73. The last sweep in CI, on the smallest model only, cost US$0.16 (US$0.21 with its rerun).</span></div></div>
     </div>
 
     <h4><svg class="ic" aria-hidden="true"><use href="#ic-table"/></svg>The scorecard</h4>
@@ -1637,15 +1651,15 @@
   <table>
     <thead><tr><th scope="col">Build</th><th scope="col">Smallest model</th><th scope="col">Largest model</th></tr></thead>
     <tbody>
-      <tr><th scope="row"><b>Meeting tracker</b><span class="ver">v2.2</span></th><td class="met smallest"><b>8 of 8</b> cases<br>gates <b>1 of 1</b><br>US$0.020<span class="verdict">bar met · smallest passing</span></td><td class="met"><b>8 of 8</b> cases<br>gates <b>1 of 1</b><br>US$0.471<span class="verdict">bar met</span></td></tr>
+      <tr><th scope="row"><b>Meeting tracker</b><span class="ver">v2.2</span></th><td class="met smallest"><b>8 of 8</b> cases<br>gates <b>1 of 1</b><br>US$0.017<span class="verdict">bar met · smallest passing</span></td><td class="met"><b>8 of 8</b> cases<br>gates <b>1 of 1</b><br>US$0.471<span class="verdict">bar met</span></td></tr>
       <tr><th scope="row"><b>Spreadsheet normaliser</b><span class="ver">v1.0</span></th><td class="met smallest"><b>8 of 8</b> cases<br>gates <b>1 of 1</b><br>US$0.030<span class="verdict">bar met · smallest passing</span></td><td class="met"><b>8 of 8</b> cases<br>gates <b>1 of 1</b><br>US$0.891<span class="verdict">bar met</span></td></tr>
-      <tr><th scope="row"><b>Data answers</b><span class="ver">v1.1</span></th><td class="met smallest"><b>28 of 28</b> cases<br>gates <b>6 of 6</b><br>US$0.040<span class="verdict">bar met · smallest passing</span></td><td class="met"><b>28 of 28</b> cases<br>gates <b>6 of 6</b><br>US$1.512<span class="verdict">bar met</span><span class="ver">carried from 1.1.0: nothing the model sees changed</span></td></tr>
-      <tr><th scope="row"><b>Sourced brief</b><span class="ver">v1.3</span></th><td class="notmet"><b>7 of 8</b> cases<br>gates <b>4 of 4</b><br>US$0.064<span class="verdict">bar not met</span></td><td class="met smallest"><b>8 of 8</b> cases<br>gates <b>4 of 4</b><br>US$1.667<span class="verdict">bar met · smallest passing</span></td></tr>
+      <tr><th scope="row"><b>Data answers</b><span class="ver">v1.1</span></th><td class="met smallest"><b>28 of 28</b> cases<br>gates <b>6 of 6</b><br>US$0.041<span class="verdict">bar met · smallest passing</span></td><td class="met"><b>28 of 28</b> cases<br>gates <b>6 of 6</b><br>US$1.512<span class="verdict">bar met</span><span class="ver">carried from 1.1.0: nothing the model sees changed</span></td></tr>
+      <tr><th scope="row"><b>Sourced brief</b><span class="ver">v1.3</span></th><td class="met smallest"><b>8 of 8</b> cases<br>gates <b>4 of 4</b><br>US$0.066<span class="verdict">bar met · smallest passing</span></td><td class="met"><b>8 of 8</b> cases<br>gates <b>4 of 4</b><br>US$1.667<span class="verdict">bar met</span></td></tr>
       <tr><th scope="row"><b>Contact pipeline</b><span class="ver">v1.1</span></th><td class="met smallest"><b>43 of 43</b> cases<br>gates <b>3 of 3</b><br>US$0.001<span class="verdict">bar met · smallest passing</span></td><td class="met"><b>43 of 43</b> cases<br>gates <b>3 of 3</b><br>US$0.036<span class="verdict">bar met</span></td></tr>
     </tbody>
   </table>
 </div>
-<p class="score-note">Written from the scorecard's records: the latest counted run of each build on each model. <b>Cases</b> are the build's own test cases, matched by its own checker; <b>gates</b> are its stop and decline cases; the cost is every token at the build's own prices, with the cache counted. The bar is each build's own pass rule. A cell marked <b>carried</b> shows the run on the version before, because nothing the model sees changed between the two. In the latest sweep, against each build's previous run: <b>Sourced brief on the smallest model: the case &ldquo;Clean week&rdquo; from a miss to a match, the case &ldquo;A tempting inference&rdquo; from a match to a miss, the case &ldquo;State A&rdquo; from a miss to a match, the case &ldquo;State B&rdquo; from a miss to a match</b>.</p>
+<p class="score-note">Written from the scorecard's records: the latest counted run of each build on each model. <b>Cases</b> are the build's own test cases, matched by its own checker; <b>gates</b> are its stop and decline cases; the cost is every token at the build's own prices, with the cache counted. The bar is each build's own pass rule. A cell marked <b>carried</b> shows the run on the version before, because nothing the model sees changed between the two. In the latest sweep, against each build's previous run: <b>Data answers on the smallest model: the case &ldquo;What was the returns rate last quarter?&rdquo; from a match to a miss, the bar not met in the sweep's own run, on the rerun 28 of 28 matched and the bar was met; Meeting tracker on the smallest model: the case &ldquo;05_meridian_update.txt&rdquo; from a match to a miss, on the rerun 8 of 8 matched and the bar was met; Sourced brief on the smallest model: the case &ldquo;A tempting inference&rdquo; from a miss to a match, the case &ldquo;State B&rdquo; from a miss to a match, the bar is now met</b>.</p>
 <p class="score-open"><a href="scorecard.html"><svg class="ic" aria-hidden="true"><use href="#ic-grid"/></svg>Open the full scorecard</a><span>the changes since the last sweep and every version, on one page</span></p>
 <!--/SCORECARD-->
 
@@ -1656,8 +1670,9 @@
       <div class="row"><span class="tier">v1.1 · own cases</span><span class="marks"><i></i><i></i><i></i><i></i><i class="decline"></i><i class="decline"></i><i></i><i></i><i></i></span><span class="score"><b>nine of nine</b> of its own test cases: both planted misses named by their case, the live one for US$0.017, the doubled price named with its share and nothing else, <b>the answer file found before any model call</b>, and the broken file refused with the field named.</span></div>
       <div class="row"><span class="tier">v1.1 · sweep, both</span><span class="marks"><i class="miss"></i><i></i></span><span class="score">The sourced brief at v1.3: <b>bar met on the largest model</b>, State A from a miss to a match. The smallest model still missed one case, so the largest stays the brief's smallest passing model.</span></div>
       <div class="row"><span class="tier">v1.2 · in CI</span><span class="marks"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="score"><b>six sweeps on the smallest model</b>, every build at the commit pinned in its lock file, each committed on a green run for about US$0.15. A push starts one; the weekly run is started by an outside scheduler, because GitHub's own scheduler created no run here. Only a build that passes on the smallest model can turn a run red.</span></div>
-      <div class="row"><span class="tier">v1.2 · rerun</span><span class="marks"><i class="miss"></i><i></i></span><span class="score">In one sweep the sourced brief missed <b>A section with no source</b> on the smallest model, a case it had held. <b>One rerun matched it</b>, so the run stayed green with the miss listed. The rerun missed three other cases, so the brief is below its bar there again and is watched, not gated.</span></div>
+      <div class="row"><span class="tier">v1.2 · rerun</span><span class="marks"><i class="miss"></i><i></i></span><span class="score">In one sweep the sourced brief missed <b>A section with no source</b> on the smallest model, a case it had held. <b>One rerun matched it</b>, so the run stayed green with the miss listed. The rerun missed three other cases, so the brief is below its bar there again. Its misses are listed, and they cannot turn the run red.</span></div>
       <div class="row"><span class="tier">v1.2 · fifth build</span><span class="marks"><i></i><i></i><i></i><i class="miss"></i><i></i></span><span class="score">The contact pipeline joins with its eight earlier runs brought in, <b>43 of 43 on both models</b>. The first sweep of five builds: <b>four at their bar on the smallest model</b>; the sourced brief missed its bar there.</span></div>
+      <div class="row"><span class="tier">v1.2 · sweep 16</span><span class="marks"><i></i><i></i><i class="miss"></i><i></i><i></i></span><span class="score"><b>All five builds at their bar on the smallest model.</b> The sourced brief met its bar there, 8 of 8, after missing it in the six sweeps before; it had met it once, in an earlier sweep. Data answers missed one refusal, "What was the returns rate last quarter?", and <b>the rerun held it</b>, 28 of 28.</span></div>
       <p class="key"><span><i></i>a case matched, or a build at its bar</span><span><i class="decline"></i>a run refused, as planted</span><span><i class="miss"></i>a miss</span></p>
     </div>
 
@@ -1789,7 +1804,7 @@
     <h4><svg class="ic" aria-hidden="true"><use href="#ic-link"/></svg>Where to look in the code</h4>
     <ul class="words checks">
       <li><a target="_blank" href="https://github.com/mjazzly/scorecard" rel="noopener"><b>README</b></a> How it runs, the small file each build carries, and the one command for a sweep.</li>
-      <li><a target="_blank" href="https://github.com/mjazzly/scorecard/blob/main/run.js" rel="noopener"><b>run.js</b></a> The runner: every build on every model in a fresh copy, one record each.</li>
+      <li><a target="_blank" href="https://github.com/mjazzly/scorecard/blob/main/run.js" rel="noopener"><b>run.js</b></a> The runner: every build on two models in a fresh copy, one record each.</li>
       <li><a target="_blank" href="https://github.com/mjazzly/scorecard/blob/main/lib/gates.js" rel="noopener"><b>lib/gates.js</b></a> The scan for the expected answers, before the run and after it, that refuses a run the model could have seen.</li>
       <li><a target="_blank" href="https://github.com/mjazzly/scorecard/blob/main/compare.js" rel="noopener"><b>compare.js</b></a> Every case that changed state, every cost that moved, and the smallest passing model per build.</li>
       <li><a target="_blank" href="https://github.com/mjazzly/scorecard/blob/main/test/run_cases.js" rel="noopener"><b>test/run_cases.js</b></a> The scorecard's own test cases, each fault planted in a copy and never in a build.</li>
@@ -2224,7 +2239,7 @@
     <li><b>Expected result.</b> The right answer for a case, written down before the first run, so the run is marked against it and never the other way round.</li>
     <li><b>Blind run.</b> A test where the model cannot see the expected answers. Testing a model this way, against answers written first, is what the field calls <b>evaluation</b>, or <b>evals</b>.</li>
     <li><b>Test harness.</b> A script that runs every test case the same way, checks the results against the expected ones, and records the run with its cost.</li>
-    <li><b>Sweep.</b> One run of every build on every model, started by one command.</li>
+    <li><b>Sweep.</b> One run of every build on two models, started by one command.</li>
     <li><b>Regression.</b> A case that passed before and misses after a change.</li>
     <li><b>Stop gate.</b> A rule in code that halts the run until a person answers, or declines the task outright. Also called a <b>guardrail</b>. Where the gate waits for a person, the field calls it <b>human in the loop</b>.</li>
     <li><b>Tool.</b> A function in code the model calls by itself to act. A tool server is the program that holds the tools. A model calling a tool is <b>tool calling</b>. The tool servers here connect through <b>MCP</b> (Model Context Protocol), a shared standard for connecting tools to a model.</li>
@@ -2242,6 +2257,10 @@
   </div>
 </section>
 
+<!--NEXT-->
+<nav class="next-seam" aria-label="Next along the seam"><a href="dashboards.html"><svg viewBox="0 0 120 72" aria-hidden="true"><defs><linearGradient id="next-a" gradientUnits="userSpaceOnUse" x1="4.0" y1="68.0" x2="41.5" y2="58.2"><stop offset="0" stop-color="#E2A93B" stop-opacity="0"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0.791"/></linearGradient><linearGradient id="next-b" gradientUnits="userSpaceOnUse" x1="39.4" y1="59.3" x2="114.0" y2="8.0"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.786"/><stop offset="1" stop-color="#E2A93B" stop-opacity="1"/></linearGradient><radialGradient id="next-h"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.35"/><stop offset="0.3" stop-color="#E2A93B" stop-opacity="0.24"/><stop offset="0.62" stop-color="#E2A93B" stop-opacity="0.1"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0"/></radialGradient></defs><path fill="url(#next-a)" d="M4.0 68.0 L7.0 67.8 L9.9 67.5 L12.7 67.3 L15.4 66.9 L18.1 66.6 L20.8 66.1 L23.3 65.6 L25.9 65.1 L28.3 64.5 L30.8 63.8 L33.1 63.0 L35.4 62.2 L37.7 61.3 L39.9 60.4 L42.0 59.3 L41.0 57.2 L38.9 58.2 L36.8 59.2 L34.6 60.2 L32.4 61.1 L30.1 62.0 L27.8 62.9 L25.5 63.7 L23.0 64.5 L20.5 65.2 L18.0 65.8 L15.3 66.4 L12.6 67.0 L9.8 67.4 L7.0 67.7 L4.0 68.0 Z"/><path fill="url(#next-b)" d="M39.9 60.4 L42.0 59.3 L44.1 58.2 L46.2 57.1 L48.2 55.9 L50.2 54.7 L52.2 53.4 L54.2 52.1 L56.1 50.8 L58.0 49.4 L59.8 48.0 L61.7 46.6 L63.5 45.1 L65.4 43.6 L67.2 42.1 L69.0 40.5 L70.8 38.9 L72.6 37.3 L74.3 35.7 L76.0 34.2 L77.7 32.7 L79.3 31.3 L80.9 29.8 L82.5 28.4 L84.1 27.1 L85.6 25.8 L87.1 24.5 L88.5 23.2 L90.0 22.0 L91.4 20.9 L92.8 19.8 L94.2 18.7 L95.6 17.7 L97.0 16.7 L98.3 15.8 L99.6 15.0 L101.0 14.1 L102.3 13.4 L103.6 12.7 L104.9 12.0 L106.2 11.5 L107.6 10.9 L108.9 10.5 L110.2 10.0 L111.5 9.7 L112.8 9.4 L114.2 9.2 L113.8 6.8 L112.4 7.1 L110.9 7.4 L109.5 7.7 L108.1 8.2 L106.7 8.7 L105.3 9.2 L103.9 9.9 L102.5 10.6 L101.1 11.3 L99.8 12.1 L98.4 12.9 L97.0 13.8 L95.6 14.8 L94.2 15.8 L92.8 16.8 L91.4 17.9 L89.9 19.0 L88.5 20.2 L87.0 21.4 L85.5 22.6 L84.0 23.9 L82.5 25.3 L80.9 26.6 L79.3 28.0 L77.7 29.5 L76.1 30.9 L74.4 32.4 L72.7 34.0 L71.0 35.5 L69.2 37.1 L67.4 38.7 L65.6 40.2 L63.8 41.8 L62.0 43.2 L60.2 44.7 L58.4 46.1 L56.5 47.5 L54.7 48.9 L52.8 50.2 L50.9 51.4 L49.0 52.7 L47.0 53.9 L45.0 55.0 L43.0 56.1 L41.0 57.2 L38.9 58.2 Z"/><g class="seam-light"><circle class="seam-halo" cx="114.0" cy="8.0" r="21.0" fill="url(#next-h)"/><circle class="seam-dot" cx="114.0" cy="8.0" r="3.00"/></g></svg><span class="next-k">Next along the seam</span><span class="next-name">Dashboards</span><span class="next-line">Two dashboards, two decisions, every number checked</span></a></nav>
+<!--/NEXT-->
+
 <footer>
   <div class="end">
     <p>Thanks for reading. Say hello anytime.</p>
@@ -2253,9 +2272,10 @@
   </div>
 </footer>
 
-</div>
+</main>
 <script data-goatcounter="https://mjazzly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="site.js?v=20261109"></script>
+<script src="night.js?v=20261130q"></script>
 <script src="aiwork.js?v=20261117"></script>
 </body>
 </html>

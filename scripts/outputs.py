@@ -205,16 +205,24 @@ def tracker(wanted):
     counts = re.search(r"^Transcripts read:.*$", summary, re.M)
 
     stop_html, question_html = esc(swap(stop["detail"])), md(question)
+    closing = f" The run's closing summary: <b>{esc(counts.group(0))}</b>" if counts else ""   # the counts as the run wrote them at its end
     as_written = ("The question and the answer are as they were written, except one job title in the synthetic contacts, "
                   "which this site shows under another name.") if SWAPPED else \
                  "The question and the answer are as they were written."
+    # one reply answered every question the run had asked (the numbered list above): say so only when the record shows it,
+    # and name which sentence is this stop's (the one that names the person the stop was about)
+    asked_n = len([x for x in items if re.match(r"\d+\. ", x.strip())])
+    mine = next((i for i, p in enumerate(parts) if who and who in p), None)
+    if asked_n > 1 and len(parts) >= asked_n and mine is not None:
+        as_written += (" The answer covered every question the run had asked; "
+                       + ("its first sentence is this one's." if mine == 0 else "the sentence in bold is this one's."))
 
     block = "\n".join([
         record_line(run),
         "",
         '<section id="pair">',
         f'  <h2><span class="badge">{ic("message")}</span>One transcript, and the rows it became</h2>',
-        '  <p class="lead"><b>Point at a line</b> to light the row it became, or at a row to light the line it came from. A line with no row was read as no action, and the run\'s note says why.</p>',
+        '  <p class="lead"><b>Point at a line</b> to light the row it became, or at a row to light the line it came from. A line with no row was read as no action. The run\'s note, under the rows, gives its reasons for the close calls.</p>',
         '  <div class="pair linked">',
         f'    <div class="panel side" data-peek="The transcript, {esc(TRACKER_TRANSCRIPT)}">',
         f'      <p class="side-head"><span class="badge badge-s">{ic("file")}</span>The transcript<span class="mono">{esc(TRACKER_TRANSCRIPT)}</span></p>',
@@ -246,7 +254,7 @@ def tracker(wanted):
         "",
         '<section id="board">',
         f'  <h2><span class="badge">{ic("grid")}</span>The page it released</h2>',
-        f'  <p class="lead">The action board the run wrote once every answer was in. <b>{esc(counts.group(0)) if counts else ""}</b></p>',
+        f'  <p class="lead">The action board the run wrote once every answer was in.{closing}</p>',
         f'  <a class="board-shot" href="output-01-board.html"><img src="outputs/{shot.name}" width="1123" height="{shot_h}" loading="lazy" alt="The action board from the run: where the week\'s commitments stand, with every open action by owner and due date."></a>',
         f'  <p class="note"><a href="output-01-board.html">Open the board at full size</a></p>',
         "</section>",
@@ -740,7 +748,7 @@ def contact(wanted):
         '<section id="cost">',
         f'  <h2><span class="badge">{ic("chart")}</span>What the round cost</h2>',
         '  <div class="panel ans"><dl class="facts">',
-        f'    <div><dt>Model</dt><dd><b>{esc(model)}</b>{m["calls"]} calls, the title read only</dd></div>',
+        f'    <div><dt>Model calls</dt><dd><b>{m["calls"]},</b>the title read only</dd></div>',
         f'    <div><dt>Tokens</dt><dd><b>{t["input"] + t["cache_read"] + t["cache_write"]:,}</b>in ({t["cache_write"]:,} written to the cache, {t["cache_read"]:,} read from it), <b>{t["output"]:,}</b>out</dd></div>',
         f'    <div><dt>Cost</dt><dd><b>{cost}</b>for the round</dd></div>',
         f'    <div><dt>Validation</dt><dd><b>{rec["validation_calls"]}</b>addresses checked by the seeded stub, at no cost</dd></div>',

@@ -3,13 +3,29 @@
 Usage: python3 scripts/shot.py out_dir [page ...]   (defaults to every page)
        python3 scripts/shot.py out_dir --tour       (every stop of both walks, as a reader lands on it)
        python3 scripts/shot.py out_dir --tour data  (one walk only: ai or data)
+       python3 scripts/shot.py out_dir --calm [page ...]   (as a reader who reduces motion sees it; files end -calm)
+       python3 scripts/shot.py out_dir --nojs [page ...]   (without JavaScript; files end -nojs)
 Drawings and reveals are played by scrolling the page to the bottom first.
+The site is served over local http while it renders (30 Nov 2026): view transitions and some browser features
+need a real origin, which a file address is not.
 """
-import sys, re, json, pathlib
+import sys, re, json, pathlib, threading, functools, http.server, socketserver
 from playwright.sync_api import sync_playwright
 
 root = pathlib.Path(__file__).resolve().parent.parent
 out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
+CALM, NOJS = "--calm" in sys.argv, "--nojs" in sys.argv
+SUFFIX = ("-calm" if CALM else "") + ("-nojs" if NOJS else "")
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+server = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(root)))
+server.daemon_threads = True
+threading.Thread(target=server.serve_forever, daemon=True).start()
+BASE = f"http://127.0.0.1:{server.server_address[1]}/"
+def opts(**kw):
+    if CALM: kw["reduced_motion"] = "reduce"
+    if NOJS: kw["java_script_enabled"] = False
+    return kw
 if "--tour" in sys.argv:
     # each stop that is on, of each walk (or only the one named after --tour: ai or data), opened at its own address,
     # the window as the reader sees it on arrival; a stop marked foot is shot again on a phone after Show me,
@@ -24,7 +40,7 @@ if "--tour" in sys.argv:
             for k, st in enumerate(stops, 1):
                 for width, height, tag in ((1180, 900, "desktop"), (390, 844, "phone")):
                     pg = b.new_page(viewport={"width": width, "height": height})
-                    pg.goto((root / st["page"]).as_uri() + f"?tour={pre}{k}#{st['anchor']}"); pg.wait_for_timeout(3000)
+                    pg.goto(BASE + st["page"] + f"?tour={pre}{k}#{st['anchor']}"); pg.wait_for_timeout(3000)
                     pg.screenshot(path=str(out / f"tour-{name}-{k}-{tag}.png"))
                     if st.get("foot") and tag == "phone":
                         pg.locator(f"#{st['anchor']} button", has_text="Show me").first.click(); pg.wait_for_timeout(1500)
@@ -32,19 +48,19 @@ if "--tour" in sys.argv:
                     pg.close()
         b.close()
     print("done"); sys.exit()
-pages = sys.argv[2:] or ["index.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html"]
+pages = [a for a in sys.argv[2:] if not a.startswith("--")] or ["index.html", "systems.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html"]
 with sync_playwright() as p:
     b = p.chromium.launch()
     for page in pages:
         for width, tag in ((1180, "desktop"), (390, "phone")):
-            pg = b.new_page(viewport={"width": width, "height": 900})
-            pg.goto((root / page).as_uri()); pg.wait_for_timeout(600)
+            pg = b.new_page(**opts(viewport={"width": width, "height": 900}))
+            pg.goto(BASE + page); pg.wait_for_timeout(600)
             # scroll through so every section reveals and every drawing plays, then settle
             h = pg.evaluate("document.body.scrollHeight")
             for y in range(0, h, 500):
                 pg.evaluate(f"window.scrollTo(0,{y})"); pg.wait_for_timeout(120)
             pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(2800)
-            pg.screenshot(path=str(out / f"{page[:-5]}-{tag}.png"), full_page=True)
+            pg.screenshot(path=str(out / f"{page[:-5]}-{tag}{SUFFIX}.png"), full_page=True)
             pg.close()
     b.close()
 print("done")

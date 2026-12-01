@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-sky="craft">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#2C5F7C">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120"><link rel="stylesheet" href="night.css?v=20261201n"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0F2436">
 <title>Case Files | Megat Jazly</title>
-<meta name="description" content="Client case files by Megat Jazly: systems from real delivery, each told from the constraint to the running solution to the result."><meta property="og:type" content="website"><meta property="og:site_name" content="Megat Jazly"><meta property="og:title" content="Case Files | Megat Jazly"><meta property="og:description" content="Client case files by Megat Jazly: systems from real delivery, each told from the constraint to the running solution to the result."><meta property="og:url" content="https://mjazzly.github.io/casefiles.html"><meta property="og:image" content="https://mjazzly.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Client case files by Megat Jazly: systems from delivery work, each told from the constraint to the running solution to the result."><meta property="og:type" content="website"><meta property="og:site_name" content="Megat Jazly"><meta property="og:title" content="Case Files | Megat Jazly"><meta property="og:description" content="Client case files by Megat Jazly: systems from delivery work, each told from the constraint to the running solution to the result."><meta property="og:url" content="https://mjazzly.github.io/casefiles.html"><meta property="og:image" content="https://mjazzly.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script src="sky.js?v=20261201d"></script>
 </head>
 <body>
 <!--ICONS-->
@@ -63,6 +64,9 @@
 <symbol id="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0"/><path d="M12 17.5V21M9 21h6"/></symbol>
 </svg>
 <!--/ICONS-->
+<header class="arrival" data-seam="casefiles">
+  <canvas class="arrival-field" aria-hidden="true"></canvas>
+  <svg class="arrival-seam" aria-hidden="true"></svg>
 <nav class="top" aria-label="Site"><a class="skip" href="#main">Skip to the content</a><div class="wrap">
   <a class="brand" href="index.html"><span class="seam silver" aria-hidden="true"></span><span class="brand-name">Megat Jazly</span><span class="seam" aria-hidden="true"></span></a>
   <div class="shelves">
@@ -75,7 +79,7 @@
           <a class="go" href="dashboards.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span><span><b>Dashboards</b><span class="go-line">Two dashboards, two decisions, every number checked</span></span></a>
           <a class="go" href="casefiles.html" aria-current="page"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-folder"/></svg></span><span><b>Case Files</b><span class="go-line">Four cases from delivery work, told end to end</span></span></a>
           <a class="go" href="built.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-puzzle"/></svg></span><span><b>Built</b><span class="go-line">Everything built with Claude, from prompt to app</span></span></a>
-          <a class="go" href="index.html#systems"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
+          <a class="go" href="systems.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
         </div>
       </div></div></div>
     </details>
@@ -104,13 +108,22 @@
     </details>
   </div>
 </div></nav>
-<div class="wrap" id="main" tabindex="-1">
-
-<header class="hero">
-  <div class="eyebrow">Case Files <span class="dot">·</span> Client Systems, Told End to End</div>
-  <h1>Proof, with the story intact</h1>
-  <p class="thesis">Four cases from delivery work, each told the same way: <b>the context, the problem, the approach, the system built, the result, and the principle it left behind</b>. Each opens with <b>a drawing of the workflow you can step through</b>, one step at a time.</p>
+  <div class="wrap arrival-in" id="main" tabindex="-1">
+    <p class="kicker"><i></i>Craft · Case Files</p>
+    <h1>Proof, with <em>the story intact</em></h1>
+    <p class="arrival-line">Four cases from delivery work, each told the same way.</p>
+    <ul class="thread-knots" aria-label="Threads through this page">
+      <li><a href="index.html#thread-sys">Thinking in systems</a></li>
+      <li><a href="index.html#thread-hood">Under the hood</a></li>
+    </ul>
+  </div>
 </header>
+
+<main class="wrap">
+
+<div class="intro">
+  <p class="lead">Each is told as <b>the context, the problem, the approach, the system built, the result, and the principle it left behind</b>, and opens with <b>a drawing of the workflow you can step through</b>, one step at a time.</p>
+</div>
 
 <section id="index">
   <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span>Four cases, at a glance</h2>
@@ -324,7 +337,7 @@
     <div class="case-body" id="case-01-body">
       <div class="beat">
         <span class="beat-label">Context</span>
-        <p>Across client accounts, I brought Generative AI (Claude, ChatGPT and Gemini) into my everyday delivery, and three outputs came back again and again: <b>meeting notes turned into summaries and action lists</b>, <b>decks built to one template</b>, and <b>a weekly data expansion cycle</b>. The work went faster at once; the open question was whether it could be trusted under deadline.</p>
+        <p>Across client accounts, I brought generative AI into my everyday delivery, and three outputs came back again and again: <b>meeting notes turned into summaries and action lists</b>, <b>decks built to one template</b>, and <b>a weekly data expansion cycle</b>. The work went faster at once; the open question was whether it could be trusted under deadline.</p>
       </div>
       <div class="beat">
         <span class="beat-label">Problem</span>
@@ -336,11 +349,11 @@
       </div>
       <div class="beat">
         <span class="beat-label">System</span>
-        <p>Two connected pieces. First, <b>one structure per output</b>: each recurring output runs from a brief to a fixed structure the model drafts to, kept the <b>same structure every run</b> and <b>tested on a five-case rehearsal across Claude, ChatGPT and Gemini</b> before it is trusted, so the same task runs the same way regardless of who runs it. Second, an <b>output validation protocol</b>: a workflow goes live only once it agrees with a verified answer key, and every output passes the written checkpoint rules, with <b>my sign-off</b>, before it enters a client deliverable. The rules, metric definitions and delivery decisions live in <b>one versioned playbook</b>.</p>
+        <p>Two connected pieces. First, <b>one structure per output</b>: each recurring output runs from a brief to a fixed structure the model drafts to, kept the <b>same structure every run</b> and <b>tested on a five-case rehearsal across three AI assistants</b> before it is trusted, so the same task runs the same way every time. Second, an <b>output validation protocol</b>: a workflow goes live only once it agrees with a verified answer key, and every output passes the written checkpoint rules, with <b>my sign-off</b>, before it enters a client deliverable. The rules, metric definitions and delivery decisions live in <b>one versioned playbook</b>.</p>
       </div>
       <div class="beat result">
         <span class="beat-label">Result</span>
-        <p>Every recurring output <b>keeps the same structure every run</b>, and the validation layer <b>keeps inaccurate outputs out of client work</b> and cuts rework. AI shifted from a personal shortcut to a governed, repeatable part of delivery, written down so a colleague could adopt it safely.</p>
+        <p>Every recurring output <b>keeps the same structure every run</b>, and the validation layer <b>checks every output before it reaches client work</b>. AI became a repeatable part of my own delivery, written down so a colleague could pick it up safely.</p>
         <p><b>Measured by:</b> agreement with a verified answer key, which every workflow has to reach before it goes live, and the five-case rehearsal each structure passes before it is trusted.</p>
       </div>
       <div class="beat principle">
@@ -366,8 +379,8 @@
 <rect class="lane" x="0" y="30" width="720" height="72" rx="4"/>
 <text class="lane-label" x="10" y="70.0">Me</text>
 <rect class="lane alt" x="0" y="102" width="720" height="72" rx="4"/>
-<text class="lane-label" x="10" y="136.0">Claude with</text>
-<text class="lane-label" x="10" y="148.0">the skill</text>
+<text class="lane-label" x="10" y="136.0">The assistant</text>
+<text class="lane-label" x="10" y="148.0">with the skill</text>
 <rect class="lane" x="0" y="174" width="720" height="72" rx="4"/>
 <text class="lane-label" x="10" y="208.0">Validation</text>
 <text class="lane-label" x="10" y="220.0">tool</text>
@@ -474,7 +487,7 @@
     <div class="case-body" id="case-02-body">
       <div class="beat">
         <span class="beat-label">Context</span>
-        <p>A client needed its CRM to keep gaining <b>senior contacts at target companies</b>: Director level and above, inside a defined profile of size, revenue and industry. Contacts came from a licensed database, were validated in a separate tool, and landed in a fixed CRM format. Every pull was a one-off, done by hand.</p>
+        <p>A client needed its CRM to keep gaining <b>senior contacts at target companies</b>, inside a defined profile of size, revenue and industry. Contacts came from a licensed database, were validated in a separate tool, and landed in a fixed CRM format. Every pull was a one-off, done by hand.</p>
       </div>
       <div class="beat">
         <span class="beat-label">Problem</span>
@@ -482,15 +495,15 @@
       </div>
       <div class="beat approach">
         <span class="beat-label">Approach</span>
-        <p>I ran it through the arc I use for every system, <a href="models.html">Maker, Marker, Multiplier</a>. <b>Maker</b>: build the process end to end, first as a master prompt, then as a Claude skill carrying the six stages, the rules and the guardrails, then as a Claude Project with the account's rules in its memory. <b>Marker</b>: once the process was clear, the job became checking each stage against the standard, a stop where the count is confirmed before the next stage runs. <b>Multiplier</b>: once a run passed every marker the same way twice, scale it.</p>
+        <p>I ran it through the arc I use for every system, <a href="models.html#maker">Maker, Marker, Multiplier</a>. <b>Maker</b>: build the process end to end, first as a master prompt, then as a packaged skill carrying the six stages, the rules and the guardrails, then as a project workspace with the account's rules in its memory. <b>Marker</b>: once the process was clear, the job became checking each stage against the standard, a stop where the count is confirmed before the next stage runs. <b>Multiplier</b>: once a run passed every marker the same way twice, scale it.</p>
       </div>
       <div class="beat">
         <span class="beat-label">System</span>
-        <p>A round starts by dropping the export into the Project. The assistant reports rows, columns and country spread, then <b>stops for confirmation</b>, and works the stages the same way each time: geo and dedupe, email isolation, verdict merge, CRM format, with a stop and the counts at each. Anything invalid, trapped or unseen is <b>excluded, never defaulted to valid</b>, and the contact columns are dropped before the model runs and rejoined after. Because the markers hold, the Project now takes a <b>new industry, profile or request as a tweak to the inputs</b>: the weekly cycles ran through it, a large company list ran through it in phases by seniority, each approved before it ran, and every run ends with the delivery pack, client email, slide copy, task tickets, ledger line, with the two deck slides generated as a file.</p>
+        <p>A round starts by dropping the export into the workspace. The assistant reports rows, columns and country spread, then <b>stops for confirmation</b>, and works the stages the same way each time: geo and dedupe, email isolation, verdict merge, CRM format, with a stop and the counts at each. Anything invalid, trapped or unseen is <b>excluded, never defaulted to valid</b>, and the contact columns are dropped before the model runs and rejoined after. Because the markers hold, the workspace took a <b>new industry, profile or request as a tweak to the inputs</b>: the weekly cycles ran through it, a longer list ran through it in phases, each approved before it ran, and every run ended with the same delivery pack.</p>
       </div>
       <div class="beat result">
         <span class="beat-label">Result</span>
-        <p><b>Every record carried its status before import</b>, and every round ran <b>the same steps and checks</b>, logged in a quality ledger. Expansion ran as a <b>weekly cycle, approved once and run every week after</b>: the database grew without a new request or sign-off each time, and the client saw the count in the Monday meeting.</p>
+        <p><b>Every record carried its status before import</b>, and every round ran <b>the same steps and checks</b>, logged in a quality ledger. Expansion ran as a <b>weekly cycle, approved once and run every week after</b>: the database grew without a new request or sign-off each time, and the count was reported each week.</p>
         <p><b>Handed over:</b> the stages, the rules and the checks, written in a playbook a colleague can run from, so the round can be done by hand without me. The engagement has since ended. The assistant that ran it for me is my own toolkit.</p>
         <p><b>Measured by:</b> the count confirmed at every stop before the next stage runs, and the line written to the quality ledger each round.</p>
       </div>
@@ -593,7 +606,7 @@
     <div class="case-body" id="case-03-body">
       <div class="beat">
         <span class="beat-label">Context</span>
-        <p>A weekly performance report for a client pulled <b>metrics from several source platforms</b> (paid channels and CRM). The audience was the client's commercial leadership, who needed it reliably every week to steer spend.</p>
+        <p>A weekly performance report for a client pulled <b>metrics from several source platforms</b> (paid channels and CRM). The audience was the client's commercial leadership, who needed it reliably every week to steer the next week's activity.</p>
       </div>
       <div class="beat">
         <span class="beat-label">Problem</span>
@@ -601,7 +614,7 @@
       </div>
       <div class="beat approach">
         <span class="beat-label">Approach</span>
-        <p>The constraint shaped everything: no data warehouse, no engineering support, no budget for tooling. So the rule was <b>build inside the tools already on the desk, and make it inspectable</b>. Separate the work into ingest, clean, and consolidate, then encode the cleaning rules that until then lived only in one head.</p>
+        <p>The constraint shaped everything: no data warehouse, no engineering support, no new tools. So the rule was <b>build inside the tools already on the desk, and make it inspectable</b>. Separate the work into ingest, clean, and consolidate, then encode the cleaning rules that until then lived only in one head.</p>
       </div>
       <div class="beat">
         <span class="beat-label">System</span>
@@ -610,7 +623,7 @@
       <div class="beat result">
         <span class="beat-label">Result</span>
         <p><b>The cleaning rules run identically every week</b>, and the row counts are reconciled before the dashboard refreshes. Monday mornings returned to analysis instead of assembly, and the process <b>survived a full handover test</b>: someone else ran it without me in the room.</p>
-        <p><b>Handed over:</b> the complete package, in the client's own workspace: the query, the folder structure it reads from, and the cleaning rules written down. The engagement has since ended, and the report kept running without me.</p>
+        <p><b>Handed over:</b> the complete package, in the client's own workspace: the query, the folder structure it reads from, and the cleaning rules written down. The engagement has since ended, and the report was left running in the client's hands.</p>
         <p><b>Measured by:</b> the row counts reconciled at each refresh, and the handover test: a colleague ran the pipeline without me.</p>
       </div>
       <div class="beat principle">
@@ -723,11 +736,11 @@
       </div>
       <div class="beat">
         <span class="beat-label">System</span>
-        <p><b>Open training sessions</b> on the tool, which I ran more often than any other analyst, <b>open to every level</b> from junior staff to senior management; <b>one-to-one sessions</b> colleagues from junior to senior booked with me; a <b>crisis management framework</b> written as a playbook the client-servicing teams could run during a live crisis; and dashboards for directors and client-servicing teams.</p>
+        <p><b>Open training sessions</b> on the tool, <b>open to every level</b> from junior staff to senior management; <b>one-to-one sessions</b> colleagues from junior to senior booked with me; a <b>crisis management framework</b> written as a playbook the client-servicing teams could run during a live crisis; and dashboards for directors and client-servicing teams.</p>
       </div>
       <div class="beat result">
         <span class="beat-label">Result</span>
-        <p><b>Sentiment analysis started appearing in pitches and proposals</b> where it had not been asked for before, colleagues ran their own reads, and I became the analyst teams came to for new-business pitches.</p>
+        <p><b>Sentiment analysis started appearing in pitches and proposals</b> where it had not been asked for before, colleagues ran their own reads, and teams brought me into new-business pitches.</p>
         <p><b>Handed over:</b> the method itself. The point of every session was that the person left able to run the read without me.</p>
         <p><b>Measured by:</b> the requests for sentiment analysis in pitch and proposal cycles after the programme, read from the pitches themselves. No attendance count was kept, so none is claimed.</p>
       </div>
@@ -740,6 +753,10 @@
 
 </section>
 
+<!--NEXT-->
+<nav class="next-seam" aria-label="Next along the seam"><a href="built.html"><svg viewBox="0 0 120 72" aria-hidden="true"><defs><linearGradient id="next-a" gradientUnits="userSpaceOnUse" x1="4.0" y1="68.0" x2="41.5" y2="58.2"><stop offset="0" stop-color="#E2A93B" stop-opacity="0"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0.791"/></linearGradient><linearGradient id="next-b" gradientUnits="userSpaceOnUse" x1="39.4" y1="59.3" x2="114.0" y2="8.0"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.786"/><stop offset="1" stop-color="#E2A93B" stop-opacity="1"/></linearGradient><radialGradient id="next-h"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.35"/><stop offset="0.3" stop-color="#E2A93B" stop-opacity="0.24"/><stop offset="0.62" stop-color="#E2A93B" stop-opacity="0.1"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0"/></radialGradient></defs><path fill="url(#next-a)" d="M4.0 68.0 L7.0 67.8 L9.9 67.5 L12.7 67.3 L15.4 66.9 L18.1 66.6 L20.8 66.1 L23.3 65.6 L25.9 65.1 L28.3 64.5 L30.8 63.8 L33.1 63.0 L35.4 62.2 L37.7 61.3 L39.9 60.4 L42.0 59.3 L41.0 57.2 L38.9 58.2 L36.8 59.2 L34.6 60.2 L32.4 61.1 L30.1 62.0 L27.8 62.9 L25.5 63.7 L23.0 64.5 L20.5 65.2 L18.0 65.8 L15.3 66.4 L12.6 67.0 L9.8 67.4 L7.0 67.7 L4.0 68.0 Z"/><path fill="url(#next-b)" d="M39.9 60.4 L42.0 59.3 L44.1 58.2 L46.2 57.1 L48.2 55.9 L50.2 54.7 L52.2 53.4 L54.2 52.1 L56.1 50.8 L58.0 49.4 L59.8 48.0 L61.7 46.6 L63.5 45.1 L65.4 43.6 L67.2 42.1 L69.0 40.5 L70.8 38.9 L72.6 37.3 L74.3 35.7 L76.0 34.2 L77.7 32.7 L79.3 31.3 L80.9 29.8 L82.5 28.4 L84.1 27.1 L85.6 25.8 L87.1 24.5 L88.5 23.2 L90.0 22.0 L91.4 20.9 L92.8 19.8 L94.2 18.7 L95.6 17.7 L97.0 16.7 L98.3 15.8 L99.6 15.0 L101.0 14.1 L102.3 13.4 L103.6 12.7 L104.9 12.0 L106.2 11.5 L107.6 10.9 L108.9 10.5 L110.2 10.0 L111.5 9.7 L112.8 9.4 L114.2 9.2 L113.8 6.8 L112.4 7.1 L110.9 7.4 L109.5 7.7 L108.1 8.2 L106.7 8.7 L105.3 9.2 L103.9 9.9 L102.5 10.6 L101.1 11.3 L99.8 12.1 L98.4 12.9 L97.0 13.8 L95.6 14.8 L94.2 15.8 L92.8 16.8 L91.4 17.9 L89.9 19.0 L88.5 20.2 L87.0 21.4 L85.5 22.6 L84.0 23.9 L82.5 25.3 L80.9 26.6 L79.3 28.0 L77.7 29.5 L76.1 30.9 L74.4 32.4 L72.7 34.0 L71.0 35.5 L69.2 37.1 L67.4 38.7 L65.6 40.2 L63.8 41.8 L62.0 43.2 L60.2 44.7 L58.4 46.1 L56.5 47.5 L54.7 48.9 L52.8 50.2 L50.9 51.4 L49.0 52.7 L47.0 53.9 L45.0 55.0 L43.0 56.1 L41.0 57.2 L38.9 58.2 Z"/><g class="seam-light"><circle class="seam-halo" cx="114.0" cy="8.0" r="21.0" fill="url(#next-h)"/><circle class="seam-dot" cx="114.0" cy="8.0" r="3.00"/></g></svg><span class="next-k">Next along the seam</span><span class="next-name">Built</span><span class="next-line">Everything built with Claude, from prompt to app</span></a></nav>
+<!--/NEXT-->
+
 <footer>
   <div class="end">
     <p>Thanks for reading. Say hello anytime.</p>
@@ -751,8 +768,9 @@
   </div>
 </footer>
 
-</div>
+</main>
 <script data-goatcounter="https://mjazzly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="site.js?v=20261109"></script>
+<script src="night.js?v=20261130q"></script>
 </body>
 </html>

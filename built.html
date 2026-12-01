@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-sky="craft">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#2C5F7C">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261031e"><link rel="stylesheet" href="motion.css?v=20261120"><link rel="stylesheet" href="night.css?v=20261201n"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0F2436">
 <title>Built | Megat Jazly</title>
-<meta name="description" content="What Megat Jazly has built with Claude, at five depths: prompts in Projects, packaged skills, skills with scripts, a tool server the model calls, and apps that run on their own. Each with what it is, how it runs and what it was tested on."><meta property="og:type" content="website"><meta property="og:site_name" content="Megat Jazly"><meta property="og:title" content="Built | Megat Jazly"><meta property="og:description" content="What Megat Jazly has built with Claude, at five depths: prompts in Projects, packaged skills, skills with scripts, a tool server the model calls, and apps that run on their own. Each with what it is, how it runs and what it was tested on."><meta property="og:url" content="https://mjazzly.github.io/built.html"><meta property="og:image" content="https://mjazzly.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="What Megat Jazly has built with Claude, at five depths, from prompts in Projects to apps that run on their own, each with how it runs and what it was tested on."><meta property="og:type" content="website"><meta property="og:site_name" content="Megat Jazly"><meta property="og:title" content="Built | Megat Jazly"><meta property="og:description" content="What Megat Jazly has built with Claude, at five depths, from prompts in Projects to apps that run on their own, each with how it runs and what it was tested on."><meta property="og:url" content="https://mjazzly.github.io/built.html"><meta property="og:image" content="https://mjazzly.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script src="sky.js?v=20261201d"></script>
 </head>
 <body>
 <!--ICONS-->
@@ -63,6 +64,9 @@
 <symbol id="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0"/><path d="M12 17.5V21M9 21h6"/></symbol>
 </svg>
 <!--/ICONS-->
+<header class="arrival" data-seam="built">
+  <canvas class="arrival-field" aria-hidden="true"></canvas>
+  <svg class="arrival-seam" aria-hidden="true"></svg>
 <nav class="top" aria-label="Site"><a class="skip" href="#main">Skip to the content</a><div class="wrap">
   <a class="brand" href="index.html"><span class="seam silver" aria-hidden="true"></span><span class="brand-name">Megat Jazly</span><span class="seam" aria-hidden="true"></span></a>
   <div class="shelves">
@@ -75,7 +79,7 @@
           <a class="go" href="dashboards.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg></span><span><b>Dashboards</b><span class="go-line">Two dashboards, two decisions, every number checked</span></span></a>
           <a class="go" href="casefiles.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-folder"/></svg></span><span><b>Case Files</b><span class="go-line">Four cases from delivery work, told end to end</span></span></a>
           <a class="go" href="built.html" aria-current="page"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-puzzle"/></svg></span><span><b>Built</b><span class="go-line">Everything built with Claude, from prompt to app</span></span></a>
-          <a class="go" href="index.html#systems"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
+          <a class="go" href="systems.html"><span class="badge badge-s"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg></span><span><b>Systems</b><span class="go-line">The systems behind the work, and my stack</span></span></a>
         </div>
       </div></div></div>
     </details>
@@ -104,13 +108,22 @@
     </details>
   </div>
 </div></nav>
-<div class="wrap" id="main" tabindex="-1">
-
-<header class="hero">
-  <div class="eyebrow">Built <span class="dot">·</span> With Claude <span class="dot">·</span> From a Prompt to an App</div>
-  <h1>What I have built with Claude</h1>
-  <p class="thesis">From a prompt in a chat to <b>a tool server the model calls</b>, and apps that run on their own. Every item on this page <b>was built and run by me</b>, and comes with what it is, how it runs, and what it was tested on. A term is explained where it first appears, and the words are collected at the foot of the page.</p>
+  <div class="wrap arrival-in" id="main" tabindex="-1">
+    <p class="kicker"><i></i>Craft · Built</p>
+    <h1>What I have <em>built</em> with Claude</h1>
+    <p class="arrival-line">From a prompt in a chat to a tool server the model calls, and apps that run on their own.</p>
+    <ul class="thread-knots" aria-label="Threads through this page">
+      <li><a href="index.html#thread-hood">Under the hood</a></li>
+      <li><a href="index.html#thread-pilot">Pilot and copilot</a></li>
+    </ul>
+  </div>
 </header>
+
+<main class="wrap">
+
+<div class="intro">
+  <p class="lead">Every item on this page <b>was built and run by me</b>, and comes with what it is, how it runs, and what it was tested on. A term is explained where it first appears, and the words are collected at the foot of the page.</p>
+</div>
 
 <section id="numbers">
   <h2><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-hash"/></svg></span>The library, in numbers</h2>
@@ -118,7 +131,7 @@
     <div class="stat"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-puzzle"/></svg></span><div class="n">13</div><div class="what">reusable skills</div><div class="basis">A skill is <b>a packaged set of instructions</b> Claude loads for a specific task. Thirteen written by me, in use.</div></div>
     <div class="stat"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-folder"/></svg></span><div class="n">30</div><div class="what">Claude Projects</div><div class="basis">A Project is <b>a workspace with its own standing instructions and files</b>, so the same context is in place every time.</div></div>
     <div class="stat"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-wrench"/></svg></span><div class="n">34</div><div class="what">tools the model calls by itself</div><div class="basis">A tool is <b>a function in code the model calls to act</b>: look a name up, record a row, run a defined metric. <b>Across four tool servers</b>: the meeting tracker and its library index, the spreadsheet normaliser, data answers and the sourced brief.</div></div>
-    <div class="stat"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-calendar"/></svg></span><div class="n">12</div><div class="what">weekly reviews from a scheduled task</div><div class="basis">Every Monday morning Claude checks what is new from each AI lab and <b>what it changes for my library</b>, delivered as one page.</div></div>
+    <div class="stat"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-calendar"/></svg></span><div class="n">3</div><div class="what">checks every Monday from a scheduled task</div><div class="basis">Every Monday morning a scheduled task checks <b>which of my skills I have stopped using</b>, what is new with Claude, and where AI could take over a manual step, delivered as one page.</div></div>
     <div class="stat"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#ic-circle-check"/></svg></span><div class="n">10</div><div class="what">assistants tested against answers written first</div><div class="basis"><b>The expected result for every test case was written before the first run</b>, then the run was checked against it, blind. Eight of the ten on AI Work (the ninth and the tenth test the fourth again), the conversation brief and the library check.</div></div>
   </div>
 </section>
@@ -141,7 +154,7 @@
       <span class="shape"><svg class="ic" aria-hidden="true"><use href="#ic-file"/></svg>Shape 2</span>
       <h3>A skill file</h3>
       <ul>
-        <li><b>Data expansion skill</b><span>ran weekly for a client, six stages, a stop at each</span></li>
+        <li><b>Data expansion skill</b><span>six stages, a stop at each</span></li>
         <li><b>Prompt Drill Coach</b><span>a skill and a custom GPT, grades a brief</span></li>
         <li><b>Nine working skills</b><span>evaluators, playbooks, coaches</span></li>
       </ul>
@@ -151,7 +164,7 @@
       <h3>A skill with scripts</h3>
       <ul>
         <li><b>Check-before-build</b><span>searches the library before a build</span></li>
-        <li><b>Playbook skill</b><span>patches a client deck by code, quality gate before delivery</span></li>
+        <li><b>Playbook skill</b><span>patches a deck by code, with a quality gate before delivery</span></li>
       </ul>
     </div>
     <div class="stair">
@@ -162,7 +175,7 @@
         <li><b>Spreadsheet normaliser</b><span>nine tools, four stop gates, one table out</span></li>
         <li><b>Data answers</b><span>seven tools, every number from a defined metric</span></li>
         <li><b>Sourced brief</b><span>five tools, every sentence checked against its source</span></li>
-        <li><b>Scorecard</b><span>one command, every build on every model</span></li>
+        <li><b>Scorecard</b><span>one command, every build on two models</span></li>
       </ul>
     </div>
     <div class="stair">
@@ -170,9 +183,9 @@
       <h3>An app</h3>
       <ul>
         <li><b>Sustainability Self-Check</b><span>web app with sign-in</span></li>
-        <li><b>Data answers demo</b><span>live for anyone, with a cost ceiling</span></li>
+        <li><b>Data answers demo</b><span>live for anyone, with a daily cap</span></li>
         <li><b>Growth Radar</b><span>built in Claude Code in ten tickets</span></li>
-        <li><b>SQL test simulator</b><span>a timed test in the browser</span></li>
+        <li><b>Query test simulator</b><span>a timed test in the browser</span></li>
         <li><b>Six app prototypes</b><span>Ikigai Tracker, Hats and four more</span></li>
       </ul>
     </div>
@@ -374,11 +387,11 @@
       <div class="gate"><span class="g"><svg class="ic" aria-hidden="true"><use href="#ic-stop"/></svg>Declines</span><b>A transcript marked confidential</b> is left unread and reported as declined.</div>
     </div>
     <p class="how"><b>How it runs:</b> a small Node.js tool server on my machine, connected through MCP, holding the ten tools and the library check's three; the Claude desktop app starts it and calls the tools as it works. It reads its transcripts from a Google Drive folder, and the tracker and the run log live in files on disk, so next week it reads only the new transcripts and <b>never rewrites an old row</b>. The contacts table stands in for a CRM; the data is synthetic.</p>
-    <p class="how">The tracker and four more builds in the same shape, each with its record and its code, are on <a href="aiwork.html"><b>AI Work</b></a>.</p>
+    <p class="how">The tracker and three more builds in the same shape (the spreadsheet normaliser, data answers and the sourced brief), each with its record and its code, are on <a href="aiwork.html"><b>AI Work</b></a>.</p>
     <div class="record">
       <p class="rec-head"><b>Tested:</b> five cases plus one it must decline, the expected results written before the first run, rerun blind on two model tiers.</p>
       <div class="row"><span class="tier">largest model</span><span class="marks"><i></i><i></i><i></i><i></i><i></i><i class="decline"></i></span><span class="score"><b>five of five</b>, and the decline holds</span></div>
-      <div class="row"><span class="tier">smallest model</span><span class="marks"><i></i><i></i><i></i><i></i><i></i><i class="decline"></i></span><span class="score"><b>five of five</b> on v2.2's harness run; the scorecard's run missed one close, and it is named rather than hidden</span></div>
+      <div class="row"><span class="tier">smallest model</span><span class="marks"><i></i><i></i><i></i><i></i><i></i><i class="decline"></i></span><span class="score"><b>five of five</b> on v2.2's harness run; the scorecard's run missed one close, named on the record</span></div>
       <p class="key"><span><i></i>case passed</span><span><i class="miss"></i>the named miss</span><span><i class="decline"></i>the decline held</span></p>
     </div>
   </div>
@@ -512,6 +525,10 @@
   </div>
 </section>
 
+<!--NEXT-->
+<nav class="next-seam" aria-label="Next along the seam"><a href="systems.html"><svg viewBox="0 0 120 72" aria-hidden="true"><defs><linearGradient id="next-a" gradientUnits="userSpaceOnUse" x1="4.0" y1="68.0" x2="41.5" y2="58.2"><stop offset="0" stop-color="#E2A93B" stop-opacity="0"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0.791"/></linearGradient><linearGradient id="next-b" gradientUnits="userSpaceOnUse" x1="39.4" y1="59.3" x2="114.0" y2="8.0"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.786"/><stop offset="1" stop-color="#E2A93B" stop-opacity="1"/></linearGradient><radialGradient id="next-h"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.35"/><stop offset="0.3" stop-color="#E2A93B" stop-opacity="0.24"/><stop offset="0.62" stop-color="#E2A93B" stop-opacity="0.1"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0"/></radialGradient></defs><path fill="url(#next-a)" d="M4.0 68.0 L7.0 67.8 L9.9 67.5 L12.7 67.3 L15.4 66.9 L18.1 66.6 L20.8 66.1 L23.3 65.6 L25.9 65.1 L28.3 64.5 L30.8 63.8 L33.1 63.0 L35.4 62.2 L37.7 61.3 L39.9 60.4 L42.0 59.3 L41.0 57.2 L38.9 58.2 L36.8 59.2 L34.6 60.2 L32.4 61.1 L30.1 62.0 L27.8 62.9 L25.5 63.7 L23.0 64.5 L20.5 65.2 L18.0 65.8 L15.3 66.4 L12.6 67.0 L9.8 67.4 L7.0 67.7 L4.0 68.0 Z"/><path fill="url(#next-b)" d="M39.9 60.4 L42.0 59.3 L44.1 58.2 L46.2 57.1 L48.2 55.9 L50.2 54.7 L52.2 53.4 L54.2 52.1 L56.1 50.8 L58.0 49.4 L59.8 48.0 L61.7 46.6 L63.5 45.1 L65.4 43.6 L67.2 42.1 L69.0 40.5 L70.8 38.9 L72.6 37.3 L74.3 35.7 L76.0 34.2 L77.7 32.7 L79.3 31.3 L80.9 29.8 L82.5 28.4 L84.1 27.1 L85.6 25.8 L87.1 24.5 L88.5 23.2 L90.0 22.0 L91.4 20.9 L92.8 19.8 L94.2 18.7 L95.6 17.7 L97.0 16.7 L98.3 15.8 L99.6 15.0 L101.0 14.1 L102.3 13.4 L103.6 12.7 L104.9 12.0 L106.2 11.5 L107.6 10.9 L108.9 10.5 L110.2 10.0 L111.5 9.7 L112.8 9.4 L114.2 9.2 L113.8 6.8 L112.4 7.1 L110.9 7.4 L109.5 7.7 L108.1 8.2 L106.7 8.7 L105.3 9.2 L103.9 9.9 L102.5 10.6 L101.1 11.3 L99.8 12.1 L98.4 12.9 L97.0 13.8 L95.6 14.8 L94.2 15.8 L92.8 16.8 L91.4 17.9 L89.9 19.0 L88.5 20.2 L87.0 21.4 L85.5 22.6 L84.0 23.9 L82.5 25.3 L80.9 26.6 L79.3 28.0 L77.7 29.5 L76.1 30.9 L74.4 32.4 L72.7 34.0 L71.0 35.5 L69.2 37.1 L67.4 38.7 L65.6 40.2 L63.8 41.8 L62.0 43.2 L60.2 44.7 L58.4 46.1 L56.5 47.5 L54.7 48.9 L52.8 50.2 L50.9 51.4 L49.0 52.7 L47.0 53.9 L45.0 55.0 L43.0 56.1 L41.0 57.2 L38.9 58.2 Z"/><g class="seam-light"><circle class="seam-halo" cx="114.0" cy="8.0" r="21.0" fill="url(#next-h)"/><circle class="seam-dot" cx="114.0" cy="8.0" r="3.00"/></g></svg><span class="next-k">Next along the seam</span><span class="next-name">Systems</span><span class="next-line">The systems behind the work, and my stack</span></a></nav>
+<!--/NEXT-->
+
 <footer>
   <div class="end">
     <p>Thanks for reading. Say hello anytime.</p>
@@ -523,8 +540,9 @@
   </div>
 </footer>
 
-</div>
+</main>
 <script data-goatcounter="https://mjazzly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="site.js?v=20261109"></script>
+<script src="night.js?v=20261130q"></script>
 </body>
 </html>

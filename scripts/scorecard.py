@@ -43,14 +43,15 @@ const { modelTag } = await import(pathToFileURL(path.join(dir, "lib", "record.js
 const settings = JSON.parse(fs.readFileSync(path.join(dir, "settings.json"), "utf8"));
 const recs = loadRecords(path.join(dir, "results"));
 const s = summarise(recs, settings);
-const records = recs.map((r) => ({ sweep: r.sweep, cost_usd: r.cost_usd, counted: r.counted, refused: !!r.refused }));
+const records = recs.map((r) => ({ sweep: r.sweep, cost_usd: r.cost_usd, counted: r.counted, refused: !!r.refused,
+  build: r.build, model: r.model_tag, passed: !!r.passed, matched: r.matched, of_cases: r.of_cases, started: r.started_at || r.date || "" }));
 const pick = (r) => r && { matched: r.matched, of_cases: r.of_cases, gates_held: r.gates_held, of_gates: r.of_gates,
   cost_usd: r.cost_usd, passed: r.passed, date: r.date, version: r.version, skill_version: r.skill_version,
   server_version: r.server_version, sweep: r.sweep, mode: r.mode };
 const builds = Object.values(s.table).map((b) => ({ build: b.build, title: b.title, version: b.version,
   models: Object.fromEntries(Object.entries(b.models).map(([m, r]) => [m, pick(r)])),
   smallest: s.smallest[b.build]?.model_tag || null }));
-const changes = (s.changes?.comparisons || []).map((c) => ({ title: c.title || c.build, model: c.model_tag, previous: c.previous || null,
+const changes = (s.changes?.comparisons || []).map((c) => ({ build: c.build, title: c.title || c.build, model: c.model_tag, previous: c.previous || null,
   refused: c.refused || null, version: c.version, passed: c.passed, cost: c.cost,
   cases: (c.cases_changed || []).map((x) => ({ name: x.name || x.id, from: x.from, to: x.to })) }));
 const versions = Object.entries(s.versions).flatMap(([build, vs]) => Object.values(vs).sort((a, b) => (a.since < b.since ? -1 : 1))
@@ -143,6 +144,12 @@ for b in s["builds"]:
     rows.append(f'      <tr><th scope="row"><b>{esc(b["title"])}</b><span class="ver">{esc(ver)}</span></th>'
                 + "".join(cell_small(b["models"].get(m), b["smallest"] == m) for m in models) + "</tr>")
 
+def rerun_of(c):
+    """The rerun of this build on this model in the latest sweep, when the record holds one (CI confirms a miss on one
+    rerun): a change read from the sweep's own run is then followed by what the rerun found, so no line says a bar
+    is not met while the table above it shows the rerun that met it."""
+    return next((r for r in s["records"] if r["counted"] and not r["refused"] and r.get("build") == c.get("build")
+                 and r.get("model") == c["model"] and r["sweep"] == s["last"] + "r"), None)
 moved = []
 for c in s["changes"]:
     if c["refused"]:
@@ -152,7 +159,10 @@ for c in s["changes"]:
     if c["version"].get("changed"): bits.append(f'moved from {move(c["version"])}')
     for x in c["cases"]:
         bits.append(f'the case &ldquo;{esc(case_name(x))}&rdquo; from {state(x["from"])} to {state(x["to"])}')
-    if c["passed"].get("changed"): bits.append("the bar is now " + ("met" if c["passed"]["to"] else "not met"))
+    rr = rerun_of(c)
+    if c["passed"].get("changed"):
+        bits.append(("the bar " if rr else "the bar is now ") + ("met" if c["passed"]["to"] else "not met") + (" in the sweep's own run" if rr else ""))
+    if rr and bits: bits.append(f'on the rerun {rr["matched"]} of {rr["of_cases"]} matched and the bar was {"met" if rr["passed"] else "not met"}')
     if bits: moved.append(f'{esc(c["title"])} on the {labels.get(c["model"], c["model"]).lower()}: ' + ", ".join(bits))
 since = (f' In the latest sweep, against each build\'s previous run: <b>{"; ".join(moved)}</b>.' if moved
          else " The latest sweep changed no case.")
@@ -200,17 +210,47 @@ if ci: runs_basis += f', {len(ci)} of them in CI on the smallest model,'
 runs_basis += (f' and {n["imported"]} brought in from the builds\' own earlier records, marked as brought in. '
                + ("<b>None was refused</b>; a refused run stays on the record and is never counted." if not refused
                   else f"<b>{refused} {'was' if refused == 1 else 'were'} refused</b>, kept on the record and never counted."))
+# The headline (1 Dec 2026): tied to the latest sweep and written from its records, so the next sweep rewrites it.
+# Which builds met their bar on the smallest model is read from each build's latest counted run there; the sentence
+# names the sweep only when every one of those runs belongs to it (the sweep itself or its rerun), names a build
+# whose own run in the sweep missed and whose rerun met the bar, and says "for the first time" of a build with no
+# earlier counted run on that model that met its bar, or counts the sweeps it missed in since it last did. The
+# sentence sits inside a data-sc span, so it carries no span of its own.
+last = s["last"]
+counted = [r for r in recs if r["counted"] and not r["refused"]]
+def small_run(b): return b["models"].get(small)
+in_last = all(small_run(b) and sweep_of(small_run(b)) == last for b in s["builds"])
+lead_in = f'In the latest sweep, {esc(last)},' if in_last else "On each build's latest counted run,"
+def on_rerun(b):   # met on the rerun, after its own run in the sweep missed the bar
+    own = [r for r in counted if r["build"] == b["build"] and r["model"] == small and r["sweep"] == last]
+    return bool(small_run(b)) and small_run(b)["sweep"] == last + "r" and any(not r["passed"] for r in own)
+def after_misses(b):
+    """A build that met its bar on the smallest model in this sweep and missed it in the sweep before: "for the first
+    time" when no earlier sweep holds a run that met it, otherwise the number of sweeps in a row it missed in just
+    before (a sweep counts as a miss when neither its run nor its rerun met the bar)."""
+    mine = sweep_of(small_run(b))
+    by_sweep = {}
+    for r in counted:
+        if r["build"] == b["build"] and r["model"] == small and sweep_of(r) != mine and sweep_of(r) < mine:
+            by_sweep[sweep_of(r)] = by_sweep.get(sweep_of(r), False) or r["passed"]
+    order = sorted(by_sweep, key=lambda k: k[1:])   # run ids sort by their date, whatever letter they start with
+    if not order or by_sweep[order[-1]]: return None
+    if not any(by_sweep.values()): return "for the first time"
+    n = next(i for i, k in enumerate(reversed(order)) if by_sweep[k])
+    return f'after missing it in the {word(n)} sweep{"s" if n != 1 else ""} before'
+notes = [f'{named(b["title"])} {after_misses(b)}' for b in on_small if after_misses(b)] + [f'{named(b["title"])} on the rerun' for b in on_small if on_rerun(b)]
+tail = (": " + (", ".join(notes[:-1]) + ", and " + notes[-1] if len(notes) > 1 else notes[0])) if notes else ""
 if len(on_small) == len(s["builds"]):
-    cost_basis = f'All {word(len(on_small))} builds pass on the smallest model.'
+    cost_basis = f'{lead_in} <b>all {word(len(on_small))} builds met their bar on the smallest model</b>{esc(tail)}.'
 else:
-    cost_basis = (f'{word(len(on_small)).capitalize()} build{"s pass" if len(on_small) != 1 else " passes"} on the smallest model for '
-                  f'<b>{money2(sum(cost_of(b) for b in on_small))} together</b>')
+    cost_basis = (f'{lead_in} <b>{word(len(on_small))} build{"s" if len(on_small) != 1 else ""} met {"their" if len(on_small) != 1 else "its"} bar on the smallest model</b>, '
+                  f'for {money2(sum(cost_of(b) for b in on_small))} together{esc(tail)}')
     for b in on_other:
-        cost_basis += f'; for {named(b["title"])} the smallest passing model is the {labels[b["smallest"]].split()[0].lower()}, {money2(cost_of(b))} of the total'
+        cost_basis += f'; {named(b["title"])} did not, and its smallest passing model is the {labels[b["smallest"]].split()[0].lower()}, {money2(cost_of(b))} of the total'
     if no_pass:
         cost_basis += "; no model yet passes " + " or ".join(esc(named(b["title"])) for b in no_pass)
     cost_basis += "."
-cost_basis += f' Every build on both models: {money2(both)}.'
+cost_basis += f' Every build on {"both" if len(models) == 2 else "all " + word(len(models))} models: {money2(both)}.'
 if ci:
     cost_basis += f' The last sweep in CI, on the smallest model only, cost {money2(ci_cost(ci[0], False))}'
     with_rerun = ci_cost(ci[0], True)
@@ -223,6 +263,10 @@ values = {
     "cost_basis": cost_basis,
     "ci_cost": money2(ci_cost(ci[0], False)) if ci else "no run",
 }
+# WORK-05's cost line, whole: the sweep figure, then the last run in CI only when it is a different amount as printed
+# (the same figure twice in one line reads as a slip)
+values["cost_line"] = values["sweep_cost"] + " a sweep on the smallest passing models" + (
+    f', {values["ci_cost"]} the last run in CI' if ci and values["ci_cost"] != values["sweep_cost"] else "")
 
 stale = []
 def settle(page, old, new):
@@ -255,18 +299,22 @@ if not args.check:
 # ---------------------------------------------------------------- the full page, scorecard.html
 n = s["numbers"]
 sweep_cost = n.get("sweep_cost")
+# the same clause WORK-05's headline carries, for the Scorecard page: a build whose pass on the smallest model in the
+# latest sweep follows misses (or is its first) is named, so the figure beside it is read with its history
+met_after = "".join(f' {named(b["title"]).capitalize()} met its bar on the smallest model in that sweep {after_misses(b)}.'
+                    for b in on_small if in_last and after_misses(b))
 tiles = [
     ("layers", str(n["builds"]), "builds, every one rerun by one command",
      f'The {["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][n["builds"]] if n["builds"] < 10 else n["builds"]} builds on the AI Work page. '
      "Each keeps <b>its own test cases, its own checker and its own pass rule</b>; the scorecard runs them and takes their verdicts."),
     ("circle-check", str(n["runs"]), "counted runs on the record",
      (f'{n["runs"] - n["imported"]} from the scorecard\'s own sweeps and {n["imported"]} brought in from the builds\' earlier records. ' if n.get("imported") else "")
-     + "<b>A run the model could have cheated on is refused</b> and never counted."),
+     + "<b>A run that could have seen its expected answers is refused</b> and never counted."),
     ("repeat", str(n["sweeps"]), "sweeps so far",
-     "A sweep is <b>one run of every build on every model</b>, started by one command. The latest is compared with the one before it, build by build."),
+     f"A sweep is <b>one run of every build on {word(len(models))} models</b>, started by one command. The latest is compared with the one before it, build by build."),
     ("chart", money2(sweep_cost) if sweep_cost is not None else f'{n["builds"] - len(s["unpassed"])} of {n["builds"]}',
      "for one full sweep on the cheapest passing models" if sweep_cost is not None else "builds with a passing model",
-     "Each build on <b>the smallest model that meets its bar</b>, every token at the build's own prices, with the cache counted." if sweep_cost is not None
+     f'Each build on <b>the smallest model that meets its bar</b> as of sweep <span class="mono">{esc(s["last"])}</span>, every token at the build\'s own prices, with the cache counted.{met_after}' if sweep_cost is not None
      else "No model yet passes " + ", ".join(esc(u) for u in s["unpassed"]) + "."),
 ]
 tile_html = "\n".join(
@@ -309,6 +357,8 @@ for c in s["changes"]:
     cost_txt = (f'{money(cost.get("from"))} to {money(cost.get("to"))}<br><span class="faint">{share_words(cost)}</span>' if c["previous"] else money(cost.get("to")))
     p = c["passed"]
     bar = (f'<b>{"met" if p["from"] else "not met"} to {"met" if p["to"] else "not met"}</b>' if p.get("changed") else ("met" if p["to"] else "not met"))
+    rr = rerun_of(c)
+    if rr: bar += f'<br><span class="faint">on the rerun, {rr["matched"]} of {rr["of_cases"]}, {"met" if rr["passed"] else "not met"}</span>'
     prev = f'<span class="mono">{esc(c["previous"])}</span>' if c["previous"] else "first record"
     change_rows.append(f'        <tr><td><b>{esc(c["title"])}</b></td><td>{mlabel}</td><td>{prev}</td><td>{ver}</td><td>{cases}</td><td>{cost_txt}</td><td>{bar}</td></tr>')
 tol = next((c["cost"].get("tolerance") for c in s["changes"] if c.get("cost")), 0.3) or 0.3
