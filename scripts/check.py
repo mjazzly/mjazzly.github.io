@@ -802,6 +802,26 @@ for f in PAGES + ["home.js"]:
     for m in re.finditer(r'href=\\?"([\w-]+\.html)?#([\w-]+)\\?"', src):
         tgt = m.group(1) or (f if f.endswith(".html") else None)
         if tgt in IDS and m.group(2) not in IDS[tgt]: failures.append(f"{f}: a link to {tgt}#{m.group(2)} lands on no id")
+
+# The band and the shelf menus (1 Dec 2026). The band never clips the open menu (each layer clips itself); the
+# breakpoint between its two layouts lives once, in night.css, and night.js and home.js read it from there, so no
+# script carries a width that decides the layout; the open menu sits above the tray and the tour card. When any of
+# the files that draw the band or run the menus differs from the last commit, the browser check runs in its quick
+# form (scripts/bands.py --quick: every page at 390x844, 744x1133, 820x1180 and 1280x800, Chromium and WebKit);
+# run python3 scripts/bands.py for all sixteen sizes before a round is called done.
+ncss = re.sub(r"/\*.*?\*/", "", read("night.css"), flags=re.S)
+for sel in ("header.arrival", ".field"):
+    rule = re.search(r"(?:^|\})\s*" + re.escape(sel) + r"\{([^}]*)\}", ncss)
+    if not rule or "overflow:hidden" in rule.group(1): failures.append(f"night.css: {sel} must not clip (overflow:hidden cuts the open menu)")
+if len(re.findall(r"--band-side:0", ncss)) != 1: failures.append("night.css: the band's stacked layout must be set in exactly one media block (--band-side:0)")
+for f, bad in (("night.js", r"phone\s*=\s*W\s*<"), ("home.js", r"phone\s*=\s*W\s*<")):
+    if re.search(bad, read(f)): failures.append(f"{f}: the layout's breakpoint is read from night.css (--band-side), never a width in the script")
+    if "--band-side" not in read(f): failures.append(f"{f}: it no longer reads --band-side from night.css")
+BAND_FILES = ["night.css", "night.js", "home.js", "site.js", "motion.css", "style.css", "scripts/nav.py", "scripts/bands.py"]
+if subprocess.run(["git", "diff", "--quiet", "HEAD", "--"] + BAND_FILES).returncode:
+    r = subprocess.run([sys.executable, "scripts/bands.py", "--quick"], capture_output=True, text=True)
+    if r.returncode: failures += [line for line in (r.stdout + r.stderr).strip().splitlines() if line.startswith("FAIL")] or ["scripts/bands.py --quick did not run: " + (r.stdout + r.stderr).strip()[-200:]]
+    else: print(r.stdout.strip().splitlines()[-1])
 for n in notes: print("note, read for 'X, not Y':", n)
 
 if failures:

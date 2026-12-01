@@ -52,8 +52,9 @@ pages = [a for a in sys.argv[2:] if not a.startswith("--")] or ["index.html", "s
 with sync_playwright() as p:
     b = p.chromium.launch()
     for page in pages:
-        for width, tag in ((1180, "desktop"), (390, "phone")):
-            pg = b.new_page(**opts(viewport={"width": width, "height": 900}))
+        # 744 (an iPad mini upright) and 820 (an iPad upright) joined on 1 Dec 2026: every round is looked at there too
+        for width, height, tag in ((1180, 900, "desktop"), (390, 900, "phone"), (744, 1133, "tablet-744"), (820, 1180, "tablet-820")):
+            pg = b.new_page(**opts(viewport={"width": width, "height": height}))
             pg.goto(BASE + page); pg.wait_for_timeout(600)
             # scroll through so every section reveals and every drawing plays, then settle
             h = pg.evaluate("document.body.scrollHeight")

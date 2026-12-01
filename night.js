@@ -154,7 +154,10 @@
   var SEAM = { start: 0.10 + r() * 0.15, end: 0.75 + r() * 0.17, amp: 1.2 + r() * 1.2, freq: 5 + r() * 6, phase: r() * 6.283, lean: r(),
                amp2: 0.4 + r() * 0.6, freq2: 13 + r() * 8 };
 
-  var W = 0, H = 0, DPR = 1, cells = [], seam = [], s = 20;
+  var W = 0, H = 0, DPR = 1, cells = [], seam = [], s = 20, box = null;
+  var words = band.querySelector(".arrival-in");
+  function side() { return token("--band-side", "1") !== "0"; }
+  function from() { return parseFloat(getComputedStyle(band).getPropertyValue("--field-from")) || 0.54; }
   var P = { x: -999, y: -999, on: false }, running = false;
   // The grid forms on arrival, on every page: the cells gather into order from a small scatter, rising from the lower left
   // as the seam does, over about 1.8s; the seam draws itself through them from 0.7s and its light comes up as it arrives.
@@ -172,11 +175,22 @@
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    // the field sits on the open side: the right of the band on a wide screen, the strip under the words on a phone
-    var phone = W < 700;
-    var x0 = phone ? W * 0.05 : W * 0.54, x1 = phone ? W * 0.95 : W * 0.95;
-    var y0 = phone ? H - 122 : H * 0.2, y1 = phone ? H - 16 : H * 0.88;
-    s = phone ? 15 : Math.max(16, Math.min(24, (x1 - x0) / 22));
+    // the field sits on the open side: beside the words on a wide screen, in the strip under them when the band is
+    // stacked. Which of the two, where the field starts and how tall the strip is are all read from night.css
+    // (--band-side, --field-from, the words' bottom padding), so the stylesheet and this script share one breakpoint.
+    var phone = !side(), wide = W >= 700, reach = (wide ? 9 : 7) * 1.25 * 2.6 + 6;   // the halo's reach: 7 times the dot's radius, 9 from 700px, and a little air
+    var b0 = band.getBoundingClientRect(), wordsR = 0, wordsB = 0;
+    Array.prototype.forEach.call(words ? words.children : [], function (el) {
+      var q = el.getBoundingClientRect(); if (!q.width) return;
+      wordsR = Math.max(wordsR, q.right - b0.left); wordsB = Math.max(wordsB, q.bottom - b0.top);
+    });
+    var gap = parseFloat(token("--band-gap", "16")) || 16;
+    var pad = words ? parseFloat(getComputedStyle(words).paddingBottom) || 150 : 150;
+    // the words and the field never share ground: beside them the field starts no nearer than --band-gap from their boxes,
+    // under them no nearer than the halo's reach from their last line
+    var x0 = phone ? W * 0.05 : Math.max(W * from(), wordsR + gap), x1 = W * 0.95;
+    var y0 = phone ? Math.max(H - pad + Math.max(28, reach), wordsB + reach) : H * 0.2, y1 = phone ? H - 16 : H * 0.88;
+    s = phone ? Math.max(15, Math.min(20, W / 40)) : Math.max(16, Math.min(24, (x1 - x0) / 22));
     var cols = Math.max(6, Math.floor((x1 - x0) / s)), rows = Math.max(4, Math.floor((y1 - y0) / s));
     var gx = x0 + ((x1 - x0) - cols * s) / 2, gy = y0 + ((y1 - y0) - rows * s) / 2;
     // the seam, sampled along its length
@@ -188,8 +202,13 @@
       seam.push([x, y]);
     }
     // the lit end stays one halo's reach (7 times the dot's radius, and a little air) inside the band
-    var reach = (W >= 700 ? 9 : 7) * 1.25 * 2.6 + 6, last = seam[seam.length - 1];
-    var sx = Math.min(0, W - reach - last[0]), sy = Math.max(0, reach - last[1]);
+    var last = seam[seam.length - 1];
+    // and, beside the words, its light stays clear of the header's own words above it (a short band brings the two close)
+    var navB = 0;
+    if (!phone) Array.prototype.forEach.call(band.querySelectorAll("nav.top .brand, nav.top .shelf summary"), function (el) {
+      var q = el.getBoundingClientRect(); if (q.width) navB = Math.max(navB, q.bottom - b0.top - (parseFloat(getComputedStyle(el).paddingBottom) || 0));
+    });
+    var sx = Math.min(0, W - reach - last[0]), sy = Math.max(0, reach - last[1], navB ? navB + reach - 4 - last[1] : 0);
     if (sx || sy) seam = seam.map(function (p) { return [p[0] + sx, p[1] + sy]; });
     var tip = seam[seam.length - 1];
     // the cells: a calm grid shaded like a table of values, with the seam's crack left open
@@ -203,7 +222,12 @@
       cells.push({ x: cx, y: cy, a: (0.12 + v * 0.42) * (1 + 0.15 * lit), glow: 0,
         d: (c + (rows - 1 - rr)) / (cols + rows) * FORM,                                   // rising from the lower left
         ox: (Math.random() - 0.5) * s * 5, oy: (Math.random() - 0.3) * s * 5 });           // a small scatter, mostly below
+      // a cell never starts over the words or the header: its scatter stays inside the field's own left and top edges
+      var m = cells[cells.length - 1];
+      if (!phone) m.ox = Math.max(m.ox, x0 + s / 2 - cx);
+      m.oy = Math.max(m.oy, y0 + s / 2 - cy);
     }
+    box = { side: !phone, x0: x0, y0: y0, x1: x1, y1: y1, s: s, reach: reach };
     drawSeam(forming);
   }
   function near(x, y) {
@@ -288,6 +312,8 @@
     clearTimeout(resizing);
     resizing = setTimeout(function () { var was = forming; forming = forming && !formT0; layout(); forming = was; draw(); }, 80);
   });
+  // what the band drew, for scripts/bands.py (the standing check that no word shares ground with the field)
+  window.Night.band = function () { return { box: box, seam: seam, forming: forming, cells: cells.map(function (m) { return { x: m.x, y: m.y, ox: m.ox, oy: m.oy }; }) }; };
   layout(); draw();
   // the words can reflow once the fonts arrive, and the band's height with them; then the grid forms, once
   var started = false;

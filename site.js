@@ -27,9 +27,31 @@ document.documentElement.classList.add("js");
     d.classList.toggle("is-open", on);
     d.querySelector("summary").setAttribute("aria-expanded", on ? "true" : "false");
   }
+  // While a menu is open the page behind it holds still (1 Dec 2026): a wheel or a finger moves only a menu that is
+  // taller than the screen and scrolls inside itself (night.css gives the card its height from --menu-top, where the
+  // card starts on the screen). Nothing is changed on the page itself, so nothing shifts when a menu opens.
+  var nav = document.querySelector("nav.top"), held = false;
+  function hold(e) {
+    var card = e.target && e.target.closest ? e.target.closest(".menu-card") : null;
+    if (card && card.scrollHeight > card.clientHeight + 1) return;
+    if (e.cancelable) e.preventDefault();
+  }
+  function room() {
+    var open = shelves.filter(function (d) { return d.classList.contains("is-open"); })[0];
+    if (open) nav.style.setProperty("--menu-top", Math.max(0, Math.round(open.querySelector(".menu").getBoundingClientRect().top)) + "px");
+  }
+  function holdPage(on) {
+    if (on === held) return;
+    held = on;
+    ["wheel", "touchmove"].forEach(function (t) {
+      if (on) document.addEventListener(t, hold, { passive: false }); else document.removeEventListener(t, hold, { passive: false });
+    });
+  }
+  window.addEventListener("resize", room);
   function closeAll() {
     shelves.forEach(function (d) { set(d, false); });
     dim.classList.remove("is-on");
+    holdPage(false);
   }
   shelves.forEach(function (d) {
     d.open = true;
@@ -39,7 +61,7 @@ document.documentElement.classList.add("js");
       e.preventDefault();
       var opening = !d.classList.contains("is-open");
       closeAll();
-      if (opening) { set(d, true); dim.classList.add("is-on"); }
+      if (opening) { set(d, true); dim.classList.add("is-on"); room(); holdPage(true); }
     });
     [].slice.call(d.querySelectorAll(".go")).forEach(function (a) {
       a.addEventListener("click", closeAll);

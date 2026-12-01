@@ -33,11 +33,20 @@
   var P = { x: -999, y: -999, vx: 0, vy: 0, on: false, last: 0 };
   var ICE = [201, 220, 232], WHITE = [255, 255, 255], GOLD = [226, 169, 59];
   var fieldSeen = true, fieldRunning = false, seamEnd = null, seamDone = 0, seamW = 2.6, seamLine = null, seamDraw = 0, lightTimer = 0;
-  var fieldLight = document.getElementById("fieldLight");
+  var fieldLight = document.getElementById("fieldLight"), copy = field.querySelector(".hero-copy");
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function layoutTargets() {
     // the order: a calm grid of cells on the open side, its shading like a table of values, crossed by one gold seam
-    var phone = W < 640, x0 = phone ? W * 0.06 : W * 0.55, x1 = phone ? W * 0.94 : W * 0.93, y0 = phone ? H * 0.72 : H * 0.2, y1 = phone ? H * 0.95 : H * 0.84;
+    // beside the words on a wide screen, in the strip under them when the hero is stacked: which of the two and where the
+    // field starts are read from night.css (--band-side, --field-from), the one place the breakpoint lives; and the grid
+    // never shares ground with the words, wherever they end (measured, so it holds at every width and text size)
+    var css = getComputedStyle(field), phone = getComputedStyle(document.documentElement).getPropertyValue("--band-side").trim() === "0",
+        from = parseFloat(css.getPropertyValue("--field-from")) || 0.55, fr = field.getBoundingClientRect(), cr = copy ? copy.getBoundingClientRect() : fr;
+    var gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--band-gap")) || 16;
+    var copyR = copy ? cr.right - fr.left : 0, copyB = copy ? cr.bottom - fr.top : 0;
+    var x0 = phone ? W * 0.06 : Math.max(W * from, copyR + gap), x1 = phone ? W * 0.94 : W * 0.93,
+        y0 = phone ? Math.max(H * 0.72, copyB + 36) : H * 0.2, y1 = phone ? Math.max(H * 0.95, y0 + 60) : H * 0.84;
+    y1 = Math.min(y1, H - 12);
     var cells = marks.filter(function (m) { return !m.gold; }), n = cells.length, aw = x1 - x0, ah = y1 - y0;
     var s = Math.sqrt(aw * ah / n), cols = Math.max(4, Math.floor(aw / s)), rows = Math.ceil(n / cols); s = Math.min(aw / cols, ah / rows);
     var gx = x0 + (aw - cols * s) / 2, gy = y0 + (ah - rows * s) / 2;
@@ -72,11 +81,17 @@
            (P2[0] - (P3[0] - P1[0]) / 6).toFixed(1) + " " + (P2[1] - (P3[1] - P1[1]) / 6).toFixed(1) + " " + P2[0].toFixed(1) + " " + P2[1].toFixed(1);
     }
     seamLine = d; seamEnd = end; seamW = 2.6;
+    // what the hero drew, for scripts/bands.py (the standing check that no word shares ground with the grid)
+    if (window.Night) window.Night.home = function () { return { box: { side: !phone, x0: x0, y0: y0, x1: x1, y1: y1, s: s, reach: reach }, seam: pts,
+      cells: cells.map(function (m) { return { x: m.tx, y: m.ty, size: m.tsz }; }) }; };
     seamDraw = k * 14 + 700; seamDone = 300 + seamDraw;   // the line draws as the marks land; its light comes up when it arrives
   }
-  function build() {
+  function size() {
     var r = field.getBoundingClientRect(); DPR = Math.min(2, window.devicePixelRatio || 1);
     W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function build() {
+    size();
     var n = Math.min(640, Math.round(W * H / 1900));
     if (marks.length !== n) {
       marks = [];
@@ -168,6 +183,10 @@
     btn.querySelector("span").textContent = on ? "Dance again" : "Find the order";
     say.innerHTML = on ? "Once you do, you will be <em>all the more content.</em>" : "Learn how to <em>dance with chaos.</em>";
     hint.textContent = on ? "The order holds, with one seam of gold." : "Move through the field. It answers.";
+    // the saying and the hint have just changed, and on a narrow screen they can take another line: the grid is laid
+    // again from where the words now end, so it never sits under them
+    if (Math.abs(field.getBoundingClientRect().height - H) > 0.5) size();
+    layoutTargets();
     if (on && RM) settleNow();
     if (!on) marks.forEach(function (m) { m.vx = rnd(-2, 2); m.vy = rnd(-2, 2); m.o = RM ? 0 : m.o; });
     if (RM) drawStill();

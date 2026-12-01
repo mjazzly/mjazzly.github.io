@@ -117,7 +117,7 @@ section{padding:56px 0 8px}
 /* ---------- Header: the existing nav (scripts/nav.py), in the sky ----------
    The two seams keep their behaviour exactly: they join on hover and keyboard focus,
    and on the home page they arrive joined, then part (site.js). Only their colours change. */
-nav.top{background:transparent;border-bottom:none;position:relative;z-index:20}
+nav.top{background:transparent;border-bottom:none;position:relative}
 nav.top .wrap{padding-top:22px;padding-bottom:14px}
 nav.top .brand{color:var(--sky-nav-strong)}
 nav.top .brand .seam{background:var(--sky-mark)}
@@ -133,22 +133,32 @@ nav.top .shelf summary:focus-visible{outline:3px solid var(--sky-focus)}
 nav.top .menu-card{color:var(--ink);box-shadow:var(--sky-menu-shadow)}
 nav.top .menu-card b{color:var(--ink)}
 nav.top .menu-card a:focus-visible{outline-color:var(--marine)}
+/* and its pictograms keep the card's own light colours on every sky (1 Dec 2026): the sky's tile colours reached in and
+   left ice on pale grey on the dark skies. Marine on the marine tint, 5.9:1; the page under the pointer and the page
+   you are on still fill marine (motion.css), since those rules are the more specific. */
+nav.top .go .badge{background:var(--marine-tint);color:var(--marine)}
 .shelf-dim{background:var(--sky-dim)}
 @media(max-width:600px){
   nav.top .shelves{background:var(--sky-nav-bar)}
 }
+/* the open menu (1 Dec 2026): it paints above everything on the page (the tray, the tour card, the film strip), over its
+   dim; and when it is taller than the screen (a phone on its side) it scrolls inside itself. site.js gives --menu-top,
+   where the card starts on the screen, and holds the page still while a menu is open. */
+nav.top{z-index:60}
+.shelf-dim{z-index:55;touch-action:none}
+html.js nav.top .menu-card{max-height:calc(100vh - var(--menu-top,0px) - 12px);max-height:calc(100dvh - var(--menu-top,0px) - 12px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 
 /* ---------- Arrival: a short band under the header, in the page's sky ----------
    A quiet field of marks already in order (drawn by night.js on the canvas, in the sky's colours), with a gold seam
    rising from lower left to upper right, its path seeded from the page's own name (data-seam).
    Without the script the band shows its gradient and its words; nothing is hidden. */
-header.arrival{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(340px,40vh,460px);background:var(--sky-band)}
+header.arrival{position:relative;--field-from:.54;display:flex;flex-direction:column;min-height:clamp(340px,40vh,460px);background:var(--sky-band)}
 header.arrival::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--sky-bg));pointer-events:none;z-index:1}
 .arrival-field{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.arrival-seam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.arrival-seam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}   /* each layer clips itself; the band clips nothing, so the open menu is never cut */
 .arrival-seam mask path{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}   /* draws the seam in as the grid forms (night.js) */
 .arrival-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;padding-top:28px;padding-bottom:64px;pointer-events:none}
-.arrival-in > *{pointer-events:auto;max-width:560px}
+.arrival-in > *{pointer-events:auto;max-width:min(560px,var(--band-words))}
 .arrival h1{font-weight:800;font-size:clamp(38px,5.6vw,62px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 14px}
 .arrival-line{font-weight:600;font-size:clamp(17px,2vw,20px);line-height:1.45;color:var(--sky-soft);letter-spacing:-.01em}
 /* the threads that run through the page: small gold knots, each back to its thread on the home page */
@@ -157,10 +167,8 @@ header.arrival::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 .thread-knots a::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(var(--sky-mark-rgb),.4);flex:none;transition:background-color .2s}
 .thread-knots a:hover,.thread-knots a:focus-visible{color:var(--sky-nav-strong)}
 .thread-knots a:hover::before,.thread-knots a:focus-visible::before{background:var(--sky-mark)}
-@media(max-width:700px){
-  header.arrival{min-height:0}
-  .arrival-in{justify-content:flex-start;padding-top:20px;padding-bottom:150px}   /* the field sits in the strip under the words, with room for the seam's light */
-}
+/* the band's two layouts (side by side, and stacked below one breakpoint) are set once for the arrival and for home's
+   hero, in "The band's two layouts" under the home block: it must follow both sets of rules */
 
 /* ---------- Body: cards ---------- */
 .n-card,.panel,.card{background:var(--sky-panel);border:1px solid var(--sky-panel-edge);box-shadow:var(--sky-panel-shadow)}
@@ -729,14 +737,14 @@ section.is-landed{outline-offset:12px}
    Home: the field, the four threads, the nine works (home.js)
    ========================================================================== */
 body.home .wrap{max-width:var(--wide)}
-.field{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 78% 30%,#1D4766 0%,var(--night-2) 38%,var(--night) 100%)}
+.field{position:relative;--field-from:.55;color:#fff;background:radial-gradient(120% 90% at 78% 30%,#1D4766 0%,var(--night-2) 38%,var(--night) 100%)}
 .field::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(rgba(15,36,54,0),var(--night));pointer-events:none;z-index:1}
 .field canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.field-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}   /* the settled seam's lit end, over the canvas */
+.field-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}   /* the settled seam's lit end, over the canvas */
 .field-light mask path{fill:none;stroke:#fff;stroke-width:18;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}   /* on a phone, draws the continuous seam in */
 .field-in{position:relative;z-index:2;min-height:clamp(540px,76vh,700px);display:flex;flex-direction:column;justify-content:center;padding-top:24px;padding-bottom:64px;pointer-events:none}
 .field-in .wrap{width:100%}
-.hero-copy{max-width:520px;pointer-events:auto}
+.hero-copy{max-width:min(520px,var(--band-words));pointer-events:auto}
 .field .eyebrow{color:#9FBCD0}
 .field .eyebrow .dot{color:var(--gold)}
 .field h1{font-weight:800;font-size:clamp(44px,7vw,80px);line-height:1;letter-spacing:-.035em;margin:16px 0 16px}
@@ -754,6 +762,22 @@ body.home .wrap{max-width:var(--wide)}
 .field .btn.ghost:hover{background:rgba(255,255,255,.2)}
 .field .btn svg{width:16px;height:16px}
 .field .hint{font-size:12.5px;color:var(--quiet);margin-top:14px;font-family:var(--mono)}
+
+/* The band's two layouts, and the one place their breakpoint lives (1 Dec 2026). Side by side: the words on the left,
+   the field from --field-from of the width, and the words never wider than the room left of the field less --band-gap
+   (--band-words; from 1200px up that is the full 560px, as before). Stacked, below 900px: the words above, the
+   field in the strip under them, the strip's room kept by the words' own bottom padding. night.js and home.js read
+   --band-side, --field-from and that padding from here and carry no width of their own, so the stylesheet and the
+   scripts cannot disagree. The same block holds home's hero. */
+:root{--band-side:1;--band-gap:16px;--band-left:max(32px,calc((100vw - 1120px) / 2 + 32px))}
+header.arrival,.field{--band-words:calc(100vw * var(--field-from) - var(--band-left) - var(--band-gap))}
+@media(max-width:899.98px){
+  :root{--band-side:0}
+  header.arrival,.field{--band-words:100%}
+  header.arrival{min-height:0}
+  .arrival-in{justify-content:flex-start;padding-top:20px;padding-bottom:calc(clamp(122px,20vw,170px) + 28px)}   /* the field sits in the strip under the words, with room for the seam's light */
+  .field-in{justify-content:flex-start;padding-top:20px;padding-bottom:clamp(200px,30vw,260px)}                  /* home's strip, the same way */
+}
 
 .home-sec h2{display:block;font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.025em;margin:12px 0 12px;text-wrap:balance}
 .home-sec .lead{margin-bottom:0}
@@ -885,7 +909,7 @@ html:not(.js) #orderBtn,html:not(.js) .field .hint,html:not(.js) .reading{displa
 }
 @media(max-width:640px){
   .wrap,body.home .wrap{padding-left:18px;padding-right:18px}
-  .field-in{justify-content:flex-start;padding-top:20px;min-height:700px}
+  .field-in{min-height:700px}
   .works-wrap .pieces{grid-template-columns:1fr;padding:0 14px}   /* room at the sides for the seam's light */
   .strands{height:300px}
   .spools{width:60%}
