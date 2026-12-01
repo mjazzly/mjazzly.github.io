@@ -792,19 +792,46 @@ body.home .wrap{max-width:var(--wide)}
 .q-in{animation:qin .5s cubic-bezier(.2,.75,.2,1)}
 @keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* the works: nine pieces, each poster in a lit frame, the gold running in the joins between the ones a thread holds */
+/* the works: nine pieces, each a night card with its drawing in a white lit frame; the thread comes down through them
+   in reading order and ties round each work it holds (home.js) */
 .works-wrap{position:relative;margin-top:30px}
 .works-wrap .pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative;z-index:1}   /* scoped: Deconstruct's index is .tiles.pieces too */
-.piece{display:flex;flex-direction:column;background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius-n);overflow:hidden;color:inherit;border-bottom:1px solid rgba(255,255,255,.06);position:relative;
-  transition:transform .35s cubic-bezier(.2,.75,.2,1),box-shadow .3s,opacity .35s,filter .35s;
+.piece{display:flex;flex-direction:column;background:radial-gradient(circle at 0 0,rgba(201,220,232,.13),rgba(201,220,232,0) 60%),var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius-n);overflow:hidden;color:inherit;border-bottom:1px solid rgba(255,255,255,.06);position:relative;
+  transition:transform .35s cubic-bezier(.2,.75,.2,1),box-shadow .3s;
   transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px))}
 .piece:hover,.piece:focus-visible{--lift:-4px;box-shadow:0 20px 44px rgba(0,0,0,.35)}
-.piece .art{aspect-ratio:3/2;display:block;position:relative;overflow:hidden;border-radius:0}
-.piece .art svg{width:100%;height:100%;display:block}
-.art.tint-ice{background:#E4EDF3}
-.art.tint-deep{background:#1F4C6E}
-.art.tint-sand{background:#F7EFDD}
-.art.tint-sky{background:#DCEBF4}
+/* on the works the keyboard's ring is ice and sits 3px outside the card, so focus and the gold wrap never look alike */
+.works-wrap .piece:focus-visible{outline:3px solid var(--ice);outline-offset:3px;border-radius:var(--radius-n)}
+.piece .art{display:block;position:relative;padding:12px 12px 0}
+.piece .art svg{width:100%;height:auto;aspect-ratio:3/2;display:block;border-radius:10px;background:var(--p-page);transition:background-color .4s}
+/* the posters in one hand (1 Dec 2026, round 6): each a small miniature of the piece it opens, inside a white lit frame
+   on the night card, the card carrying the soft light from the top left; one line weight (1.5), one family of corners
+   (10 for the frame, 4 for a tile, 2 to 3 for a small part), the morning's blues as ink (never black), real short
+   words or plain shapes (no bar stands in for text), and gold once in each. The classes are the whole palette: a
+   drawing carries no colour of its own, so every colour is one of the tokens here. --p-mar and --p-ink are the lines
+   and the words; --p-mar-f and --p-ink-f the same two blues as fills. */
+.art.p{--p-page:#fff;--p-tile:#EDF2F6;--p-pale:#EDF2F6;--p-faint:#CFE0EA;--p-soft:#9FBCD0;--p-mar:#2C5F7C;--p-ink:#0F3A5F;--p-mar-f:#2C5F7C;--p-ink-f:#0F3A5F;--p-gold:#E2A93B;--p-hair:#DDE6EC;--p-white:#fff}
+.art.p text{font-family:var(--sans)}
+.art.p text.p-m{font-family:var(--mono);font-weight:500;fill:var(--p-mar)} .art.p text.p-m.ink{fill:var(--p-ink)}
+.art.p :is(rect,circle,path,text,use){transition:fill .4s,stroke .4s,color .4s}
+.p-h{font-weight:800;fill:var(--p-ink);letter-spacing:-.02em} .p-b{font-weight:700;fill:var(--p-ink)} .p-d{font-weight:700;fill:var(--p-mar)} .p-l{font-weight:600;fill:var(--p-mar)} .p-w{font-weight:700;fill:var(--p-white)}
+.p-page{fill:var(--p-page)} .p-tile{fill:var(--p-tile)} .p-pale{fill:var(--p-pale)} .p-faint{fill:var(--p-faint)} .p-soft{fill:var(--p-soft)} .p-mar{fill:var(--p-mar-f)} .p-ink{fill:var(--p-ink-f)} .p-gold{fill:var(--p-gold)} .p-dot{fill:var(--p-mar)}
+.p-ln{fill:none;stroke:var(--p-mar);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round} .p-ln.dots{stroke-dasharray:.1 4.4}
+.p-ax{fill:none;stroke:var(--p-soft);stroke-width:1.5;stroke-linecap:round}
+.p-hair{fill:none;stroke:var(--p-hair);stroke-width:1} .p-hair.dash{stroke-dasharray:2 2.4}
+.p-ring{fill:var(--p-page);stroke:var(--p-mar);stroke-width:1.2}
+.p-box{fill:var(--p-page);stroke:var(--p-mar);stroke-width:1.5} .p-box.soft{fill:var(--p-faint)} .p-box.ink{fill:var(--p-mar-f);stroke:var(--p-mar-f)} .p-box.stop{stroke:var(--p-gold)}
+.p-gl{fill:none;stroke:var(--p-gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.p-ic{color:var(--p-mar)} .p-ic.on{color:var(--p-ink)}
+.p-spine{fill:var(--p-page);stroke:var(--p-mar);stroke-width:1.5} .p-spine.dark{fill:var(--p-mar-f);stroke:var(--p-mar-f)}
+.p-band{fill:none;stroke:var(--p-mar);stroke-width:1;opacity:.55} .p-band.lt{stroke:var(--p-page);opacity:.7}
+.p-slot{fill:none;stroke:var(--p-gold);stroke-width:1.5;stroke-dasharray:3 2.5;stroke-linecap:round}
+/* a work the chosen thread does not hold is the same window with its light off: the frame is night glass, a shade
+   brighter than the card, and the drawing stays in crisp ice-blue lines and quieter fills, its one gold kept but
+   quieter; nothing is washed out and nothing turns grey. The change cross-fades once, when a thread is chosen, and
+   never on scroll. The words under the drawing keep their strength, so they stay AA. */
+.pieces.filtering .piece:not(.on) .art.p{--p-page:#193D59;--p-tile:#1F4967;--p-pale:#1E4664;--p-faint:#2B5777;--p-soft:#456F8E;--p-mar:#8DB0C7;--p-ink:#BCD1DE;--p-mar-f:#4D7999;--p-ink-f:#6D96B3;--p-gold:#B98D37;--p-hair:#2A526F;--p-white:#0F2436}
+.pieces.filtering .piece:not(.on) h3{color:var(--ice)}
 .piece .body{padding:16px 18px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .piece .kind{font-family:var(--mono);font-size:11.5px;color:var(--quiet)}
 .piece h3{font-size:17.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25;color:#fff}
@@ -812,28 +839,34 @@ body.home .wrap{max-width:var(--wide)}
 .piece .ties{display:flex;gap:6px;margin-top:auto;padding-top:10px}
 .tie{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.07);color:var(--kick);display:inline-flex;align-items:center;justify-content:center;transition:background-color .2s,color .2s}
 .tie .ic{width:14px;height:14px}
-.pieces.filtering .piece:not(.on){opacity:.42;filter:saturate(.6)}
 .piece.on .tie.on{background:var(--gold);color:var(--night)}
 .works-seam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
-/* the seam's halo, on its own layer under the ink, screened over the page: over the night it glows as before, over a
-   pale poster it lifts the colour warmer and lighter, never into a stain (screen can only lighten) */
+/* the lit end's halo, on its own layer under the ink, screened over the page: over the night it glows, over a white
+   frame it lifts the colour warmer and lighter, never into a stain (screen can only lighten) */
 .works-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible;mix-blend-mode:screen}
 .works-seam.is-away ~ .works-light .seam-halo{animation-play-state:paused}
-/* the seam is inked as a brushstroke (#seamInk); the wide white path in the mask draws it in, and its lit end (#seamLight) comes up as the line arrives */
-.works-seam mask path{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
-.works-seam #joints circle{fill:var(--gold);transition:opacity .3s}
+/* the works thread (home.js): it comes down from above the first row and ends lit at the last work it holds. Its
+   first stretch is inked as a brushstroke (#seamInk, drawn in by the wide white path in the mask); every later
+   stretch between works is a plain line of the same weight and gold (#seamRun), running only in the gaps; and round
+   each held work the thread's own line is drawn along the card's rounded edge, from the work's knot back to it
+   (svg.tied inside the card, so it moves with the card's tilt). Never a border. Each part is drawn by its dash
+   offset, which home.js moves as the works scroll through the screen. A plain dot marks only where the thread meets
+   a work it holds (#joints holds these knots) and the lit end; a turn in a gap is a plain rounded corner. */
+.works-seam mask path{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.works-seam .run{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.works-seam #joints circle{fill:var(--gold);opacity:0;transition:opacity .3s}
+.works-seam #joints circle.on{opacity:1}
+.piece .tied{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.piece .tied path{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
 /* the posters answer the pointer */
 .mv{transform-box:fill-box;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.2,.75,.2,1),opacity .4s}
-.grow{transform-origin:50% 100%}
 .lean{transform-origin:100% 100%}
 .piece:hover .up,.piece:focus-visible .up{transform:translateY(-6px)}
-.piece:hover .l1,.piece:focus-visible .l1{transform:translate(-8px,-12px)}
-.piece:hover .l3,.piece:focus-visible .l3{transform:translate(8px,12px)}
-.piece:hover .grow,.piece:focus-visible .grow{transform:scaleY(1.18)}
 .piece:hover .fly,.piece:focus-visible .fly{transform:translate(10px,-8px) rotate(-6deg)}
 .piece:hover .tilt,.piece:focus-visible .tilt{transform:rotate(-8deg)}
 .piece:hover .lean,.piece:focus-visible .lean{transform:rotate(10deg)}
 .piece:hover .pop,.piece:focus-visible .pop{transform:scale(1.14)}
+.piece:hover .dn,.piece:focus-visible .dn{transform:translateY(5px)}
 /* the two loops (the plane's bob, the live dot); home.js pauses them off screen or in a hidden tab */
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .idle{animation:bob 4.6s ease-in-out infinite}
@@ -891,6 +924,7 @@ html[data-sky] .is-stepping .board .post.is-now .k{color:rgba(255,255,255,.85)}
   .seam-halo{opacity:1}
   .seam-light{transition:none}
   .piece,.mv,.strand-svg .str,.next-name{transition:none}
+  .art.p :is(rect,circle,path,text,use),.piece .art svg,.works-seam #joints circle{transition:none}
   .piece:hover,.piece:focus-visible{--lift:0px}
   .piece:hover .mv,.piece:focus-visible .mv{transform:none}
 }

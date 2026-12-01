@@ -5,10 +5,12 @@
       grid crossed by one gold seam, and the saying turns with it.
    2. The loom: one seam comes in at the lower left and splits into four threads; choosing a thread lights it,
       a small light runs along it, and its quote shows beside it.
-   3. The works: the gold runs in the joins between the works the chosen thread holds, climbing from the lowest.
+   3. The works: the chosen thread comes down from above the first row, travels through the works in reading
+      order in the gaps between them, ties once round each work it holds and ends lit at the last one. It
+      draws with the reader: its leading end advances as the works scroll through the screen.
    Every loop (the field's drift, the light on the thread, the plane's bob and the live dot) pauses when it is
    off screen or the tab is hidden, and with reduced motion nothing moves: the field is drawn once and the
-   threads and the seam appear complete. An address ending #thread-sys (and the other three) opens that thread. */
+   threads and the works thread appear complete. An address ending #thread-sys (and the other three) opens that thread. */
 (function () {
   var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
@@ -180,7 +182,7 @@
   /* ===================== the threads and the seam ===================== */
   var spools = [].slice.call(document.querySelectorAll(".spool")), works = [].slice.call(document.querySelectorAll(".piece")),
       grid = document.getElementById("workGrid"), wrapEl = document.getElementById("worksWrap"), seam = document.getElementById("seam"),
-      path = document.getElementById("seamPath"), ink = document.getElementById("seamInk"), joints = document.getElementById("joints"), lit = document.getElementById("seamLight"), glow = document.getElementById("seamGlow"), litTimer = 0,
+      path = document.getElementById("seamPath"), ink = document.getElementById("seamInk"), joints = document.getElementById("joints"), lit = document.getElementById("seamLight"), glow = document.getElementById("seamGlow"), runG = document.getElementById("seamRun"),
       strandsEl = document.getElementById("strands"), svgS = document.getElementById("strandSvg"),
       rn = document.getElementById("rn"), rq = document.getElementById("rq"), rs = document.getElementById("rs"), rr = document.getElementById("rr");
   var ICON = { hood: "ic-search", sys: "ic-repeat", chaos: "ic-shield", pilot: "ic-plane" };
@@ -256,71 +258,160 @@
     rn.textContent = "Thread " + ("0" + (ORDER.indexOf(k) + 1)) + " of 04 · " + NAME[k];
     rq.innerHTML = READ[k].q; rs.innerHTML = READ[k].s; rr.textContent = "Follow it through " + n + " works";
     if (changed && !RM) { rq.classList.remove("q-in"); rq.getBoundingClientRect(); rq.classList.add("q-in"); }
+    // lit or stepped back is set here, when the thread is chosen, and never on scroll: only the gold line moves
     grid.classList.add("filtering");
     works.forEach(function (w) { var on = has(w, k); w.classList.toggle("on", on); w.querySelectorAll(".tie").forEach(function (x) { x.classList.toggle("on", on && x.getAttribute("data-k") === k); }); });
-    drawSeam(anim);
+    var kept = T.total ? high / T.total : 0;
+    layThread();
+    if (RM) { drawn = high = T.total; paint(); }
+    else if (anim) { stopChase(); drawn = high = 0; paint(); follow(); }   // a new thread redraws from the top
+    else { high = Math.max(aim(), changed ? 0 : kept * T.total); drawn = high; paint(); }   // a resize, or the page opening: in place
   }
 
-  /* In the works the gold runs only in the joins between them, climbing from the lowest work it holds to the highest. */
-  function drawSeam(anim) {
-    var wr = wrapEl.getBoundingClientRect(); seam.setAttribute("viewBox", "0 0 " + wr.width + " " + wr.height);
-    var rects = works.map(function (w) { var r = w.getBoundingClientRect(); return { l: r.left - wr.left, t: r.top - wr.top, r: r.right - wr.left, b: r.bottom - wr.top }; });
-    var uniq = function (a) { return a.filter(function (v, i) { return a.findIndex(function (u) { return Math.abs(u - v) < 2; }) === i; }).sort(function (x, y) { return x - y; }); };
-    var lefts = uniq(rects.map(function (r) { return r.l; })), tops = uniq(rects.map(function (r) { return r.t; }));
-    var first = function (key, val) { return rects.find(function (r) { return Math.abs(r[key] - val) < 2; }); };
-    var gx = lefts.length > 1 ? lefts[1] - first("l", lefts[0]).r : 16, gy = tops.length > 1 ? tops[1] - first("t", tops[0]).b : 22;
-    var X = lefts.map(function (l) { return l - gx / 2; }); X.push(Math.max.apply(null, rects.map(function (r) { return r.r; })) + gx / 2);
-    var Y = tops.map(function (t) { return t - gy / 2; }); Y.push(Math.max.apply(null, rects.map(function (r) { return r.b; })) + gy / 2);
-    var cell = function (r) { return { c: lefts.findIndex(function (l) { return Math.abs(l - r.l) < 2; }), r: tops.findIndex(function (t) { return Math.abs(t - r.t) < 2; }) }; };
-    var on = works.map(function (w, i) { return has(w, cur) ? cell(rects[i]) : null; }).filter(Boolean);
-    on.sort(function (a, b) { return (b.r - a.r) || (a.c - b.c); });   // lowest row first, left to right: the gold climbs
-    var pts = [], at = null, J = [];
-    on.forEach(function (c, idx) {
-      var corners = [[c.r + 1, c.c], [c.r + 1, c.c + 1], [c.r, c.c + 1], [c.r, c.c]];   // lower left, lower right, upper right, upper left
-      var d = function (a) { return at ? Math.abs(a[0] - at[0]) + Math.abs(a[1] - at[1]) : 0; };
-      var ai = 0; if (at) corners.forEach(function (a, i) { if (d(a) < d(corners[ai])) ai = i; });
-      var nx = on[idx + 1], A = corners[ai], Bs = [corners[(ai + 1) % 4], corners[(ai + 3) % 4]], B = Bs[0];
-      if (nx) { var dd = function (b) { return Math.abs(b[0] - nx.r) + Math.abs(b[1] - nx.c); }; if (dd(Bs[1]) < dd(Bs[0])) B = Bs[1]; }
-      else { B = Bs[0][0] < Bs[1][0] ? Bs[0] : Bs[1]; }   // the last edge rises
-      if (at) pts.push([at[0], A[1]]);
-      pts.push(A); pts.push(B); at = B; J.push(A, B);
-    });
-    var Q = []; pts.forEach(function (q) { var v = [X[q[1]], Y[q[0]]], L = Q[Q.length - 1]; if (!L || Math.abs(L[0] - v[0]) > 0.5 || Math.abs(L[1] - v[1]) > 0.5) Q.push(v); });
-    Q = Q.filter(function (v, i) { if (i === 0 || i === Q.length - 1) return true; var a = Q[i - 1], b = Q[i + 1]; return !((Math.abs(a[0] - v[0]) < 0.5 && Math.abs(b[0] - v[0]) < 0.5) || (Math.abs(a[1] - v[1]) < 0.5 && Math.abs(b[1] - v[1]) < 0.5)); });
-    if (Q.length < 2) { path.setAttribute("d", ""); ink.innerHTML = ""; joints.innerHTML = ""; lit.innerHTML = ""; if (glow) glow.innerHTML = ""; return; }
-    var Rr = 10, d = "M" + Q[0][0].toFixed(1) + " " + Q[0][1].toFixed(1);
+  /* The works thread. It enters at the left margin above the first row, thin and faint as every seam starts, and
+     travels in reading order, top to bottom. Between works it runs only in the gaps: down the lane beside a column,
+     along the gap above a row. It meets each work it holds at a knot on the card's edge, and from that knot the
+     thread's own line runs once round the card's rounded edge and back to the knot (a path inside the card, never a
+     border, so on a phone the whole card is wrapped and nothing reads as a side bar). It leaves the card from its
+     edge towards the next work it holds: straight across the gap to a neighbour, or by a lane and a gap. A dot marks
+     only where the thread meets a work it holds, and the lit end: where it turns in a gap it is a plain rounded
+     corner. It ends lit at the last held work's knot. Works it does not hold are never touched. */
+  var OFF = 40, EDGE = 2.3, REACH = 0.72, DONE = 0.85;   // a knot sits 40px from a corner; the wrap's line is centred 2.3px inside the card
+  var T = { segs: [], marks: [], wins: [], total: 0, light: null, halo: null }, drawn = 0, high = 0, chaseRaf = 0, chaseLast = 0, held = false, holdTimer = 0;
+  var wraps = works.map(function (w) {
+    var sv = document.createElementNS(NS, "svg"), wp = document.createElementNS(NS, "path");
+    sv.setAttribute("class", "tied"); sv.setAttribute("aria-hidden", "true"); wp.setAttribute("pathLength", "1"); sv.appendChild(wp); w.appendChild(sv);
+    return wp;
+  });
+  function rounded(Q) {   // a polyline with its corners eased
+    var d = "M" + Q[0][0].toFixed(1) + " " + Q[0][1].toFixed(1);
     for (var i = 1; i < Q.length; i++) {
       var a = Q[i - 1], b = Q[i], c = Q[i + 1];
       if (!c) { d += " L" + b[0].toFixed(1) + " " + b[1].toFixed(1); break; }
-      var l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]), r = Math.min(Rr, l1 / 2, l2 / 2);
+      var l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]), r = Math.min(10, l1 / 2, l2 / 2);
       var p1 = [b[0] - (b[0] - a[0]) / l1 * r, b[1] - (b[1] - a[1]) / l1 * r], p2 = [b[0] + (c[0] - b[0]) / l2 * r, b[1] + (c[1] - b[1]) / l2 * r];
       d += " L" + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + " Q" + b[0].toFixed(1) + " " + b[1].toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
     }
-    // the seam is inked as a brushstroke that tapers out at both ends; the path under the mask draws it in
-    path.setAttribute("d", d);
-    ink.innerHTML = "";
-    if (window.Night) window.Night.brush(ink, window.Night.along(d), { width: 2.6, taper: 90, ramp: [0.7, 1] });
-    // the rising end arrives lit; its halo shrinks only where a screen edge would cut it
-    clearTimeout(litTimer); lit.innerHTML = ""; if (glow) glow.innerHTML = "";
-    var top = Q[Q.length - 1], onScreen = wr.left + top[0];
-    var light = window.Night && window.Night.light(lit, top[0], top[1], { width: 2.6, reach: document.documentElement.clientWidth >= 700 ? 9 : 7, halo: Math.min(onScreen, document.documentElement.clientWidth - onScreen) - 2 });
-    // the halo moves to its own layer, which screens over the page: over a pale poster it lifts the colour and reads
-    // as light, never as a yellow stain; the ink and the dot stay in the seam and keep their exact gold
-    var halo = null;
-    if (light && glow) {
-      halo = document.createElementNS("http://www.w3.org/2000/svg", "g"); halo.setAttribute("class", "seam-light");
-      halo.appendChild(light.querySelector("defs")); halo.appendChild(light.querySelector(".seam-halo")); glow.appendChild(halo);
-    }
-    // where the gold turns: small plain dots, no ring; the two ends carry none, so the stroke tapers out
-    var ends = {}; [Q[0], Q[Q.length - 1]].forEach(function (v) { ends[v[0].toFixed(1) + "," + v[1].toFixed(1)] = 1; });
-    var seen = {}; joints.innerHTML = J.map(function (q) { var k = q[0] + "," + q[1]; if (seen[k] || ends[X[q[1]].toFixed(1) + "," + Y[q[0]].toFixed(1)]) return ""; seen[k] = 1; return '<circle r="3.5" cx="' + X[q[1]].toFixed(1) + '" cy="' + Y[q[0]].toFixed(1) + '"/>'; }).join("");
-    path.style.transition = "none"; path.style.strokeDashoffset = anim && !RM ? 1 : 0; path.getBoundingClientRect();
-    if (anim && !RM) {
-      if (light) { [light, halo].forEach(function (g) { if (g) g.classList.add("is-waiting"); }); litTimer = setTimeout(function () { [light, halo].forEach(function (g) { if (g) g.classList.remove("is-waiting"); }); }, 1350); }
-      path.style.transition = "stroke-dashoffset 1.6s cubic-bezier(.35,.6,.2,1)"; path.style.strokeDashoffset = 0;
-      joints.querySelectorAll("circle").forEach(function (c, i) { c.style.opacity = 0; setTimeout(function () { c.style.opacity = 1; }, 200 + i * 120); });
+    return d;
+  }
+  function layThread() {
+    var W = wrapEl.clientWidth, Hh = wrapEl.clientHeight, gl = grid.offsetLeft, gt = grid.offsetTop;
+    seam.setAttribute("viewBox", "0 0 " + W + " " + Hh);
+    var mask = path.parentNode; mask.setAttribute("x", -200); mask.setAttribute("y", -200); mask.setAttribute("width", W + 400); mask.setAttribute("height", Hh + 400);
+    // where the cards sit, read from the layout (never from the screen, so a tilted card does not move its thread)
+    var R = works.map(function (w) { var l = gl + w.offsetLeft, t = gt + w.offsetTop; return { l: l, t: t, r: l + w.offsetWidth, b: t + w.offsetHeight, w: w.offsetWidth, h: w.offsetHeight }; });
+    var uniq = function (a) { return a.filter(function (v, i) { return a.findIndex(function (u) { return Math.abs(u - v) < 2; }) === i; }).sort(function (x, y) { return x - y; }); };
+    var near = function (list, v) { return list.findIndex(function (u) { return Math.abs(u - v) < 2; }); };
+    var lefts = uniq(R.map(function (r) { return r.l; })), tops = uniq(R.map(function (r) { return r.t; }));
+    R.forEach(function (r) { r.c = near(lefts, r.l); r.row = near(tops, r.t); });
+    var inCol0 = R.filter(function (r) { return r.c === 0; })[0], inRow0 = R.filter(function (r) { return r.row === 0; });
+    var gx = lefts.length > 1 ? lefts[1] - inCol0.r : (inCol0.l >= 8 ? inCol0.l : 22);
+    var gy = tops.length > 1 ? tops[1] - Math.max.apply(null, inRow0.map(function (r) { return r.b; })) : 22;
+    // the lanes: X beside each column (the first in the left margin), Y above each row
+    var X = lefts.map(function (l) { return l - gx / 2; }); X.push(Math.max.apply(null, R.map(function (r) { return r.r; })) + gx / 2);
+    var Y = tops.map(function (t) { return t - gy / 2; }); Y.push(Math.max.apply(null, R.map(function (r) { return r.b; })) + gy / 2);
+    var startY = X[0] < 0 ? Y[0] - 84 : -24;   // beside the words above on a wide screen; in the space under them on a phone
+    var usedH = [];   // stretches of a gap that already carry the thread, so it never runs over itself
+    var free = function (y, x1, x2) { return !usedH.some(function (u) { return Math.abs(u[0] - y) < 1 && Math.min(u[2], x2) - Math.max(u[1], x1) > -1; }); };
+    var use = function (y, xa, xb) { usedH.push([y, Math.min(xa, xb), Math.max(xa, xb)]); };
+    var H = []; works.forEach(function (w, i) { if (has(w, cur)) H.push(i); });
+    // clear the last thread
+    ink.innerHTML = ""; runG.innerHTML = ""; joints.innerHTML = ""; lit.innerHTML = ""; if (glow) glow.innerHTML = ""; path.setAttribute("d", "");
+    wraps.forEach(function (wp) { wp.setAttribute("d", ""); wp.style.strokeDashoffset = 1; wp.style.visibility = "hidden"; });
+    T = { segs: [], marks: [], wins: [], total: 0, light: null, halo: null };
+    if (!H.length) return;
+    var s = 0, A = null, prevEnd = startY - 10, rowWin = null;
+    var mark = function (x, y, at) { var c = document.createElementNS(NS, "circle"); c.setAttribute("r", 3.5); c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); joints.appendChild(c); T.marks.push({ el: c, at: at }); };
+    H.forEach(function (i, n) {
+      var N = R[i], pts; N.ky = N.t + OFF;
+      if (!A) {
+        pts = [[X[0], startY]];
+        if (N.c > 0) { pts.push([X[0], Y[N.row]], [X[N.c], Y[N.row]]); use(Y[N.row], X[0], X[N.c]); }
+        pts.push([X[N.c], N.ky], [N.l + EDGE, N.ky]);
+      } else if (N.row === A.row) {
+        if (N.c === A.c + 1) pts = [[A.r - EDGE, A.t + OFF], [N.l + EDGE, N.ky]];   // a neighbour: straight across the gap
+        else {   // past a work it does not hold: over it by the gap above, or under it when that gap already carries the thread
+          var up = free(Y[A.row], X[A.c + 1], X[N.c]), ya = up ? A.t + OFF : A.b - OFF, yg = up ? Y[A.row] : Y[A.row + 1];
+          if (!up) N.ky = N.b - OFF;
+          pts = [[A.r - EDGE, ya], [X[A.c + 1], ya], [X[A.c + 1], yg], [X[N.c], yg], [X[N.c], N.ky], [N.l + EDGE, N.ky]]; use(yg, X[A.c + 1], X[N.c]);
+        }
+      } else {   // a lower row: out near the card's foot, on the side the next work lies, down a lane, along the gap above that row
+        var side = N.c <= A.c ? A.c : A.c + 1;
+        pts = [[N.c <= A.c ? A.l + EDGE : A.r - EDGE, A.b - OFF], [X[side], A.b - OFF]];
+        if (N.c !== side) { pts.push([X[side], Y[N.row]], [X[N.c], Y[N.row]]); use(Y[N.row], X[side], X[N.c]); }
+        pts.push([X[N.c], N.ky], [N.l + EDGE, N.ky]);
+      }
+      // the stretch to this work
+      var d = rounded(pts), len = 0;
+      for (var j = 1; j < pts.length; j++) len += Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]);
+      var el;
+      if (!A) {   // the first stretch is the brushstroke: thin and faint at its start, full gold where it meets the first work
+        path.setAttribute("d", d); el = path;
+        if (window.Night) window.Night.brush(ink, window.Night.along(d), { width: 2.6, taper: 90, ramp: [0.7, 1] });
+      } else { el = document.createElementNS(NS, "path"); el.setAttribute("class", "run"); el.setAttribute("pathLength", "1"); el.setAttribute("d", d); runG.appendChild(el); }
+      var run = { el: el, s0: s, len: len };
+      // the wrap: from the knot, up and round the card's edge, back to the knot
+      var ww = N.w - 2, wh = N.h - 2, e = 1.3, rr = 13.7, k = N.ky - N.t - 1;
+      wraps[i].setAttribute("d", "M" + e + " " + k + " L" + e + " " + (e + rr) + " A" + rr + " " + rr + " 0 0 1 " + (e + rr) + " " + e + " L" + (ww - e - rr) + " " + e + " A" + rr + " " + rr + " 0 0 1 " + (ww - e) + " " + (e + rr) +
+        " L" + (ww - e) + " " + (wh - e - rr) + " A" + rr + " " + rr + " 0 0 1 " + (ww - e - rr) + " " + (wh - e) + " L" + (e + rr) + " " + (wh - e) + " A" + rr + " " + rr + " 0 0 1 " + e + " " + (wh - e - rr) + " L" + e + " " + k);
+      var wrap = { el: wraps[i], s0: s + len, len: 2 * (ww + wh) - 8 * rr + 2 * Math.PI * rr };
+      mark(N.l + EDGE, N.ky, wrap.s0);   // the knot, where the thread meets the work
+      // how the drawing follows the scroll: the stretch down to a row is drawn as the reader's eye line comes down to
+      // its knot, and the row's wraps (with the short stretches between them) as it crosses the row
+      if (!A || N.row !== A.row) {
+        var yk = Math.max(N.ky, prevEnd + 1);
+        T.wins.push({ ya: prevEnd, yb: yk, s0: run.s0, s1: run.s0 + len });
+        rowWin = { ya: yk, yb: Math.max(yk + 1, N.t + DONE * N.h), s0: wrap.s0, s1: wrap.s0 + wrap.len }; T.wins.push(rowWin); prevEnd = rowWin.yb;
+      } else rowWin.s1 = wrap.s0 + wrap.len;
+      T.segs.push(run, wrap); s = wrap.s0 + wrap.len; A = N;
+    });
+    T.total = s;
+    // the lit end, at the last held work's knot; its halo shrinks only where a screen edge would cut it
+    var wl = wrapEl.getBoundingClientRect().left, vw = document.documentElement.clientWidth, onScreen = wl + A.l + EDGE;
+    T.light = window.Night ? window.Night.light(lit, A.l + EDGE, A.ky, { width: 2.6, reach: vw >= 700 ? 9 : 7, halo: Math.min(onScreen, vw - onScreen) - 2 }) : null;
+    // the halo sits on its own layer, which screens over the page: over a white frame it lifts the colour and reads
+    // as light, never as a yellow stain; the dot stays in the seam and keeps its exact gold
+    if (T.light && glow) {
+      T.halo = document.createElementNS(NS, "g"); T.halo.setAttribute("class", "seam-light");
+      T.halo.appendChild(T.light.querySelector("defs")); T.halo.appendChild(T.light.querySelector(".seam-halo")); glow.appendChild(T.halo);
     }
   }
+  // draw the thread as far as `drawn`: each part by its dash offset, each knot as the gold reaches it, the light at the end
+  function paint() {
+    T.segs.forEach(function (g) { var p = g.len ? Math.max(0, Math.min(1, (drawn - g.s0) / g.len)) : 1; g.el.style.strokeDashoffset = (1 - p).toFixed(4); g.el.style.visibility = p > 0.0005 ? "visible" : "hidden"; });   // hidden until the gold reaches it, so no speck marks its start
+    T.marks.forEach(function (m) { m.el.classList.toggle("on", drawn >= m.at - 0.5); });
+    var done = drawn >= T.total - 0.5; [T.light, T.halo].forEach(function (g) { if (g) g.classList.toggle("is-waiting", !done); });
+  }
+  // how far the reader has brought the thread: the eye line sits a little below the middle of the screen
+  function aim() {
+    if (!T.total) return 0;
+    var y = window.innerHeight * REACH - wrapEl.getBoundingClientRect().top, t = 0;
+    for (var i = 0; i < T.wins.length; i++) { var w = T.wins[i]; if (y <= w.ya) break; t = y >= w.yb ? w.s1 : w.s0 + (w.s1 - w.s0) * (y - w.ya) / (w.yb - w.ya); }
+    return t;
+  }
+  function stopChase() { if (chaseRaf) cancelAnimationFrame(chaseRaf); chaseRaf = 0; }
+  // the leading end follows the scroll at a pace the eye can follow, and rests when it gets there: nothing runs
+  // while nobody scrolls. What is drawn stays drawn until another thread is chosen.
+  function chase(now) {
+    chaseRaf = 0;
+    var dt = Math.min(64, now - chaseLast), gap = high - drawn; chaseLast = now;
+    if (gap < 0.5) { drawn = high; paint(); return; }
+    drawn += Math.min(gap, Math.max(500, Math.min(2200, gap * 4.5)) * dt / 1000); paint();
+    chaseRaf = requestAnimationFrame(chase);
+  }
+  function follow() {
+    if (RM || !T.total) return;
+    if (held) { clearTimeout(holdTimer); holdTimer = setTimeout(function () { held = false; follow(); }, 160); return; }   // a glide is on its way to the works
+    var t = aim(); if (t > high) high = t;
+    if (high - drawn > 0.5 && !chaseRaf) { chaseLast = performance.now(); chaseRaf = requestAnimationFrame(chase); }
+  }
+  window.addEventListener("scroll", follow, { passive: true });
+  // "Follow it through" glides to the works, and the draw starts there, from the top
+  var go = document.querySelector(".r-go");
+  if (go) go.addEventListener("click", function () {
+    if (RM) return;
+    stopChase(); drawn = high = 0; paint(); held = true; clearTimeout(holdTimer); holdTimer = setTimeout(function () { held = false; follow(); }, 260);
+  });
 
   // an address ending #thread-pilot (and the other three) opens that thread: the gold knots on every page land here
   function fromHash() {
