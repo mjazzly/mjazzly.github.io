@@ -156,7 +156,7 @@ header.arrival{position:relative;--field-from:.54;display:flex;flex-direction:co
 header.arrival::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--sky-bg));pointer-events:none;z-index:1}
 .arrival-field{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .arrival-seam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}   /* each layer clips itself; the band clips nothing, so the open menu is never cut */
-.arrival-seam mask path{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}   /* draws the seam in as the grid forms (night.js) */
+.arrival-seam mask path{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}   /* draws the seam in as the grid forms (night.js). 1 2, not 1: with 1 1 the hidden offset (1) puts a dash start exactly at the path's end, and WebKit can draw it as a round-capped dot there, showing the seam's last stretch before the draw arrives; with a period of 3 the next dash starts a whole path length beyond the end */
 .arrival-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;padding-top:28px;padding-bottom:64px;pointer-events:none}
 .arrival-in > *{pointer-events:auto;max-width:min(560px,var(--band-words))}
 .arrival h1{font-weight:800;font-size:clamp(38px,5.6vw,62px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 14px}

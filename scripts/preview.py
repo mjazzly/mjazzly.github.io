@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Render the 1200 x 630 images a link shows on LinkedIn, WhatsApp, Slack or email.
-Usage: python3 scripts/preview.py            (writes preview.png and preview-frames.png at the site root)
-       python3 scripts/preview.py frames     (writes only the one named: site or frames)
+Usage: python3 scripts/preview.py            (writes preview.png, preview-frames.png, preview-knowledge.png and preview-chapters.png at the site root)
+       python3 scripts/preview.py frames     (writes only the ones named: site, frames, knowledge or chapters)
        python3 scripts/preview.py frames --to some/folder   (writes there, for a look before it replaces the live one)
-Rerun if the name line, the four frames or the palette changes.
+Rerun if the name line, the four frames, a page's arrival band, its sky or the palette changes.
 
 preview.png (1 Dec 2026, the night): drawn by the site's own arrival band, night.css and night.js, settled and
 seeded as the home page, so it is the night and never a picture of it: the grid in order with the gold seam rising
@@ -13,8 +13,17 @@ the role line and the address. Every word is read from index.html.
 preview-frames.png (frames.html, in the Compass sky): one white card on the early morning, the title Frames and the
 four frames as cells on the navy film strip, read from the index cards in frames.html, with their pictograms from
 its icon sprite. The inks are the sky's blues, never black.
+
+preview-<page>.png (page mode, 3 Dec 2026: knowledge and chapters): the page itself is opened, so its arrival band
+(header.arrival) is the picture, on the page's own sky: its kicker, its h1 and its arrival line, with the field and the
+gold seam settled (reduced motion: fully drawn, the light lit, nothing forming), and the nav and the thread knots hidden.
+One foot line sits at the bottom left, 72px from the left and 52px from the bottom: an 11px silver square (--silver),
+"Megat Jazly" in Manrope 800 at 22px, an 11px gold square (--gold), then the page's address in IBM Plex Mono at 19px. Every
+word and the address are read from the page (the brand in its nav and its og:url), and the render fails if the foot line's
+right edge comes within 24px of the field's left edge. To add a page, add it to PAGE_PREVIEWS. Frames keeps its film strip card
+(above) and is not a page-mode image.
 """
-import functools, http.server, pathlib, re, socketserver, sys, threading
+import functools, http.server, json, pathlib, re, socketserver, sys, threading
 from playwright.sync_api import sync_playwright
 
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -98,8 +107,39 @@ frames = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">""" + FON
 </div>
 </body></html>"""
 
-pages = {"site": (site, "preview.png"), "frames": (frames, "preview-frames.png")}
+# Page mode: the page's own arrival band, read from the page itself (see the docstring)
+PAGE_PREVIEWS = {"knowledge": "preview-knowledge.png", "chapters": "preview-chapters.png"}
+PAGE_CSS = """
+html,body{margin:0 !important;overflow:hidden !important}
+header.arrival{height:630px !important;min-height:0 !important;max-height:630px !important}
+header.arrival::after,header.arrival nav.top,ul.thread-knots{display:none !important}
+"""
+FOOT_LEFT, FOOT_BOTTOM, FOOT_CLEAR = 72, 52, 24   # px: where the foot line sits, and how far it must stay from the field
+# the foot line is built in the page, from the page's own brand, tokens and address; it returns what the check needs
+PAGE_FOOT = """([left, bottom]) => {
+  const band = document.querySelector('header.arrival'), brand = document.querySelector('nav.top .brand');
+  const name = brand.querySelector('.brand-name'), kick = band.querySelector('.kicker');
+  const url = document.querySelector('meta[property="og:url"]').content.replace(/^https?:\\/\\//, '');
+  const root = getComputedStyle(document.documentElement), cs = (el, p) => getComputedStyle(el)[p];
+  const foot = document.createElement('div');
+  foot.style.cssText = 'position:absolute;z-index:3;left:' + left + 'px;bottom:' + bottom + 'px;display:flex;align-items:center;gap:9px;white-space:nowrap;line-height:1.6';
+  const sq = c => { const i = document.createElement('i'); i.style.cssText = 'display:block;width:11px;height:11px;border-radius:3px;flex:none;background:' + c; return i; };
+  const nm = document.createElement('span'); nm.textContent = name.textContent.trim();
+  nm.style.cssText = 'font-weight:800;font-size:22px;font-family:' + cs(name, 'fontFamily') + ';color:' + cs(h1(), 'color');
+  const ad = document.createElement('span'); ad.textContent = url;
+  ad.style.cssText = 'margin-left:7px;font-weight:400;font-size:19px;font-family:' + cs(kick, 'fontFamily') + ';color:' + (root.getPropertyValue('--sky-card-ident').trim() || cs(kick, 'color'));
+  function h1() { return band.querySelector('h1'); }
+  foot.append(sq(root.getPropertyValue('--silver').trim()), nm, sq(root.getPropertyValue('--gold').trim()), ad);
+  band.appendChild(foot);
+  const b0 = band.getBoundingClientRect(), f = foot.getBoundingClientRect(), nb = Night.band();
+  // the field's left edge: its leftmost cell's left edge (a cell is 0.58 of the grid step wide)
+  const edge = Math.min(...nb.cells.map(c => c.x)) - nb.box.s * 0.29;
+  return { url: url, footRight: f.right - b0.left, fieldLeft: edge, footLeft: f.left - b0.left, footBottom: b0.bottom - f.bottom, name: nm.textContent };
+}"""
+
+pages = {"site": (site, "preview.png"), "frames": (frames, "preview-frames.png"), **{k: (None, v) for k, v in PAGE_PREVIEWS.items()}}
 chosen = args or list(pages)
+assert all(c in pages for c in chosen), "unknown image: " + ", ".join(c for c in chosen if c not in pages)
 
 # served over local http, as shot.py does: the site's card loads the site's own stylesheets and night.js
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -113,6 +153,19 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1, reduced_motion="reduce")   # the band settled, nothing mid-draw
     for name_ in chosen:
         src, out = pages[name_]
+        if src is None:   # page mode: the real page, its own sky, its band stretched to the picture
+            pp = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1, reduced_motion="reduce")
+            def stretch(route, request):   # the page as served, with the picture's rules in its head before night.js lays the band out
+                r = route.fetch(); route.fulfill(response=r, body=r.text().replace("</head>", "<style>" + PAGE_CSS + "</style></head>", 1))
+            pp.route(BASE + name_ + ".html", stretch)
+            pp.goto(BASE + name_ + ".html"); pp.evaluate("document.fonts.ready"); pp.wait_for_timeout(1500)
+            m = pp.evaluate(PAGE_FOOT, [FOOT_LEFT, FOOT_BOTTOM])
+            room = m["fieldLeft"] - m["footRight"]
+            print("  %s: address %s, foot line %.0f to %.0f px, field starts at %.0f px, %.0f px clear" % (name_, m["url"], m["footLeft"], m["footRight"], m["fieldLeft"], room))
+            if room < FOOT_CLEAR:
+                sys.exit("FAIL %s: the foot line ends %.0f px from the field's left edge; it must stay %d px clear" % (name_, room, FOOT_CLEAR))
+            pp.wait_for_timeout(300); pp.screenshot(path=str(out_dir / out)); pp.close()
+            print("wrote " + str(out_dir / out)); continue
         pg.route(BASE + "__preview.html", lambda route, request, src=src: route.fulfill(content_type="text/html; charset=utf-8", body=src))   # a page that exists only for this picture
         pg.goto(BASE + "__preview.html"); pg.wait_for_timeout(2500)
         pg.screenshot(path=str(out_dir / out))
