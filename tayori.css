@@ -1,0 +1,107 @@
+/* ==========================================================================
+   tayori.css (11 Dec 2026): the Tayori Terminal page, and only that page. Loaded after night.css.
+   The dusk sky's tokens and the nav's place live in night.css with the other skies and the nav; the gold call
+   (.tt-go) lives there too, since home uses it. Everything here is the one screen of this page.
+
+   One screen: the night above, where the words sit, the terminal's dusk in the band below, and the terminal itself
+   as the page's horizon, its sky clear so the page's sky shows behind it. A gold seam rises from the call towards
+   the terminal and the terminal's paper plane rests on its lit end (tayori.js draws it with Night.brush and
+   Night.light). The ending is a clear split: the dusk ends on its horizon and the footer waits on the night.
+
+   The band clips nothing and carries no stacking context of its own, so an open shelf menu is never cut and the
+   menu's dim (on body) never covers the nav. The still clips itself, in .tt-sky.
+   ========================================================================== */
+
+.tt{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background:var(--sky-band)}
+.tt-main{flex:1;display:flex;flex-direction:column}
+.tt-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;width:100%;padding-top:clamp(10px,3.2vh,34px);padding-bottom:clamp(20px,4vh,44px);pointer-events:none}
+.tt-in > *{pointer-events:auto}
+.tt h1{font-weight:800;font-size:clamp(34px,min(4vw,6.4vh),56px);line-height:1.04;letter-spacing:-.035em;margin:12px 0 14px;max-width:15.5em;text-wrap:balance}
+.tt-lead{font-weight:600;font-size:clamp(15.5px,min(1.35vw,2.2vh),18.5px);line-height:1.5;color:var(--sky-soft);letter-spacing:-.01em;max-width:30em}
+.tt-lead b{color:#fff}
+
+/* the terminal: the page's horizon, laid over the band in its own clipping layer. Its inner .wrap is the words'
+   column, so the still starts 128px left of the column's middle and bleeds off the right edge. Its top fades in and
+   its foot dissolves into the dusk: one plain mask, on the picture. */
+.tt-sky{position:absolute;z-index:0;inset:0;overflow:hidden;pointer-events:none}
+.tt-sky .wrap{position:relative;height:100%}
+.tt-terminal{position:absolute;bottom:0;left:calc(50% - 128px);width:calc((50vw + 128px) / .82);max-width:none;height:auto;display:block;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 15%,#000 86%,transparent 99%);mask-image:linear-gradient(to bottom,transparent 0,#000 15%,#000 86%,transparent 99%)}
+
+/* the way in: the gold call (night.css) and the line under it, in the soft sky colour (the kicker's was under 4.5:1) */
+.tt-go-row{position:relative;display:flex;align-items:center;margin-top:clamp(16px,3vh,28px);width:max-content;max-width:100%}
+.tt-note{margin-top:12px;font-size:13.5px;font-weight:500;color:var(--sky-soft)}
+
+/* the page's seam: the paper plane's way from the call to the terminal. It rises and arrives lit; the plane rests on
+   its lit end in place of the dot. Drawn by tayori.js, so without the script it is not shown. */
+.tt-seam{position:absolute;left:calc(100% + 14px);bottom:44%;width:clamp(190px,24vw,360px);aspect-ratio:310/150;overflow:visible;pointer-events:none}
+html:not(.js) .tt-seam{display:none}
+.tt-seam .route{fill:none;stroke:none}
+.tt-seam .seam-dot{display:none}
+.tt-seam .tt-plane{transition:opacity .2s ease}
+
+/* "What it teaches": one quiet press under the way in; the card opens in place and closes the same way. Without the
+   script the card is simply open and the press is not shown. */
+.tt-ask{appearance:none;-webkit-appearance:none;border:none;cursor:pointer;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin-top:clamp(16px,3.4vh,30px);padding:9px 12px;border-radius:999px;
+  background:var(--veil-2);color:#fff;font:700 14px var(--sans);letter-spacing:-.005em;transition:background-color .15s}
+html:not(.js) .tt-ask{display:none}
+.tt-ask:hover{background:rgba(255,255,255,.2)}
+.tt-ask:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tt-ask .bulb{width:16px;height:16px;color:var(--gold)}
+.tt-ask .chev{width:15px;height:15px;stroke-width:2.2;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.tt-ask[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.tt-card{margin-top:12px;width:min(470px,100%);padding:18px 20px 18px;background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(15,36,54,.10),0 18px 44px rgba(15,36,54,.28);color:#2D5574;
+  --ink:#0F3A5F;--soft:#2D5574;color-scheme:light}
+html.js .tt-card:not(.is-open){display:none}
+html.js .tt-card.is-open{animation:tt-open .26s cubic-bezier(.2,.7,.2,1)}
+@keyframes tt-open{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.tt-card h2{font-weight:800;font-size:17px;letter-spacing:-.02em;line-height:1.25;color:var(--ink);margin:0 0 12px}
+.tt-card b{color:var(--ink)}
+.tt-foot{margin-top:14px;font-size:12.5px;line-height:1.5;color:var(--soft)}
+
+/* the ten gates, by flight, in the terminal's own concourse colours */
+.tt-flights{list-style:none;display:grid;gap:9px;margin:0;padding:0}
+.tt-flights li{display:grid;grid-template-columns:26px 1fr;gap:11px;align-items:start;font-size:13.5px;line-height:1.45;font-weight:600;color:var(--ink)}
+.tt-flights .fl{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;margin-top:-2px}
+.tt-flights .fl.a{background:#24486A}.tt-flights .fl.b{background:#2F7A76}.tt-flights .fl.c{background:#B85A41}   /* the terminal's coral #C9654B a shade deeper: white on it 4.59:1 (the coral itself is 3.86:1, under AA), approved 12 Dec 2026 */
+.tt-flights i{font-style:normal;color:#9DB3C6;padding:0 5px}
+
+/* the ending: a clear split. The dusk ends on its horizon and the one short footer waits on the night under it.
+   No fade between the two. */
+.tt-end{background:var(--sky-bg)}
+.tt-end footer{padding:22px 0 30px}
+
+/* shorter laptop windows: the same screen, drawn a little closer */
+@media(min-width:1101px) and (max-height:800px){
+  .tt-go{min-height:50px;font-size:16.5px}
+  .tt-note{margin-top:9px}
+  .tt h1{margin:10px 0 10px}
+  .tt-go-row{margin-top:16px}
+  .tt-in{padding-bottom:22px}
+  .tt-ask{margin-top:14px}
+  .tt-card{margin-top:10px;padding:14px 18px 15px}
+  .tt-card h2{margin-bottom:10px;font-size:16px}
+  .tt-flights{gap:7px}
+  .tt-foot{margin-top:11px}
+}
+/* below the laptop layout the terminal steps into the column, after the words and before the footer, and fades at
+   its top and its foot; its layer clips its sides */
+@media(max-width:1100px){
+  .tt{min-height:0}
+  .tt-in{padding-bottom:0}
+  .tt-sky{position:relative;inset:auto;padding-bottom:28px}
+  .tt-sky .wrap{height:auto}
+  .tt-terminal{position:relative;left:auto;bottom:auto;width:128%;margin:18px -14% 0 0;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 84%,transparent 100%)}
+  .tt-card{width:min(520px,100%)}
+  .tt-seam{display:none}
+}
+@media(max-width:600px){
+  .tt h1{font-size:clamp(31px,9vw,40px)}
+  .tt-go{width:100%;justify-content:center}
+  .tt-go-row{width:100%}
+  .tt-terminal{width:190%;margin:10px 0 -6px -34%}
+  .tt-card{padding:15px 16px 16px}
+}
+
+@media(prefers-reduced-motion:reduce){ .tt-card.is-open{animation:none} .tt-ask .chev,.tt-seam .tt-plane{transition:none} }

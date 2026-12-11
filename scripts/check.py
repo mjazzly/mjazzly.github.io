@@ -4,7 +4,7 @@ Run from the repo root: python3 scripts/check.py
 """
 import re, sys, json, pathlib, html.parser, subprocess
 
-PAGES = ["index.html", "systems.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html"]
+PAGES = ["index.html", "systems.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html", "tayori-terminal.html"]
 BANNED_WORDS = ["marketing", "enablement", "agentic", "FDE", "real users"]   # never on the site, in any case
 BANNED_CHARS = {"\u2014": "em dash", "\u2013": "en dash"}
 failures = []
@@ -253,6 +253,7 @@ notes = []
 def words_of(src):
     src = re.sub(r"<!--.*?-->|<script.*?</script>|<style.*?</style>|<svg.*?</svg>|<template.*?</template>", " ", src, flags=re.S)
     return re.sub(r"<[^>]+>", " ", src)
+PLACE_PAGES = navmod.PLACE_PAGES   # places of their own beside the shelves (11 Dec 2026): checked on their own terms below
 for page in PAGES:
     src = pathlib.Path(page).read_text(encoding="utf-8") if pathlib.Path(page).exists() else ""
     links = re.findall(r'<link rel="stylesheet" href="([\w.-]+\.css)', src)
@@ -261,12 +262,14 @@ for page in PAGES:
     if links[:3] != ["style.css", "motion.css", "night.css"]:
         failures.append(f"{page}: night.css must follow style.css and motion.css, before {own or 'any page stylesheet'}")
     nx = re.search(r'<!--NEXT-->\s*<nav class="next-seam"[^>]*><a href="([^"]+)"', src)
-    if not nx or nx.group(1) != navmod.next_href(page):
+    if page in PLACE_PAGES:
+        pass   # a place carries no ending (its own block checks that)
+    elif not nx or nx.group(1) != navmod.next_href(page):
         failures.append(f"{page}: its ending does not point at {navmod.next_href(page)}: run scripts/nav.py")
     if re.search(r"\sstyle=", re.sub(r"<svg.*?</svg>", "", src, flags=re.S)):
         failures.append(f"{page}: an inline style outside a drawing")
     band = re.search(r'<header class="arrival" data-seam="([^"]*)"', src)
-    if page != "index.html":
+    if page != "index.html" and page not in PLACE_PAGES:
         if not band or band.group(1) != page[:-5]:
             failures.append(f"{page}: its arrival band must carry data-seam=\"{page[:-5]}\"")
         if '<canvas class="arrival-field"' not in src or '<svg class="arrival-seam"' not in src:
@@ -299,6 +302,7 @@ KNOTS = {"aiwork.html": ["sys", "chaos", "pilot"], "dashboards.html": ["sys", "c
 for page in PAGES:
     src = pathlib.Path(page).read_text(encoding="utf-8") if pathlib.Path(page).exists() else ""
     if not re.search(r'<link rel="stylesheet" href="night\.css', src): continue
+    if page in PLACE_PAGES: continue   # a place's sky and its lack of knots are checked in its own block
     sky = re.search(r'<html[^>]*\sdata-sky="([^"]*)"', src)
     want = None if page == "index.html" else SHELF_OF.get(navmod.HERE.get(page, page))
     if (sky.group(1) if sky else None) != want:
@@ -559,7 +563,7 @@ home = pathlib.Path("index.html").read_text(encoding="utf-8")
 for anchor in ["main", "threads", "works", "tours"] + ["thread-" + t for t in sorted(THREADS)]:
     if f'id="{anchor}"' not in home: failures.append(f"index.html: no #{anchor} (the knots, the skip link or the start pills rely on it)")
 if '<script src="home.js' not in home: failures.append("index.html: home.js is not loaded")
-for f in ["night.css", "night.js", "home.js", "sky.js", "clarity.js", "frames.js", "operator.js"]:
+for f in ["night.css", "night.js", "home.js", "sky.js", "clarity.js", "frames.js", "operator.js", "tayori.js"]:
     t = pathlib.Path(f).read_text(encoding="utf-8") if pathlib.Path(f).exists() else ""
     if not t: failures.append(f"{f}: missing"); continue
     for ch, name in BANNED_CHARS.items():
@@ -787,7 +791,7 @@ if r.returncode: failures += [f"{line}: run scripts/taps.py" for line in (r.stdo
 
 # What a browser's own bar shows (1 Dec 2026): each night page's theme colour is its sky's ground, so the bar round
 # the page is the page's colour (home and Craft the night, Compass early morning, Bookshelf morning light).
-GROUND = {None: "#0F2436", "craft": "#0F2436", "compass": "#DCE8F1", "bookshelf": "#F4F7FA"}
+GROUND = {None: "#0F2436", "craft": "#0F2436", "compass": "#DCE8F1", "bookshelf": "#F4F7FA", "dusk": "#0F2436"}
 for page in PAGES:
     src = read(page)
     if "night.css" not in src: continue
@@ -803,6 +807,55 @@ for f in PAGES + ["home.js"]:
         tgt = m.group(1) or (f if f.endswith(".html") else None)
         if tgt in IDS and m.group(2) not in IDS[tgt]: failures.append(f"{f}: a link to {tgt}#{m.group(2)} lands on no id")
 
+# Tayori Terminal (11 Dec 2026): the one place of its own. Every page's nav ends on it, after the three shelves, and
+# only its own page marks it current. Its page has no arrival band, no knots and no ending; it meets this block instead.
+for page in PAGES:
+    src = read(page)
+    navm = re.search(r'<nav class="top.*?</nav>', src, re.S)
+    navs = navm.group(0) if navm else ""
+    places = re.findall(r'<a class="place( active)?"( aria-current="page")? href="([^"]+)">', navs)
+    after = navs.rsplit("</details>", 1)[-1]
+    if [p[2] for p in places] != PLACE_PAGES or len(re.findall(r'class="place', after)) != len(PLACE_PAGES):
+        failures.append(f"{page}: the nav should end on {', '.join(PLACE_PAGES)} after the last shelf: run scripts/nav.py")
+    for active, cur, href in places:
+        if bool(active) != (href == page) or bool(cur) != (href == page):
+            failures.append(f"{page}: the entry for {href} is marked current {'on the wrong page' if href != page else 'nowhere'}: run scripts/nav.py")
+for page in PLACE_PAGES:
+    src = read(page)
+    if not src: failures.append(f"{page}: missing"); continue
+    def no(what, cond):
+        if cond: failures.append(f"{page}: {what}")
+    no("its sky should be dusk", not re.search(r'<html[^>]*\sdata-sky="dusk"', src))
+    no("it should open on div.tt holding the nav and main#main", not re.search(r'<div class="tt">\s*<nav class="top', src) or '<main class="tt-main" id="main"' not in src)
+    no("a place carries no arrival band, knots or ending", bool(re.search(r'<header class="arrival"|class="thread-knots"|<!--NEXT-->', src)))
+    no("its stylesheets should be style.css, motion.css, night.css, then tayori.css", re.findall(r'<link rel="stylesheet" href="([\w.-]+\.css)', src) != ["style.css", "motion.css", "night.css", "tayori.css"])
+    no("its scripts should end site.js, night.js, tayori.js", re.findall(r'<script src="([\w.-]+\.js)', src)[-3:] != ["site.js", "night.js", "tayori.js"])
+    h1 = re.findall(r"<h1>(.*?)</h1>", src, re.S)
+    no("one h1 with one gold key phrase", len(h1) != 1 or h1[0].count("<em>") != 1)
+    no("its kicker should read Tayori Terminal", plain((re.search(r'<p class="kicker">(.*?)</p>', src, re.S) or [None, ""])[1]) != "Tayori Terminal")
+    title = (re.search(r"<title>(.*?)</title>", src) or [None, ""])[1]
+    d = desc_of(src)
+    no(f"its title is \"{title}\"", title != "Tayori Terminal | Megat Jazly")
+    no("its description and og:description differ, or run past 160 characters", d != htmlmod.unescape((re.search(r'<meta property="og:description" content="([^"]*)"', src) or [None, ""])[1]) or len(d) > 160)
+    go = re.search(r'<a class="tt-go" href="([^"]+)" target="_blank" rel="noopener">', src)
+    no("the call should open https://tayoriterminal.com in a new tab (target _blank, rel noopener)", not go or go.group(1) != "https://tayoriterminal.com")
+    note = plain((re.search(r'<p class="tt-note">(.*?)</p>', src, re.S) or [None, ""])[1])
+    no(f"the line under the call (\"{note}\") should name the call's host", not go or go.group(1).split("//")[-1] not in note)
+    ask = re.search(r'<button type="button" class="tt-ask" aria-expanded="(true|false)" aria-controls="([\w-]+)">', src)
+    card = re.search(r'<div class="tt-card" id="([\w-]+)"([^>]*)>(.*?)\n      </div>', src, re.S)
+    no("\"What it teaches\" should be a button with aria-expanded and aria-controls naming the card", not ask or not card or ask.group(2) != card.group(1))
+    no("the card should be open in the page (the script closes it), so a reader without the script can read it", not card or "hidden" in card.group(2) or (ask and ask.group(1) != "true"))
+    if card:
+        gates = [g for li in re.findall(r"<li>(.*?)</li>", card.group(3), re.S) for g in plain(re.sub(r'<span class="fl[^"]*"[^>]*>.*?</span>', "", li)).split("·") if g.strip()]
+        for where, text in (("the card's heading", (re.search(r"<h2>(.*?)</h2>", card.group(3)) or [None, ""])[1]), ("the description", d)):
+            n = nums_in(text)
+            no(f"{where} counts {NUMS[n[0]] if n else 'no'} gates; the card names {len(gates)}", not n or n[0] != len(gates))
+    for img in re.findall(r"<img [^>]*>", src):
+        f = (re.search(r'src="([^"]+)"', img) or [None, ""])[1]
+        no(f"the still {f} is not on disk, or lacks its width, height or alt", not pathlib.Path(f).exists() or not re.search(r'\swidth="\d+"', img) or not re.search(r'\sheight="\d+"', img) or not re.search(r'\salt="[^"]+"', img))
+    for w in (r"How it was built", r"\bmusic\b"):
+        no(f"\"{w}\" is kept off this page", bool(re.search(w, words_of(src), re.I)))
+
 # The band and the shelf menus (1 Dec 2026). The band never clips the open menu (each layer clips itself); the
 # breakpoint between its two layouts lives once, in night.css, and night.js and home.js read it from there, so no
 # script carries a width that decides the layout; the open menu sits above the tray and the tour card. When any of
@@ -813,11 +866,15 @@ ncss = re.sub(r"/\*.*?\*/", "", read("night.css"), flags=re.S)
 for sel in ("header.arrival", ".field"):
     rule = re.search(r"(?:^|\})\s*" + re.escape(sel) + r"\{([^}]*)\}", ncss)
     if not rule or "overflow:hidden" in rule.group(1): failures.append(f"night.css: {sel} must not clip (overflow:hidden cuts the open menu)")
+# the Tayori Terminal band (tayori.css): it clips nothing and makes no stacking context, since the menu's dim sits on body
+tcss = re.sub(r"/\*.*?\*/", "", read("tayori.css"), flags=re.S)
+for rule in re.findall(r"(?:^|\})\s*\.tt\{([^}]*)\}", tcss):
+    if re.search(r"overflow[\w-]*:(?:hidden|clip)|isolation:isolate|z-index", rule): failures.append("tayori.css: .tt must not clip, isolate or take a z-index (the open menu and its dim)")
 if len(re.findall(r"--band-side:0", ncss)) != 1: failures.append("night.css: the band's stacked layout must be set in exactly one media block (--band-side:0)")
 for f, bad in (("night.js", r"phone\s*=\s*W\s*<"), ("home.js", r"phone\s*=\s*W\s*<")):
     if re.search(bad, read(f)): failures.append(f"{f}: the layout's breakpoint is read from night.css (--band-side), never a width in the script")
     if "--band-side" not in read(f): failures.append(f"{f}: it no longer reads --band-side from night.css")
-BAND_FILES = ["night.css", "night.js", "home.js", "site.js", "motion.css", "style.css", "scripts/nav.py", "scripts/bands.py"]
+BAND_FILES = ["night.css", "night.js", "home.js", "site.js", "motion.css", "style.css", "scripts/nav.py", "scripts/bands.py", "tayori.css", "tayori.js"]
 if subprocess.run(["git", "diff", "--quiet", "HEAD", "--"] + BAND_FILES).returncode:
     r = subprocess.run([sys.executable, "scripts/bands.py", "--quick"], capture_output=True, text=True)
     if r.returncode: failures += [line for line in (r.stdout + r.stderr).strip().splitlines() if line.startswith("FAIL")] or ["scripts/bands.py --quick did not run: " + (r.stdout + r.stderr).strip()[-200:]]

@@ -8,6 +8,10 @@ It also writes each night page's ending (30 Nov 2026), "Next along the seam", be
 <!--NEXT--> markers: one link to the next page in READING_ORDER, drawn as a short gold
 seam that rises to it, with the page's line from GROUPS under its name.
 
+It also writes the one place of its own (Tayori Terminal, 11 Dec 2026), last after the shelves: a plain link with no
+menu, a small gold paper plane before its words (the one gold pictogram on the site), on the name's row on phones. A
+place is on no shelf and out of READING_ORDER, so its page carries no ending and no page's ending points at it.
+
 Run from the repo root:  python3 scripts/nav.py
 """
 import pathlib, re, math
@@ -33,6 +37,13 @@ GROUPS = [
     ]),
 ]
 
+# places of their own beside the shelves: a plain link each, written after the last shelf (11 Dec 2026)
+PLACES = [("tayori-terminal.html", "Tayori Terminal")]
+PLACE_PAGES = [href for href, _ in PLACES]
+# the terminal's paper plane, heading up and to the right, in the nav's gold (--sky-mark); its right wing shaded
+PLANE = ('<svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12) translate(0 1)">'
+         '<path fill="currentColor" d="M12 2.2 21 19.8 12 17 3 19.8Z"/><path fill="#0F2436" fill-opacity=".26" d="M12 2.2 21 19.8 12 17Z"/></g></svg>')
+
 # which page each file counts as (pages that live under an entry point at it)
 HERE = {
     "scorecard.html": "aiwork.html", "output-01.html": "aiwork.html", "output-01-board.html": "aiwork.html",
@@ -40,7 +51,7 @@ HERE = {
     "output-06.html": "aiwork.html",
 }
 
-PAGES = ["index.html", "systems.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html"]
+PAGES = ["index.html", "systems.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html", "tayori-terminal.html"]
 
 # the seam's route through the site (the night brief): each page's ending links the next, and Chapters returns home
 READING_ORDER = ["index.html", "aiwork.html", "dashboards.html", "casefiles.html", "built.html", "systems.html", "frames.html",
@@ -144,6 +155,9 @@ def nav(page):
         out.append('      </div></div></div>')
         out.append('    </details>')
     out.append('  </div>')
+    for href, label in PLACES:
+        cur = ' active" aria-current="page' if href == page else ""
+        out.append(f'  <a class="place{cur}" href="{href}">{PLANE}{label}</a>')
     out.append('</div></nav>')
     return "\n".join(out)
 

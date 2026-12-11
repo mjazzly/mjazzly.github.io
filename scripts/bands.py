@@ -11,16 +11,27 @@ On every page, at every size:
 - no word in the band shares ground with a cell of the field, the seam or its light: where each cell starts, where
   it settles, and on home once the order is found;
 - every icon in a menu is 3:1 or better against its badge, on all four skies;
-- no sideways scroll.
+- no sideways scroll;
+- the place of its own (Tayori Terminal, 11 Dec 2026), last in the nav: fully on screen and the element under a tap at
+  its centre; on the shelves' row after Bookshelf where the row fits, and where it does not, on the name's row (its
+  words centred on the name's within 2px, at least 12px clear of the name, its right end within 1px of the shelf bar's)
+  with the bar under both;
+- on a place page (no arrival band): every word in the band 4.5:1 or better against what lies under it (the sky's
+  gradient where the word sits, and any panel or pill between), so no word sits on a middle tone; no word over the
+  still's opaque pixels or crossed by the seam, its light or the plane; the still fully dissolved into the sky at its top
+  and its foot (no hard edge); "What it teaches" opening by a tap, closing by a second tap and by Escape.
 Exit code 1 on any failure. scripts/check.py runs the quick form when the band's or the menu's files have changed.
 """
-import sys, pathlib, threading, functools, http.server, socketserver, json
+import sys, pathlib, threading, functools, http.server, socketserver, json, zlib, struct
 from concurrent.futures import ProcessPoolExecutor
 
 root = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(root / "scripts"))
+from nav import PLACE_PAGES   # places of their own: no arrival band, checked on their own terms
 # the sizes every round is tested at; 744x1133 (an iPad mini upright) and 820x1180 (an iPad upright) joined on 1 Dec 2026
 SIZES = [(320, 568), (360, 740), (390, 844), (430, 932), (844, 390), (600, 960), (700, 900), (744, 1133), (768, 1024),
-         (820, 1180), (834, 1194), (1024, 1366), (1133, 744), (1180, 820), (1280, 800), (1470, 900)]
+         (820, 1180), (834, 1194), (1024, 1366), (1133, 744), (1180, 820), (1280, 800), (1470, 900),
+         (640, 960), (680, 900)]   # 640 and 680 (11 Dec 2026): either side of where the nav's row stops fitting with the place in it
 QUICK = [(390, 844), (744, 1133), (820, 1180), (1280, 800)]
 ENGINES = ["chromium", "webkit"]
 
@@ -84,10 +95,128 @@ MENU_JS = r"""(shelf) => {
   var out = null;
   [[vw / 2, vh - 5], [5, vh - 5], [vw - 5, vh - 5], [5, vh / 2], [vw / 2, 4]].some(function (p) {
     var h = document.elementFromPoint(p[0], p[1]);
-    if (h && !h.closest('.menu-card') && !h.closest('summary')) { out = p; return true; }
+    if (h && !h.closest('.menu-card') && !h.closest('summary') && !h.closest('.place')) { out = p; return true; }
   });
   return { bad: bad, scrolls: scrolls, out: out, sw: document.documentElement.scrollWidth, vw: vw, mid: [(c.left + c.right) / 2, (c.top + c.bottom) / 2] };
 }"""
+
+# the place in the nav, on every page: on screen, under a tap, and in one of its two arrangements
+PLACE_JS = r"""() => {
+  var a = document.querySelector('nav.top .place'), bad = [];
+  if (!a) return { bad: ['no place in the nav'] };
+  var vw = document.documentElement.clientWidth, vh = window.innerHeight, q = a.getBoundingClientRect();
+  var brand = document.querySelector('nav.top .brand'), name = brand.querySelector('.brand-name'), sh = document.querySelector('nav.top .shelves');
+  if (q.left < -0.5 || q.top < -0.5 || q.right > vw + 0.5 || q.bottom > vh + 0.5) bad.push('the place is not fully on screen (' + [q.left, q.top, q.right, q.bottom].map(Math.round) + ')');
+  var hit = document.elementFromPoint((q.left + q.right) / 2, (q.top + q.bottom) / 2);
+  if (!hit || !a.contains(hit)) bad.push('a tap at the place\'s centre lands on ' + (hit ? hit.tagName.toLowerCase() + '.' + String(hit.className.baseVal === undefined ? hit.className : hit.className.baseVal) : 'nothing'));
+  var tn = [].filter.call(a.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); })[0], r = document.createRange(); r.selectNodeContents(tn);
+  var w = r.getBoundingClientRect(), n = name.getBoundingClientRect(), b = brand.getBoundingClientRect(), s = sh.getBoundingClientRect();
+  var cy = function (x) { return (x.top + x.bottom) / 2; };
+  var bar = getComputedStyle(sh).display === 'grid';
+  if (bar) {
+    if (Math.abs(cy(w) - cy(n)) > 2) bad.push('on the name\'s row its words sit ' + (cy(w) - cy(n)).toFixed(1) + 'px off the name\'s centre');
+    if (q.left - b.right < 12) bad.push('only ' + Math.round(q.left - b.right) + 'px clear of the name');
+    if (Math.abs(w.right - s.right) > 1) bad.push('its right end is ' + (w.right - s.right).toFixed(1) + 'px from the bar\'s');
+    if (s.top < Math.max(q.bottom, b.bottom) - 0.5) bad.push('the shelf bar is not under the name\'s row');
+  } else {
+    var wrap = a.parentElement, cs = getComputedStyle(wrap), right = wrap.getBoundingClientRect().right - parseFloat(cs.paddingRight);
+    if (Math.abs(cy(q) - cy(s)) > 2) bad.push('it is not on the shelves\' row');
+    if (q.left < s.right) bad.push('it does not follow Bookshelf');
+    if (q.right > right + 0.5 || b.right > s.left) bad.push('the row does not fit (it needs ' + Math.round(b.width + s.width + q.width + 30 + parseFloat(cs.paddingLeft) * 2) + 'px): move the nav\'s breakpoint');
+  }
+  return { bad: bad, bar: bar };
+}"""
+
+# a place page's band: the words against what lies under them, the still, the seam and the plane
+TT_JS = r"""() => {
+  var tt = document.querySelector('.tt'), T = tt.getBoundingClientRect(), bad = [];
+  function rgba(c) { var m = (c.match(/[\d.]+/g) || [0, 0, 0, 0]).map(Number); return [m[0], m[1], m[2], m.length > 3 ? m[3] : 1]; }
+  var stops = [], bg = getComputedStyle(tt).backgroundImage, re = /rgba?\([^)]*\)\s*([\d.]+)%/g, m;
+  while ((m = re.exec(bg))) stops.push([parseFloat(m[1]) / 100, rgba(m[0])]);
+  function sky(y) {   // the band's gradient at a height on the screen
+    var t = Math.min(1, Math.max(0, (y - T.top) / T.height)), i = 1;
+    while (i < stops.length - 1 && stops[i][0] < t) i++;
+    var a = stops[i - 1], b = stops[i], k = b[0] > a[0] ? Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))) : 0;
+    return a[1].slice(0, 3).map(function (v, j) { return v + (b[1][j] - v) * k; });
+  }
+  function lum(c) { var v = c.map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function ground(el, y) {
+    var layers = [];
+    for (var e = el; e && e !== tt; e = e.parentElement) { var c = rgba(getComputedStyle(e).backgroundColor); if (c[3] > 0) layers.push(c); if (c[3] >= 1) break; }
+    var out = sky(y), opaque = layers.length && layers[layers.length - 1][3] >= 1;
+    if (opaque) out = [255, 255, 255];
+    layers.reverse().forEach(function (c) { out = out.map(function (v, i) { return c[i] * c[3] + v * (1 - c[3]); }); });
+    return out;
+  }
+  var words = [], walk = document.createTreeWalker(tt, NodeFilter.SHOW_TEXT), n;
+  while ((n = walk.nextNode())) {
+    if (!n.nodeValue.trim()) continue;
+    var el = n.parentElement, cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none' || el.closest('.menu, .skip, template, svg') || !el.getClientRects().length) continue;
+    var r = document.createRange(), sep = el.matches('.tt-flights i'); r.selectNodeContents(n);   // the dots between gate names are separators
+    [].forEach.call(r.getClientRects(), function (q) {
+      if (q.width < 1 || q.height < 1 || sep) return;
+      var fg = rgba(cs.color), worst = 99;
+      [q.top + 1, (q.top + q.bottom) / 2, q.bottom - 1].forEach(function (y) {
+        var g = ground(el, y), c = fg.slice(0, 3).map(function (v, i) { return v * fg[3] + g[i] * (1 - fg[3]); });
+        worst = Math.min(worst, ratio(c, g));
+      });
+      var t = n.nodeValue.trim().slice(0, 28);
+      if (worst < 4.5) bad.push('"' + t + '" is ' + worst.toFixed(2) + ':1 against what lies under it (4.5:1 or better)');
+      words.push({ t: t, l: q.left, t0: q.top, r: q.right, b: q.bottom });
+    });
+  }
+  // the still: no word over a pixel of it that is more than 10 per cent opaque (inside its layer's clip)
+  var img = document.querySelector('.tt-terminal'), I = img.getBoundingClientRect(), clip = img.closest('.tt-sky').getBoundingClientRect();
+  var cv = document.createElement('canvas'); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+  var g2 = cv.getContext('2d'); g2.drawImage(img, 0, 0); var px = g2.getImageData(0, 0, cv.width, cv.height).data;
+  words.forEach(function (w) {
+    for (var y = Math.max(w.t0, I.top, clip.top); y < Math.min(w.b, I.bottom, clip.bottom); y += 3)
+      for (var x = Math.max(w.l, I.left, clip.left); x < Math.min(w.r, I.right, clip.right); x += 3) {
+        var ix = Math.floor((x - I.left) / I.width * cv.width), iy = Math.floor((y - I.top) / I.height * cv.height);
+        if (px[(iy * cv.width + ix) * 4 + 3] > 26) { bad.push('"' + w.t + '" sits over the still'); return; }
+      }
+  });
+  // the seam, its light and the plane, where they are shown
+  var seam = document.querySelector('.tt-seam'), shown = seam && getComputedStyle(seam).display !== 'none', near = function () { return 1e9; };
+  if (shown) {
+    var route = seam.querySelector('.route'), M = route.getScreenCTM(), L = route.getTotalLength(), pts = [];
+    for (var s = 0; s <= L; s += 4) { var p = route.getPointAtLength(s); pts.push([M.a * p.x + M.c * p.y + M.e, M.b * p.x + M.d * p.y + M.f]); }
+    var halo = seam.querySelector('.seam-halo'), hr = halo ? halo.getBoundingClientRect() : null, plane = seam.querySelector('.tt-plane').getBoundingClientRect();
+    words.forEach(function (w) {
+      function dist(x, y) { var dx = Math.max(w.l - x, 0, x - w.r), dy = Math.max(w.t0 - y, 0, y - w.b); return Math.hypot(dx, dy); }
+      if (pts.some(function (p) { return dist(p[0], p[1]) < 1.5; })) bad.push('"' + w.t + '" is crossed by the seam');
+      if (hr && dist((hr.left + hr.right) / 2, (hr.top + hr.bottom) / 2) < hr.width / 2 - 6) bad.push('"' + w.t + '" is inside the seam\'s light');
+      if (w.l < plane.right && w.r > plane.left && w.t0 < plane.bottom && w.b > plane.top) bad.push('"' + w.t + '" is under the plane');
+    });
+  }
+  // where the still must have dissolved into the sky: its top and foot rows, inside its layer's clip and the page
+  if (!img.complete || !img.naturalWidth) bad.push('the still did not load');
+  var sy = window.scrollY, edges = (I.top >= clip.top ? [I.top + 0.5] : []).concat(I.bottom <= clip.bottom + 0.5 ? [I.bottom - 0.5] : []), rows = edges.map(function (y) { return { y: y + sy, sky: sky(y).map(Math.round) }; });
+  return { bad: bad, rows: rows, x0: Math.max(I.left, clip.left, 0), x1: Math.min(I.right, clip.right, document.documentElement.clientWidth), seam: shown };
+}"""
+
+def png_rows(data):
+    """A screenshot's pixels as rows of (r, g, b): enough of a PNG reader for what Playwright writes (8 bit, RGB or RGBA)."""
+    pos, chunks, w = 8, b"", 0
+    while pos < len(data):
+        n, kind = struct.unpack(">I4s", data[pos:pos + 8]); body = data[pos + 8:pos + 8 + n]; pos += 12 + n
+        if kind == b"IHDR": w, h, depth, ctype = struct.unpack(">IIBB", body[:10])
+        elif kind == b"IDAT": chunks += body
+    bpp = 4 if ctype == 6 else 3; raw = zlib.decompress(chunks); stride = w * bpp; out, prev = [], bytearray(stride); i = 0
+    for _ in range(h):
+        f = raw[i]; line = bytearray(raw[i + 1:i + 1 + stride]); i += 1 + stride
+        for x in range(stride):
+            a = line[x - bpp] if x >= bpp else 0; b = prev[x]; c = prev[x - bpp] if x >= bpp else 0
+            if f == 1: line[x] = (line[x] + a) & 255
+            elif f == 2: line[x] = (line[x] + b) & 255
+            elif f == 3: line[x] = (line[x] + (a + b) // 2) & 255
+            elif f == 4:
+                p = a + b - c; pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        out.append([tuple(line[k:k + 3]) for k in range(0, stride, bpp)]); prev = line
+    return out
 
 def overlaps(word, x, y, half):
     return word["l"] < x + half and word["r"] > x - half and word["t0"] < y + half and word["b"] > y - half
@@ -140,14 +269,35 @@ def run(job):
                     # ---- sideways scroll
                     sw = pg.evaluate("(() => { window.scrollTo(200, 0); var x = window.scrollX; window.scrollTo(0, 0); return [document.documentElement.scrollWidth, document.documentElement.clientWidth, x]; })()")
                     if sw[0] > sw[1] + 1 or sw[2]: fail(f"scrolls sideways ({sw[0]} wide in {sw[1]}, moved {sw[2]})")
-                    # ---- the band
-                    if home:
+                    # ---- the band (a place page has none: its own band is checked below)
+                    place = page in PLACE_PAGES
+                    if place:
+                        pg.wait_for_timeout(1900)   # the plane's flight (0.35s wait, 1.5s) and the light coming up
+                        tt = pg.evaluate(TT_JS)
+                        for msg in tt["bad"]: fail(msg)
+                        pg.evaluate("document.querySelector('.tt-in').style.visibility = 'hidden'")   # only the still over the sky
+                        for row in tt["rows"]:   # the still dissolved into the sky: its edge rows are the sky's own colour
+                            if tt["x1"] - tt["x0"] < 4: break
+                            shot = png_rows(pg.screenshot(full_page=True, clip={"x": tt["x0"], "y": max(0, row["y"] - 0.5), "width": tt["x1"] - tt["x0"], "height": 1}))
+                            worst = max(max(abs(a - b) for a, b in zip(px, row["sky"])) for px in shot[0])
+                            if worst > 8: fail(f"the still has a hard edge at y {round(row['y'])} (a pixel {worst} off the sky's colour)")
+                        pg.evaluate("document.querySelector('.tt-in').style.visibility = ''")
+                        ask = pg.locator(".tt-ask")
+                        ask.tap(); pg.wait_for_timeout(350)
+                        if not pg.evaluate("document.querySelector('.tt-card').getClientRects().length > 0 && document.querySelector('.tt-ask').getAttribute('aria-expanded') === 'true'"): fail("\"What it teaches\" did not open by a tap")
+                        ask.tap(); pg.wait_for_timeout(200)
+                        if pg.evaluate("document.querySelector('.tt-card').getClientRects().length > 0"): fail("\"What it teaches\" did not close by a second tap")
+                        ask.tap(); pg.wait_for_timeout(200); pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+                        if pg.evaluate("document.querySelector('.tt-card').getClientRects().length > 0 || document.activeElement !== document.querySelector('.tt-ask')"): fail("Escape did not close \"What it teaches\" and return to the press")
+                        pg.evaluate("document.activeElement.blur(); window.scrollTo({ top: 0, left: 0, behavior: 'instant' })"); pg.wait_for_timeout(150)
+                    elif home:
                         pg.locator("#orderBtn").tap(); pg.wait_for_timeout(350)
                         data = pg.evaluate("window.Night && window.Night.home ? window.Night.home() : null")
                     else:
                         data = pg.evaluate("window.Night && window.Night.band ? window.Night.band() : null")
-                    got = pg.evaluate(WORDS_JS)
-                    if not data or not data["cells"]: fail("the band drew no field")
+                    got = pg.evaluate(WORDS_JS) if not place else None
+                    if place: pass
+                    elif not data or not data["cells"]: fail("the band drew no field")
                     else:
                         side = pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--band-side').trim() !== '0'")
                         if side != data["box"]["side"]: fail("the script and the stylesheet disagree on the layout")
@@ -155,6 +305,9 @@ def run(job):
                         if data["box"]["x1"] > got["w"] + 0.5 or data["box"]["y1"] > got["h"] + 0.5: fail("the field runs out of the band")
                         if data["box"]["x1"] - data["box"]["x0"] < 120 or data["box"]["y1"] - data["box"]["y0"] < 56: fail(f'the field has too little room ({round(data["box"]["x1"] - data["box"]["x0"])} by {round(data["box"]["y1"] - data["box"]["y0"])})')
                     if home: pg.locator("#orderBtn").tap(); pg.wait_for_timeout(100)
+                    # ---- the place in the nav, measured with the page at its top (a tap above may have scrolled it, and smoothly)
+                    pg.evaluate("window.scrollTo({ top: 0, left: 0, behavior: 'instant' })"); pg.wait_for_timeout(100)
+                    for msg in pg.evaluate(PLACE_JS)["bad"]: fail(f"the nav's place: {msg}")
                     # ---- the three menus, by touch
                     for shelf in ("craft", "compass", "bookshelf"):
                         summ = pg.locator(f'nav.top .shelf[data-shelf="{shelf}"] summary')

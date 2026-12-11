@@ -75,6 +75,15 @@ html[data-sky="compass"],html[data-sky="bookshelf"]{
 /* the light skies keep a blue sky in the band: brighter where the seam's light falls, a clearer blue toward the edges */
 html[data-sky="compass"]{--sky-bg:#DCE8F1; --sky-band:radial-gradient(120% 90% at 78% 30%,#F4F9FD 0%,#DCEAF5 42%,#CBDDED 100%)}
 html[data-sky="bookshelf"]{--sky-bg:#F4F7FA; --sky-band:radial-gradient(120% 90% at 78% 30%,#FFFFFF 0%,#EEF4FA 42%,#E2ECF5 100%)}
+/* dusk (11 Dec 2026), the Tayori Terminal page's sky and the one sky that belongs to no shelf: a dark ground, so every
+   token above falls through from the night and sky.js counts it as the night. The night holds the top of the band, where
+   the words sit; the terminal's own dusk (#2B3F8C, #5A5FB4, #A47FC6, #E39EC0, #F8BCB6, #FFD9B4, from its 55-light.js) fills
+   only the lower band behind the still. Its middle tones sit behind the picture and never under a word (bands.py holds
+   every word in the band at 4.5:1 or better against the sky where it sits). */
+html[data-sky="dusk"]{
+  --sky-band:linear-gradient(180deg,#0F2436 0%,#13294A 16%,#1D3470 34%,#2B3F8C 50%,#5A5FB4 64%,#A47FC6 76%,#E39EC0 86%,#F8BCB6 94%,#FFD9B4 100%);
+  --sky-kick:#A9BEDC; --sky-soft:#D6E0F2; --sky-nav:#E3EAF6;
+}
 
 /* ---------- Base ---------- */
 body{background:var(--sky-bg);color:var(--sky-text)}
@@ -140,6 +149,33 @@ nav.top .go .badge{background:var(--marine-tint);color:var(--marine)}
 .shelf-dim{background:var(--sky-dim)}
 @media(max-width:600px){
   nav.top .shelves{background:var(--sky-nav-bar)}
+}
+/* the place of its own (11 Dec 2026): Tayori Terminal, last after the shelves (scripts/nav.py), a plain link with no
+   menu, set a little apart by a hairline. The terminal's paper plane before its words, in the sky's gold: the one gold
+   pictogram on the site. On its own page it is the current page, in the strong nav colour. The row's gap is 16px, so
+   -2px leaves the 14px the mock has between Bookshelf and the entry. */
+nav.top .shelves{margin-left:auto}
+nav.top .place{display:inline-flex;align-items:center;gap:7px;margin-left:-2px;padding:7px 14px 7px 12px;border-radius:999px;border-bottom:none;flex:none;
+  color:var(--sky-nav);font-weight:600;font-size:14.5px;white-space:nowrap;position:relative;-webkit-tap-highlight-color:transparent;transition:background-color .15s,color .15s}
+nav.top .place::before{content:"";position:absolute;left:-6px;top:9px;bottom:9px;width:1px;background:var(--sky-rule)}
+nav.top .place .pp{width:15px;height:15px;flex:none;color:var(--sky-mark);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){ nav.top .place:hover{background:var(--sky-nav-hover);color:var(--sky-nav-strong)} nav.top .place:hover .pp{transform:translate(2px,-2px)} }
+nav.top .place:focus-visible{outline:3px solid var(--sky-focus);outline-offset:2px}
+nav.top .place.active{color:var(--sky-nav-strong)}
+/* The phone bar and the entry on the name's row. Below the width where the name, the three shelves and the entry stop
+   fitting on one row, the shelves become the phone bar under the name (motion.css draws it up to 600px; these are the
+   same rules, so above 600 the bar moves with this one breakpoint and nothing changes below it), and the entry takes
+   the open end of the name's row: its words centred on the name's, its right end in line with the bar's. The menu
+   card's inside keeps its own breakpoints (two columns up to 860px, one up to 600px). This is the nav's one layout
+   breakpoint for the entry: bands.py measures it at 640, 680 and 700. */
+@media(max-width:719px){
+  nav.top .wrap{flex-wrap:wrap;row-gap:10px}
+  nav.top .shelves{order:3;width:100%;margin-left:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--sky-nav-bar);border-radius:999px;padding:3px}
+  nav.top .shelf summary{display:flex;justify-content:center;font-size:14px;padding:7px 8px}
+  nav.top .menu{top:calc(100% + 8px)}
+  nav.top .place{order:2;margin-left:auto;font-size:14px;padding:7px 0 7px 8px}
+  nav.top .place::before{display:none}
+  nav.top .place:hover{background:transparent}
 }
 /* the open menu (1 Dec 2026): it paints above everything on the page (the tray, the tour card, the film strip), over its
    dim; and when it is taller than the screen (a phone on its side) it scrolls inside itself. site.js gives --menu-top,
@@ -918,6 +954,16 @@ html:not(.js) #orderBtn,html:not(.js) .field .hint,html:not(.js) .reading{displa
   section{padding:48px 0 4px}
 }
 
+/* ---------- Tayori Terminal (11 Dec 2026): the gold call into the terminal ----------
+   On the Tayori Terminal page (tayori.css holds the rest of that page) and, from round 2, in home's block. A link that
+   leaves the site for tayoriterminal.com in a new tab; gold is the call on a dark sky. */
+.tt-go{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px 0 28px;border:none;border-radius:999px;background:var(--gold);color:var(--night);
+  font-weight:800;font-size:17.5px;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 10px 30px rgba(5,14,22,.35);transition:background-color .15s,transform .2s cubic-bezier(.2,.7,.2,1)}
+.tt-go:hover{background:var(--gold-hi);border-bottom:none}
+.tt-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tt-go .arr{width:18px;height:18px;stroke-width:2.4;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){ .tt-go:hover .arr{transform:translate(2px,-2px)} }
+
 /* ---------- The sweep before going live (1 Dec 2026): four places a reader could not read or reach ---------- */
 /* Frames' departures board: the lit checkpoint's ground was lightened twice (white at 12 and 18 per cent over the navy),
    so its white words fell under AA. The highlight is a shade darker (8 and 10 per cent, ground #47697D) and the lit
@@ -951,4 +997,5 @@ html[data-sky] .is-stepping .board .post.is-now .k{color:rgba(255,255,255,.85)}
   .art.p :is(rect,circle,path,text,use),.piece .art svg,.works-seam #joints circle{transition:none}
   .piece:hover,.piece:focus-visible{--lift:0px}
   .piece:hover .mv,.piece:focus-visible .mv{transform:none}
+  .tt-go,.tt-go .arr,nav.top .place .pp{transition:none}
 }
