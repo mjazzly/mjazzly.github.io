@@ -67,17 +67,44 @@
     if (S) while (iA < n - 1 && L[iA] < t) iA++;
     if (E) while (iB > 0 && tot - L[iB] < t) iB--;
     if (iB < iA) iA = iB = Math.floor(n / 2);
-    var g = document.createElementNS(NS, "g"), defs = document.createElementNS(NS, "defs");
+    // The ink is one shape in full gold, so the stroke has no join; how bright it is along its length is a mask made of
+    // the stretches, each with the same fade as before, painted as opaque greys (grey is the ink's strength). Where two
+    // stretches overlap, the later one covers the earlier in the mask instead of adding to it, so the join shows no brighter
+    // spot, and since nothing abuts, no notch or gap (12 Dec 2026). Each stretch in the mask reaches 2 units past the
+    // ink on every side, so the ink keeps its own edge.
+    var g = document.createElementNS(NS, "g"), defs = document.createElementNS(NS, "defs"), mask = document.createElementNS(NS, "mask");
     g.setAttribute("class", "brush"); g.appendChild(defs);
-    function add(d, fill) { var p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("fill", fill); g.appendChild(p); }
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    pts.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
+    mask.setAttribute("id", "brush-" + (++uid)); mask.setAttribute("maskUnits", "userSpaceOnUse"); mask.setAttribute("maskContentUnits", "userSpaceOnUse");
+    mask.setAttribute("x", x0 - w - 8); mask.setAttribute("y", y0 - w - 8); mask.setAttribute("width", x1 - x0 + 2 * w + 16); mask.setAttribute("height", y1 - y0 + 2 * w + 16);
+    mask.setAttribute("color-interpolation", "sRGB"); mask.style.maskType = "luminance";
+    defs.appendChild(mask);
+    function grey(v) { var c = (v * 100).toFixed(2) + "%"; return "rgb(" + c + "," + c + "," + c + ")"; }
     function piece(i0, i1, from, to) {
-      if (from === to && from === 1) { add(shape(i0, i1), sky("--sky-mark", "#E2A93B")); return; }
-      var gr = fade(pts[i0], pts[i1], from, to); defs.appendChild(gr); add(shape(i0, i1), "url(#" + gr.id + ")");
+      var p = document.createElementNS(NS, "path"), fill;
+      if (from === to) fill = grey(from);
+      else {
+        var gr = fade(pts[i0], pts[i1], 1, 1); defs.appendChild(gr);
+        gr.children[0].setAttribute("stop-color", grey(from)); gr.children[1].setAttribute("stop-color", grey(to));
+        fill = "url(#" + gr.id + ")";
+      }
+      // its paint as its own style: the draw-in masks' rules in night.css (".arrival-seam mask path" and the like)
+      // would otherwise reach these paths too and paint them wide and white
+      p.setAttribute("d", shape(i0, i1));
+      p.style.cssText = "fill:" + fill + ";stroke:" + fill + ";stroke-width:4px;stroke-linejoin:round;stroke-linecap:butt;stroke-dasharray:none;stroke-dashoffset:0;opacity:1";
+      mask.appendChild(p);
     }
-    if (S && iA > 0) piece(0, iA, 0, op(L[iA]));
+    // the body first and the tapered ends over it, so each tapered end keeps its own fade right up to the join (the
+    // body's 2 units past its own ends lie under them); past the join a tapered end's 2 units carry its last value,
+    // which is the body's own there
     var m0 = Math.max(0, iA - 1), m1 = Math.min(n - 1, iB + 1);
     piece(m0, m1, op(L[m0]), op(L[m1]));
+    if (S && iA > 0) piece(0, iA, 0, op(L[iA]));
     if (E && iB < n - 1) piece(iB, n - 1, op(L[iB]), 0);
+    var ink = document.createElementNS(NS, "path");
+    ink.setAttribute("d", shape(0, n - 1)); ink.setAttribute("fill", sky("--sky-mark", "#E2A93B")); ink.setAttribute("mask", "url(#" + mask.id + ")");
+    g.appendChild(ink);
     parent.appendChild(g);
     return g;
   }
