@@ -20,6 +20,9 @@ On every page, at every size:
   gradient where the word sits, and any panel or pill between), so no word sits on a middle tone; no word over the
   still's opaque pixels or crossed by the seam, its light or the plane; the still fully dissolved into the sky at its top
   and its foot (no hard edge); "What it teaches" opening by a tap, closing by a second tap and by Escape.
+- on home, the terminal block's fade probe (round 2): each strip where its still must have faded to nothing (the top,
+  the foot, and on wide screens the right end, or the screen's edge where that cuts the still first) matches what lies
+  under it to within 8, the strip taken with the still shown and again with it hidden.
 Exit code 1 on any failure. scripts/check.py runs the quick form when the band's or the menu's files have changed.
 """
 import sys, pathlib, threading, functools, http.server, socketserver, json, zlib, struct
@@ -197,6 +200,27 @@ TT_JS = r"""() => {
   return { bad: bad, rows: rows, x0: Math.max(I.left, clip.left, 0), x1: Math.min(I.right, clip.right, document.documentElement.clientWidth), seam: shown };
 }"""
 
+# home's terminal block (Tayori Terminal, round 2): where its still must have faded to nothing, in page coordinates. The
+# picture fades at its top (to 2 per cent of its height) and its foot (from 92 per cent, 96 below 980px), and on wide
+# screens its holder fades towards the right (from 94 per cent of its width); the section clips it sideways.
+HOME_TT_JS = r"""() => {
+  var sec = document.querySelector('#terminal'), hold = sec.querySelector('.tt-home-pic'), img = hold.querySelector('img');
+  var I = img.getBoundingClientRect(), P = hold.getBoundingClientRect(), S = sec.getBoundingClientRect(), sx = window.scrollX, sy = window.scrollY;
+  var vw = document.documentElement.clientWidth, wide = getComputedStyle(hold).position === 'absolute';
+  var x0 = Math.max(I.left, S.left, 0), x1 = Math.min(I.right, S.right, vw), foot = wide ? 0.92 : 0.96, strips = [];
+  if (x1 - x0 >= 4) {
+    strips.push({ edge: 'top', x: x0 + sx, y: I.top + sy, width: x1 - x0, height: Math.max(1, I.height * 0.02 - 0.5) });
+    var f = I.top + I.height * foot + 0.5;
+    strips.push({ edge: 'foot', x: x0 + sx, y: f + sy, width: x1 - x0, height: Math.max(1, I.bottom - f) });
+  }
+  if (wide) {
+    var r0 = P.left + P.width * 0.94 + 0.5, r1 = Math.min(P.right, S.right, vw);
+    if (r1 - r0 >= 1) strips.push({ edge: 'right end', x: r0 + sx, y: I.top + sy, width: r1 - r0, height: I.height });
+    else strips.push({ edge: 'right edge of the screen', x: r1 - 1 + sx, y: I.top + sy, width: 1, height: I.height });   // the screen cuts it before it has faded
+  }
+  return { loaded: img.complete && img.naturalWidth > 0, strips: strips };
+}"""
+
 def png_rows(data):
     """A screenshot's pixels as rows of (r, g, b): enough of a PNG reader for what Playwright writes (8 bit, RGB or RGBA)."""
     pos, chunks, w = 8, b"", 0
@@ -305,6 +329,23 @@ def run(job):
                         if data["box"]["x1"] > got["w"] + 0.5 or data["box"]["y1"] > got["h"] + 0.5: fail("the field runs out of the band")
                         if data["box"]["x1"] - data["box"]["x0"] < 120 or data["box"]["y1"] - data["box"]["y0"] < 56: fail(f'the field has too little room ({round(data["box"]["x1"] - data["box"]["x0"])} by {round(data["box"]["y1"] - data["box"]["y0"])})')
                     if home: pg.locator("#orderBtn").tap(); pg.wait_for_timeout(100)
+                    # ---- home's terminal block: the fade probe. Each strip where the still must have faded to nothing is
+                    # taken with the still shown and again with it hidden; a pixel more than 8 apart is a hard edge
+                    if home:
+                        pg.evaluate("document.querySelector('#terminal').scrollIntoView({ block: 'center', behavior: 'instant' })")
+                        try: pg.wait_for_function("(() => { var i = document.querySelector('#terminal .tt-home-pic img'); return i.complete && i.naturalWidth > 0; })()", timeout=8000)
+                        except Exception: pass
+                        pg.wait_for_timeout(250)
+                        tb = pg.evaluate(HOME_TT_JS)
+                        if not tb["loaded"]: fail("the terminal block's still did not load")
+                        for st in tb["strips"]:
+                            clip = {k: st[k] for k in ("x", "y", "width", "height")}
+                            on = png_rows(pg.screenshot(full_page=True, clip=clip))
+                            pg.evaluate("document.querySelector('#terminal .tt-home-pic').style.visibility = 'hidden'")
+                            off = png_rows(pg.screenshot(full_page=True, clip=clip))
+                            pg.evaluate("document.querySelector('#terminal .tt-home-pic').style.visibility = ''")
+                            worst = max((max(abs(a - b) for a, b in zip(pa, pb)) for ra, rb in zip(on, off) for pa, pb in zip(ra, rb)), default=0)
+                            if worst > 8: fail(f"the terminal block's still has a hard edge at its {st['edge']} (a pixel {worst} off what lies under it)")
                     # ---- the place in the nav, measured with the page at its top (a tap above may have scrolled it, and smoothly)
                     pg.evaluate("window.scrollTo({ top: 0, left: 0, behavior: 'instant' })"); pg.wait_for_timeout(100)
                     for msg in pg.evaluate(PLACE_JS)["bad"]: fail(f"the nav's place: {msg}")

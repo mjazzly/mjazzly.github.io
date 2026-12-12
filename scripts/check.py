@@ -5,7 +5,7 @@ Run from the repo root: python3 scripts/check.py
 import re, sys, json, pathlib, html.parser, subprocess
 
 PAGES = ["index.html", "systems.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html", "tayori-terminal.html"]
-BANNED_WORDS = ["marketing", "enablement", "agentic", "FDE", "real users"]   # never on the site, in any case
+BANNED_WORDS = ["marketing", "enablement", "agentic", "FDE", "real users", "What it is, in brief"]   # never on the site, in any case (the last: the home block's old quiet link, replaced by "Take a quick look first", 11 Dec 2026)
 BANNED_CHARS = {"\u2014": "em dash", "\u2013": "en dash"}
 failures = []
 
@@ -560,9 +560,25 @@ for page in PAGES:
     if got and got.group(1) != want: failures.append(f"{page}: its ending's next sky is {got.group(1) or 'none'}, it should be {want or 'none'}: run scripts/nav.py")
 
 home = pathlib.Path("index.html").read_text(encoding="utf-8")
-for anchor in ["main", "threads", "works", "tours"] + ["thread-" + t for t in sorted(THREADS)]:
+for anchor in ["main", "threads", "works", "terminal", "tours"] + ["thread-" + t for t in sorted(THREADS)]:
     if f'id="{anchor}"' not in home: failures.append(f"index.html: no #{anchor} (the knots, the skip link or the start pills rely on it)")
 if '<script src="home.js' not in home: failures.append("index.html: home.js is not loaded")
+# the terminal (Tayori Terminal, round 2): after the works and before the tours, its call straight to the terminal's own
+# address in a new tab (the same address as the page's call), its quiet link to the page, and its still lazy on disk
+at = {a: home.find(f'<section id="{a}"') for a in ("works", "terminal", "tours")}
+if not (0 <= at["works"] < at["terminal"] < at["tours"]): failures.append("index.html: the terminal block should sit after #works and before #tours")
+tblock = re.search(r'<section id="terminal" class="home-sec tt-home">(.*?)</section>', home, re.S)
+tblock = tblock.group(1) if tblock else ""
+hgo = re.findall(r'<a class="tt-go" href="([^"]+)" target="_blank" rel="noopener">', tblock)
+pgo = re.findall(r'<a class="tt-go" href="([^"]+)" target="_blank" rel="noopener">', pathlib.Path("tayori-terminal.html").read_text(encoding="utf-8"))
+if hgo != ["https://tayoriterminal.com"]: failures.append("index.html: the terminal block's call should open https://tayoriterminal.com in a new tab (target _blank, rel noopener)")
+if hgo != pgo: failures.append("index.html: the terminal block's call and the page's call should point at the same address")
+quiet = re.findall(r'<a class="quiet" href="([^"]+)">(.*?)</a>', tblock)
+if quiet != [("tayori-terminal.html", "Take a quick look first")]: failures.append("index.html: the terminal block's quiet link should read \"Take a quick look first\" and point at tayori-terminal.html")
+for img in re.findall(r"<img [^>]*>", tblock) or ["<img>"]:
+    f = (re.search(r'src="([^"]+)"', img) or [None, ""])[1]
+    if not pathlib.Path(f).is_file() or not all(re.search(r"\s" + a + r'="[^"]+"', img) for a in ("width", "height", "alt")) or 'loading="lazy"' not in img or 'decoding="async"' not in img:
+        failures.append(f"index.html: the terminal block's still {f or '(none)'} should be on disk, with its width, height and alt, lazy and decoded async")
 for f in ["night.css", "night.js", "home.js", "sky.js", "clarity.js", "frames.js", "operator.js", "tayori.js"]:
     t = pathlib.Path(f).read_text(encoding="utf-8") if pathlib.Path(f).exists() else ""
     if not t: failures.append(f"{f}: missing"); continue

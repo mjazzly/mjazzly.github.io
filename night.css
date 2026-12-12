@@ -935,6 +935,32 @@ header.arrival,.field{--band-words:calc(100vw * var(--field-from) - var(--band-l
 .is-away .idle,.is-away .pulse,html.is-hidden .idle,html.is-hidden .pulse{animation-play-state:paused}
 
 #tours{padding-top:40px}
+/* the terminal (Tayori Terminal, round 2, 12 Dec 2026): after the works and before the tours, the night still sits to
+   the right as a lit window in home's night. Each fade is one plain mask on its own element, the holder towards the
+   right and the picture at its top and foot, since one browser drew a hard cut at the foot when two masks were
+   combined on one element. The section clips only sideways (no menu lives inside it); overflow:hidden comes first for
+   a browser without clip. Below 980px the still steps under the words and fades only at its top and foot. */
+.tt-home{position:relative;overflow:hidden;overflow:clip visible}
+.tt-home .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-height:470px;align-items:center}
+.tt-home-words{position:relative;z-index:2;max-width:400px}
+.tt-home-words .lead{font-size:17px}
+.tt-home-go{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:22px}
+.tt-home .tt-go{min-height:50px;font-size:16px;padding:0 22px 0 24px;box-shadow:none}
+.tt-home .quiet{font-weight:700;font-size:14.5px;color:var(--ice);border-bottom:1px solid rgba(201,220,232,.3)}
+.tt-home .quiet:hover{border-bottom-color:var(--ice)}
+/* the still reaches 170px past the column, never past the screen, so its right fade always ends on screen; where that
+   leaves less room it narrows, its left end 18px clear of the words (32px padding and 400px of words). From 1460px up
+   it is the mock's 840px, 170px out. */
+.tt-home-pic{--tt-out:clamp(0px,(100vw - var(--wide)) / 2,170px);position:absolute;z-index:1;right:calc(-1 * var(--tt-out));top:50%;width:min(840px,calc(100% + var(--tt-out) - 450px));transform:translateY(-50%);pointer-events:none;user-select:none;
+  -webkit-mask-image:linear-gradient(to right,#000 62%,transparent 94%);mask-image:linear-gradient(to right,#000 62%,transparent 94%)}
+.tt-home-pic img{display:block;width:100%;height:auto;max-width:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 2%,#000 22%,#000 64%,transparent 92%);mask-image:linear-gradient(to bottom,transparent 2%,#000 22%,#000 64%,transparent 92%)}
+@media(max-width:980px){
+  .tt-home .wrap{min-height:0;display:block}
+  .tt-home-pic{position:relative;right:auto;top:auto;transform:none;width:124%;margin:6px 0 0 -6%;-webkit-mask-image:none;mask-image:none}
+  .tt-home-pic img{-webkit-mask-image:linear-gradient(to bottom,transparent 2%,#000 20%,#000 70%,transparent 96%);mask-image:linear-gradient(to bottom,transparent 2%,#000 20%,#000 70%,transparent 96%)}
+}
+@media(max-width:600px){ .tt-home .tt-go{width:100%;justify-content:center} }   /* on phones the call is full width, as on the page */
 /* without JavaScript the controls that need it step aside; the words, the threads' names and the works all show */
 html:not(.js) #orderBtn,html:not(.js) .field .hint,html:not(.js) .reading{display:none}
 
