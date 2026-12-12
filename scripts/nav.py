@@ -99,14 +99,26 @@ def _brush(pts, width=2.4, frac=0.3):
         right = [f"{pts[k][0] - nrm[k][0] * half(L[k]):.1f} {pts[k][1] - nrm[k][1] * half(L[k]):.1f}" for k in range(i1, i0 - 1, -1)]
         return "M" + " L".join(left + right) + " Z"
     iA = next(i for i in range(n) if L[i] >= t)
+    # The ink is one shape in full gold, and its strength (0 to 70 per cent along the taper, then 70 to 100) is a
+    # luminance mask made of the same two pieces as opaque greys, the line first and the taper over it, so where they
+    # meet one covers the other and nothing doubles: no brighter spot at the join (12 Dec 2026, as Night.brush). Each
+    # mask piece is stroked 2 units past the ink so the ink keeps its own edge. Their paint is their own style, since
+    # night.css sets every gradient stop in the ending to the sky's gold.
+    def grey(v): c = f"{v * 100:.1f}%"; return f"rgb({c},{c},{c})"
     def grad(gid, p, q, a, b):
         return (f'<linearGradient id="{gid}" gradientUnits="userSpaceOnUse" x1="{p[0]:.1f}" y1="{p[1]:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}">'
-                f'<stop offset="0" stop-color="#E2A93B" stop-opacity="{a}"/><stop offset="1" stop-color="#E2A93B" stop-opacity="{b}"/></linearGradient>')
+                f'<stop offset="0" style="stop-color:{grey(a)}"/><stop offset="1" style="stop-color:{grey(b)}"/></linearGradient>')
+    def piece(gid, i0, i1):
+        return (f'<path style="fill:url(#{gid});stroke:url(#{gid});stroke-width:4;stroke-linejoin:round" d="{shape(i0, i1)}"/>')
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]; m = width + 4
+    mask = (f'<mask id="next-m" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="{min(xs) - m:.1f}" y="{min(ys) - m:.1f}" '
+            f'width="{max(xs) - min(xs) + 2 * m:.1f}" height="{max(ys) - min(ys) + 2 * m:.1f}" color-interpolation="sRGB" style="mask-type:luminance">'
+            + piece("next-b", iA - 1, n - 1) + piece("next-a", 0, iA) + '</mask>')
     x, y = pts[-1]; r = 1.25 * width; R = 7 * r
     halo = ('<radialGradient id="next-h"><stop offset="0" stop-color="#E2A93B" stop-opacity="0.35"/><stop offset="0.3" stop-color="#E2A93B" stop-opacity="0.24"/>'
             '<stop offset="0.62" stop-color="#E2A93B" stop-opacity="0.1"/><stop offset="1" stop-color="#E2A93B" stop-opacity="0"/></radialGradient>')
-    return ('<svg viewBox="0 0 120 72" aria-hidden="true"><defs>' + grad("next-a", pts[0], pts[iA], 0, op(L[iA])) + grad("next-b", pts[iA - 1], pts[-1], op(L[iA - 1]), 1) + halo + '</defs>'
-            f'<path fill="url(#next-a)" d="{shape(0, iA)}"/><path fill="url(#next-b)" d="{shape(iA - 1, n - 1)}"/>'
+    return ('<svg viewBox="0 0 120 72" aria-hidden="true"><defs>' + grad("next-a", pts[0], pts[iA], 0, op(L[iA])) + grad("next-b", pts[iA - 1], pts[-1], op(L[iA - 1]), 1) + mask + halo + '</defs>'
+            f'<path fill="#E2A93B" mask="url(#next-m)" d="{shape(0, n - 1)}"/>'
             f'<g class="seam-light"><circle class="seam-halo" cx="{x:.1f}" cy="{y:.1f}" r="{R:.1f}" fill="url(#next-h)"/><circle class="seam-dot" cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}"/></g></svg>')
 
 # the short seam that rises to the next page: the curve M4 68 C34 66 52 54 70 38 S100 10 114 8, inked as a brushstroke
