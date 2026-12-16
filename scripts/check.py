@@ -871,6 +871,9 @@ for page in PLACE_PAGES:
         no(f"the still {f} is not on disk, or lacks its width, height or alt", not pathlib.Path(f).exists() or not re.search(r'\swidth="\d+"', img) or not re.search(r'\sheight="\d+"', img) or not re.search(r'\salt="[^"]+"', img))
     for w in (r"How it was built", r"\bmusic\b"):
         no(f"\"{w}\" is kept off this page", bool(re.search(w, words_of(src), re.I)))
+    # its link preview is its own first screen (scripts/preview.py, place mode, round 3), on disk at the site's root
+    og = (re.search(r'<meta property="og:image" content="https://mjazzly\.github\.io/([\w.-]+)">', src) or [None, ""])[1]
+    no(f"its og:image ({og or 'none'}) should be its own preview, written by scripts/preview.py and on disk", og != "preview-" + page.split("-")[0] + ".png" or not pathlib.Path(og).is_file())
 
 # The band and the shelf menus (1 Dec 2026). The band never clips the open menu (each layer clips itself); the
 # breakpoint between its two layouts lives once, in night.css, and night.js and home.js read it from there, so no
@@ -886,6 +889,12 @@ for sel in ("header.arrival", ".field"):
 tcss = re.sub(r"/\*.*?\*/", "", read("tayori.css"), flags=re.S)
 for rule in re.findall(r"(?:^|\})\s*\.tt\{([^}]*)\}", tcss):
     if re.search(r"overflow[\w-]*:(?:hidden|clip)|isolation:isolate|z-index", rule): failures.append("tayori.css: .tt must not clip, isolate or take a z-index (the open menu and its dim)")
+# larger text (16 Dec 2026): the band's is-big rules are its stacked block below 1100px, word for word
+stack = re.search(r"@media\(max-width:1100px\)\{(.*?)\n\}", tcss, flags=re.S)
+big = dict(re.findall(r"\.tt\.is-big ?([^{]*)\{([^}]*)\}", tcss))
+for sel, body in (re.findall(r"\s*([^{}]+?)\{([^}]*)\}", stack.group(1)) if stack else []):
+    if " ".join((big.get(re.sub(r"^\.tt(?=$|\s)", "", sel.strip()).strip()) or "-").split()) != " ".join(body.split()): failures.append(f"tayori.css: '{sel.strip()}' in the stacked block below 1100px has no rule under .tt.is-big with the same words (larger text)")
+if not stack: failures.append("tayori.css: the stacked block below 1100px is missing")
 if len(re.findall(r"--band-side:0", ncss)) != 1: failures.append("night.css: the band's stacked layout must be set in exactly one media block (--band-side:0)")
 for f, bad in (("night.js", r"phone\s*=\s*W\s*<"), ("home.js", r"phone\s*=\s*W\s*<")):
     if re.search(bad, read(f)): failures.append(f"{f}: the layout's breakpoint is read from night.css (--band-side), never a width in the script")

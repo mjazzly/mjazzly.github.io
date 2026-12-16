@@ -31,6 +31,10 @@
 /* the way in: the gold call (night.css) and the line under it, in the soft sky colour (the kicker's was under 4.5:1) */
 .tt-go-row{position:relative;display:flex;align-items:center;margin-top:clamp(16px,3vh,28px);width:max-content;max-width:100%}
 .tt-note{margin-top:12px;font-size:13.5px;font-weight:500;color:var(--sky-soft)}
+/* where the call's words outgrow their room (larger text on a phone) they wrap onto a second line and the pill grows
+   with them; at ordinary sizes they sit on one line as before */
+.tt .tt-go{white-space:normal;text-align:center;padding-top:8px;padding-bottom:8px}
+.tt .tt-go .arr{flex:none}
 
 /* the page's seam: the paper plane's way from the call to the terminal. It rises and arrives lit; the plane rests on
    its lit end in place of the dot. Drawn by tayori.js, so without the script it is not shown. */
@@ -96,6 +100,23 @@ html.js .tt-card.is-open{animation:tt-open .26s cubic-bezier(.2,.7,.2,1)}
   .tt-card{width:min(520px,100%)}
   .tt-seam{display:none}
 }
+/* larger text (16 Dec 2026): a reader's own text size makes the words too big to sit beside the terminal, so the page
+   takes the stacked arrangement above at any width. tayori.js reads the text size from .tt-probe (a box 100px across
+   at ordinary size) and marks the band is-big when a window wider than 1100px is narrower than 1100px times that size. These are the
+   rules of the block above, word for word under .tt.is-big: change both together. */
+.tt-probe{position:absolute;left:0;top:0;width:1em;height:1em;font-size:100px;visibility:hidden;pointer-events:none}
+.tt.is-big{min-height:0}
+.tt.is-big .tt-in{padding-bottom:0}
+.tt.is-big .tt-sky{position:relative;inset:auto;padding-bottom:28px}
+.tt.is-big .tt-sky .wrap{height:auto}
+.tt.is-big .tt-terminal{position:relative;left:auto;bottom:auto;width:128%;margin:18px -14% 0 0;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 84%,transparent 100%)}
+.tt.is-big .tt-card{width:min(520px,100%)}
+.tt.is-big .tt-seam{display:none}
+/* larger text, stacked (is-large, at any width): the words run further down the band, so the band stays the night
+   under every word and the dusk is drawn on the still's own layer, which begins below the last word */
+.tt.is-large{background:var(--sky-bg)}
+.tt.is-large .tt-sky{background:var(--sky-band)}
 @media(max-width:600px){
   .tt h1{font-size:clamp(31px,9vw,40px)}
   .tt-go{width:100%;justify-content:center}

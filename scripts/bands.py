@@ -19,7 +19,11 @@ On every page, at every size:
 - on a place page (no arrival band): every word in the band 4.5:1 or better against what lies under it (the sky's
   gradient where the word sits, and any panel or pill between), so no word sits on a middle tone; no word over the
   still's opaque pixels or crossed by the seam, its light or the plane; the still fully dissolved into the sky at its top
-  and its foot (no hard edge); "What it teaches" opening by a tap, closing by a second tap and by Escape.
+  and its foot (no hard edge); "What it teaches" opening by a tap, closing by a second tap and by Escape; and at 200 per
+  cent text (every font size and px line height doubled, 16 Dec 2026), at every size 390 wide and up and at 1232x748,
+  card closed and open: the call's words inside the gold pill, no word of the band off the screen, no word on the
+  still, the seam or the plane (so the page has taken its stacked arrangement where it must), and every word in the
+  band 4.5:1 or better against what lies under it (the night, with the dusk behind the still).
 - on home, the terminal block's fade probe (round 2): each strip where its still must have faded to nothing (the top,
   the foot, and on wide screens the right end, or the screen's edge where that cuts the still first) matches what lies
   under it to within 8, the strip taken with the still shown and again with it hidden.
@@ -136,6 +140,7 @@ TT_JS = r"""() => {
   function rgba(c) { var m = (c.match(/[\d.]+/g) || [0, 0, 0, 0]).map(Number); return [m[0], m[1], m[2], m.length > 3 ? m[3] : 1]; }
   var stops = [], bg = getComputedStyle(tt).backgroundImage, re = /rgba?\([^)]*\)\s*([\d.]+)%/g, m;
   while ((m = re.exec(bg))) stops.push([parseFloat(m[1]) / 100, rgba(m[0])]);
+  if (stops.length < 2) { var flat = rgba(getComputedStyle(tt).backgroundColor); stops = [[0, flat], [1, flat]]; }   // larger text: the band is the plain night
   function sky(y) {   // the band's gradient at a height on the screen
     var t = Math.min(1, Math.max(0, (y - T.top) / T.height)), i = 1;
     while (i < stops.length - 1 && stops[i][0] < t) i++;
@@ -199,6 +204,33 @@ TT_JS = r"""() => {
   var sy = window.scrollY, edges = (I.top >= clip.top ? [I.top + 0.5] : []).concat(I.bottom <= clip.bottom + 0.5 ? [I.bottom - 0.5] : []), rows = edges.map(function (y) { return { y: y + sy, sky: sky(y).map(Math.round) }; });
   return { bad: bad, rows: rows, x0: Math.max(I.left, clip.left, 0), x1: Math.min(I.right, clip.right, document.documentElement.clientWidth), seam: shown };
 }"""
+
+# larger text (Tayori Terminal, 16 Dec 2026): every font size, and every line height set in px, doubled, as a browser's
+# text zoom at 200 per cent does; then the call's words must stay inside the gold pill and no word of the band may run
+# off the screen. TT_JS is run again after it, so no word sits on the still or the seam and every word keeps 4.5:1.
+DOUBLE_JS = r"""() => {
+  var els = [].filter.call(document.querySelectorAll('body *'), function (e) { return !e.closest('svg, template, script, style'); });
+  var cs = els.map(function (e) { var c = getComputedStyle(e); return [parseFloat(c.fontSize), c.lineHeight]; });
+  els.forEach(function (e, i) {
+    e.style.setProperty('font-size', (cs[i][0] * 2) + 'px', 'important');
+    if (/px$/.test(cs[i][1])) e.style.setProperty('line-height', (parseFloat(cs[i][1]) * 2) + 'px', 'important');
+  });
+}"""
+TT_BIG_JS = r"""() => {
+  var bad = [], vw = document.documentElement.clientWidth, go = document.querySelector('.tt-go'), G = go.getBoundingClientRect();
+  function rects(root, f) {
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = walk.nextNode())) {
+      if (!n.nodeValue.trim() || n.parentElement.closest('svg, template') || !n.parentElement.getClientRects().length) continue;
+      var r = document.createRange(); r.selectNodeContents(n);
+      [].forEach.call(r.getClientRects(), function (q) { if (q.width >= 1 && q.height >= 1) f(n.nodeValue.trim().slice(0, 28), q); });
+    }
+  }
+  rects(go, function (t, q) { if (q.left < G.left - 0.5 || q.right > G.right + 0.5 || q.top < G.top - 0.5 || q.bottom > G.bottom + 0.5) bad.push('"' + t + '" runs out of the gold pill'); });
+  rects(document.querySelector('.tt-main'), function (t, q) { if (q.left < -0.5 || q.right > vw + 0.5) bad.push('"' + t + '" runs off the screen sideways'); });
+  return { bad: bad };
+}"""
+BIG_EXTRA = [(1232, 748)]   # a laptop the larger-text check is also held at, beside every size 390 wide and up
 
 # home's terminal block (Tayori Terminal, round 2): where its still must have faded to nothing, in page coordinates. The
 # picture fades at its top (to 2 per cent of its height) and its foot (from 92 per cent, 96 below 980px), and on wide
@@ -282,7 +314,7 @@ def run(job):
         b = getattr(p, engine).launch()
         for page in pages:
             home = page == "index.html"
-            for w, h in sizes:
+            for w, h in sizes + ([s for s in BIG_EXTRA if s not in sizes] if page in PLACE_PAGES else []):
                 where = f"{page} {w}x{h} {engine}"
                 def fail(msg):
                     if f"{where}: {msg}" not in faults: faults.append(f"{where}: {msg}")
@@ -370,6 +402,18 @@ def run(job):
                             if pg.evaluate("!!document.querySelector('nav.top .shelf.is-open, .shelf-dim.is-on')"): fail(f"{shelf} menu: a tap outside did not close it")
                         summ.tap(); pg.wait_for_timeout(120); pg.keyboard.press("Escape"); pg.wait_for_timeout(120)
                         if pg.evaluate("!!document.querySelector('nav.top .shelf.is-open, .shelf-dim.is-on')"): fail(f"{shelf} menu: Escape did not close it")
+                    # ---- a place page at 200 per cent text (16 Dec 2026), closed and open: the call's words in the pill,
+                    # no word of the band off the screen, on the still or the seam, and every word at 4.5:1 or better
+                    # (the band is the night under the words there, the dusk behind the still). Last, since it changes
+                    # the page. Below 390 wide the words are not held at this size.
+                    if place and w >= 390:
+                        pg.evaluate("window.scrollTo({ top: 0, left: 0, behavior: 'instant' })")
+                        pg.evaluate(DOUBLE_JS); pg.wait_for_timeout(400)
+                        for state in ("closed", "open"):
+                            if state == "open":
+                                pg.evaluate("document.querySelector('.tt-ask').click()"); pg.wait_for_timeout(350)
+                                pg.evaluate("window.scrollTo({ top: 0, left: 0, behavior: 'instant' })"); pg.wait_for_timeout(100)
+                            for msg in pg.evaluate(TT_BIG_JS)["bad"] + pg.evaluate(TT_JS)["bad"]: fail(f"at 200 per cent text, card {state}: {msg}")
                 except Exception as e:
                     fail("could not be tested: " + str(e).splitlines()[0][:160])
                 ctx.close(); done += 1

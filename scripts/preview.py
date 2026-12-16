@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the 1200 x 630 images a link shows on LinkedIn, WhatsApp, Slack or email.
-Usage: python3 scripts/preview.py            (writes preview.png, preview-frames.png, preview-knowledge.png and preview-chapters.png at the site root)
-       python3 scripts/preview.py frames     (writes only the ones named: site, frames, knowledge or chapters)
+Usage: python3 scripts/preview.py            (writes preview.png, preview-frames.png, preview-knowledge.png, preview-chapters.png and preview-tayori.png at the site root)
+       python3 scripts/preview.py frames     (writes only the ones named: site, frames, knowledge, chapters or tayori-terminal)
        python3 scripts/preview.py frames --to some/folder   (writes there, for a look before it replaces the live one)
 Rerun if the name line, the four frames, a page's arrival band, its sky or the palette changes.
 
@@ -22,6 +22,13 @@ One foot line sits at the bottom left, 72px from the left and 52px from the bott
 word and the address are read from the page (the brand in its nav and its og:url), and the render fails if the foot line's
 right edge comes within 24px of the field's left edge. To add a page, add it to PAGE_PREVIEWS. Frames keeps its film strip card
 (above) and is not a page-mode image.
+
+preview-tayori.png (place mode, 13 Dec 2026: tayori-terminal): a place of its own has no arrival band, so the picture is
+the page's own first screen, opened at 1200 x 630 with reduced motion: the dusk, the still, the seam with the plane at
+rest on its lit end, the card closed, and the nav with the name and the entry lit as the current page. No foot line: the
+nav already carries the name and the place the reader is clicking into. The render fails when the title's or the lead's
+words touch the still's opaque pixels (more than 10 per cent), when the call is cut by the picture's edge, or when the band
+runs taller than the picture. To add a place, add it to PLACE_PREVIEWS.
 """
 import functools, http.server, json, pathlib, re, socketserver, sys, threading
 from playwright.sync_api import sync_playwright
@@ -137,7 +144,33 @@ PAGE_FOOT = """([left, bottom]) => {
   return { url: url, footRight: f.right - b0.left, fieldLeft: edge, footLeft: f.left - b0.left, footBottom: b0.bottom - f.bottom, name: nm.textContent };
 }"""
 
-pages = {"site": (site, "preview.png"), "frames": (frames, "preview-frames.png"), **{k: (None, v) for k, v in PAGE_PREVIEWS.items()}}
+# Place mode: the place's own first screen (see the docstring)
+PLACE_PREVIEWS = {"tayori-terminal": "preview-tayori.png"}
+PLACE_CHECK = r"""() => {
+  const bad = [], tt = document.querySelector('.tt'), T = tt.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+  if (T.height > vh + 0.5) bad.push('the band is ' + Math.round(T.height) + 'px tall, taller than the picture');
+  const img = document.querySelector('.tt-terminal'), I = img.getBoundingClientRect(), clip = img.closest('.tt-sky').getBoundingClientRect();
+  if (!img.complete || !img.naturalWidth) bad.push('the still did not load');
+  const cv = document.createElement('canvas'); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+  const g = cv.getContext('2d'); g.drawImage(img, 0, 0); const px = g.getImageData(0, 0, cv.width, cv.height).data;
+  [['the title', 'h1'], ['the lead', '.tt-lead']].forEach(([what, sel]) => {
+    const r = document.createRange(); r.selectNodeContents(document.querySelector('.tt ' + sel));
+    for (const q of r.getClientRects())
+      for (let y = Math.max(q.top, I.top, clip.top); y < Math.min(q.bottom, I.bottom, clip.bottom); y += 2)
+        for (let x = Math.max(q.left, I.left, clip.left); x < Math.min(q.right, I.right, clip.right); x += 2) {
+          const ix = Math.floor((x - I.left) / I.width * cv.width), iy = Math.floor((y - I.top) / I.height * cv.height);
+          if (px[(iy * cv.width + ix) * 4 + 3] > 26) { bad.push(what + ' touches the still at ' + Math.round(x) + ', ' + Math.round(y)); return; }
+        }
+  });
+  const go = document.querySelector('.tt-go').getBoundingClientRect();
+  if (go.left < 0 || go.top < 0 || go.right > vw || go.bottom > vh) bad.push('the call is cut by the picture\'s edge');
+  const card = document.querySelector('.tt-card');
+  if (card && card.getClientRects().length) bad.push('the card is open');
+  return bad;
+}"""
+
+pages = {"site": (site, "preview.png"), "frames": (frames, "preview-frames.png"), **{k: (None, v) for k, v in PAGE_PREVIEWS.items()},
+         **{k: ("place", v) for k, v in PLACE_PREVIEWS.items()}}
 chosen = args or list(pages)
 assert all(c in pages for c in chosen), "unknown image: " + ", ".join(c for c in chosen if c not in pages)
 
@@ -153,6 +186,15 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1, reduced_motion="reduce")   # the band settled, nothing mid-draw
     for name_ in chosen:
         src, out = pages[name_]
+        if src == "place":   # place mode: the page's own first screen, as it is served
+            pp = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1, reduced_motion="reduce")
+            pp.goto(BASE + name_ + ".html"); pp.evaluate("document.fonts.ready")
+            pp.wait_for_function("(() => { const i = document.querySelector('.tt-terminal'); return i && i.complete && i.naturalWidth > 0; })()", timeout=10000)
+            pp.wait_for_timeout(2500)   # the plane at rest on the lit end
+            bad = pp.evaluate(PLACE_CHECK)
+            if bad: sys.exit("FAIL %s: %s" % (name_, "; ".join(bad)))
+            pp.screenshot(path=str(out_dir / out)); pp.close()
+            print("wrote " + str(out_dir / out)); continue
         if src is None:   # page mode: the real page, its own sky, its band stretched to the picture
             pp = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1, reduced_motion="reduce")
             def stretch(route, request):   # the page as served, with the picture's rules in its head before night.js lays the band out

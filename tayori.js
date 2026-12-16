@@ -5,7 +5,28 @@
       rises) and Night.light (its lit end, the halo small and breathing), along the route in the page. The terminal's
       paper plane rests on the lit end in place of the dot. Once, after a short wait, the plane flies the seam in about
       1.5 seconds and brakes, the line drawing in behind it and the light coming up as it lands. With reduced motion,
-      or where the seam is not shown (1100px and under), it is simply there, at rest. Without the script it is not shown. */
+      or where the seam is not shown (1100px and under), it is simply there, at rest. Without the script it is not shown.
+   3. Larger text (16 Dec 2026): a box set 100px across (.tt-probe) grows with the reader's own text size; when a
+      window wider than 1100px is narrower than 1100px times that size, the band is marked is-big and takes its stacked
+      arrangement, so no word sits on the terminal (at 1100px and under the stylesheet stacks it already). Wherever
+      the text is larger and the band stacked, the band is also marked is-large: the night stays under every word and
+      the dusk begins behind the still, below the last word. At ordinary text size it never marks the band, and the layout is the stylesheet's. */
+(function () {
+  var tt = document.querySelector(".tt");
+  if (!tt) return;
+  var probe = document.createElement("span");
+  probe.className = "tt-probe"; probe.setAttribute("aria-hidden", "true"); tt.appendChild(probe);
+  function size() {
+    var k = parseFloat(getComputedStyle(probe).fontSize) / 100 || 1;
+    var w = window.innerWidth, large = k >= 1.05 && w < 1101 * k;   // larger text, and the band stacked
+    tt.classList.toggle("is-large", large);
+    tt.classList.toggle("is-big", large && w > 1100);   // at 1100px and under the stylesheet stacks it already
+  }
+  size();
+  window.addEventListener("resize", size);
+  if (window.ResizeObserver) new ResizeObserver(size).observe(probe);
+})();
+
 (function () {
   var ask = document.querySelector(".tt-ask"), card = document.getElementById("tt-card");
   if (!ask || !card) return;
