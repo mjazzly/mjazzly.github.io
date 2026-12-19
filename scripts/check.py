@@ -559,6 +559,11 @@ for page in PAGES:
     want = navmod.next_sky(page)
     if got and got.group(1) != want: failures.append(f"{page}: its ending's next sky is {got.group(1) or 'none'}, it should be {want or 'none'}: run scripts/nav.py")
 
+# every link into the game (Tayori Terminal, launch) reads its address exactly, with the closing slash and no tag or query
+TT_URL = "https://tayoriterminal.com/"
+for page in PAGES:
+    for href in re.findall(r'href="([^"]*tayori-?terminal\.(?!html)[^"]*)"', pathlib.Path(page).read_text(encoding="utf-8") if pathlib.Path(page).exists() else "", re.I):
+        if href != TT_URL: failures.append(f"{page}: a link into the game reads \"{href}\"; it should read {TT_URL} exactly")
 home = pathlib.Path("index.html").read_text(encoding="utf-8")
 for anchor in ["main", "threads", "works", "terminal", "tours"] + ["thread-" + t for t in sorted(THREADS)]:
     if f'id="{anchor}"' not in home: failures.append(f"index.html: no #{anchor} (the knots, the skip link or the start pills rely on it)")
@@ -571,7 +576,7 @@ tblock = re.search(r'<section id="terminal" class="home-sec tt-home">(.*?)</sect
 tblock = tblock.group(1) if tblock else ""
 hgo = re.findall(r'<a class="tt-go" href="([^"]+)" target="_blank" rel="noopener">', tblock)
 pgo = re.findall(r'<a class="tt-go" href="([^"]+)" target="_blank" rel="noopener">', pathlib.Path("tayori-terminal.html").read_text(encoding="utf-8"))
-if hgo != ["https://tayoriterminal.com"]: failures.append("index.html: the terminal block's call should open https://tayoriterminal.com in a new tab (target _blank, rel noopener)")
+if hgo != [TT_URL]: failures.append(f"index.html: the terminal block's call should open {TT_URL} in a new tab (target _blank, rel noopener)")
 if hgo != pgo: failures.append("index.html: the terminal block's call and the page's call should point at the same address")
 quiet = re.findall(r'<a class="quiet" href="([^"]+)">(.*?)</a>', tblock)
 if quiet != [("tayori-terminal.html", "Take a quick look first")]: failures.append("index.html: the terminal block's quiet link should read \"Take a quick look first\" and point at tayori-terminal.html")
@@ -854,9 +859,9 @@ for page in PLACE_PAGES:
     no(f"its title is \"{title}\"", title != "Tayori Terminal | Megat Jazly")
     no("its description and og:description differ, or run past 160 characters", d != htmlmod.unescape((re.search(r'<meta property="og:description" content="([^"]*)"', src) or [None, ""])[1]) or len(d) > 160)
     go = re.search(r'<a class="tt-go" href="([^"]+)" target="_blank" rel="noopener">', src)
-    no("the call should open https://tayoriterminal.com in a new tab (target _blank, rel noopener)", not go or go.group(1) != "https://tayoriterminal.com")
+    no(f"the call should open {TT_URL} in a new tab (target _blank, rel noopener)", not go or go.group(1) != TT_URL)
     note = plain((re.search(r'<p class="tt-note">(.*?)</p>', src, re.S) or [None, ""])[1])
-    no(f"the line under the call (\"{note}\") should name the call's host", not go or go.group(1).split("//")[-1] not in note)
+    no(f"the line under the call (\"{note}\") should name the call's host", not go or go.group(1).split("//")[-1].rstrip("/") not in note)
     ask = re.search(r'<button type="button" class="tt-ask" aria-expanded="(true|false)" aria-controls="([\w-]+)">', src)
     card = re.search(r'<div class="tt-card" id="([\w-]+)"([^>]*)>(.*?)\n      </div>', src, re.S)
     no("\"What it teaches\" should be a button with aria-expanded and aria-controls naming the card", not ask or not card or ask.group(2) != card.group(1))
