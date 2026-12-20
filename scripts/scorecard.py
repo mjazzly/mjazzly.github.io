@@ -238,18 +238,23 @@ def after_misses(b):
     if not any(by_sweep.values()): return "for the first time"
     n = next(i for i, k in enumerate(reversed(order)) if by_sweep[k])
     return f'after missing it in the {word(n)} sweep{"s" if n != 1 else ""} before'
-notes = [f'{named(b["title"])} {after_misses(b)}' for b in on_small if after_misses(b)] + [f'{named(b["title"])} on the rerun' for b in on_small if on_rerun(b)]
-tail = (": " + (", ".join(notes[:-1]) + ", and " + notes[-1] if len(notes) > 1 else notes[0])) if notes else ""
+# (20 Dec 2026) Two sentences at most, with no colon or semicolon: what met the bar, then what did not. A build whose pass
+# follows misses is named with its history; the builds that met it only on their rerun are named together.
+def and_list(xs): return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+rerun_names = [named(b["title"]) for b in on_small if on_rerun(b)]
+notes = [f'{named(b["title"])} {after_misses(b)}' for b in on_small if after_misses(b)]
+if rerun_names: notes.append(and_list(rerun_names) + (" on its rerun" if len(rerun_names) == 1 else " on their reruns"))
+tail = (", " + (", ".join(notes[:-1]) + ", and " + notes[-1] if len(notes) > 1 else notes[0])) if notes else ""
+def cap(t): return t[:1].upper() + t[1:]
 if len(on_small) == len(s["builds"]):
     cost_basis = f'{lead_in} <b>all {word(len(on_small))} builds met their bar on the smallest model</b>{esc(tail)}.'
 else:
-    cost_basis = (f'{lead_in} <b>{word(len(on_small))} build{"s" if len(on_small) != 1 else ""} met {"their" if len(on_small) != 1 else "its"} bar on the smallest model</b>, '
-                  f'for {money2(sum(cost_of(b) for b in on_small))} together{esc(tail)}')
+    cost_basis = (f'{lead_in} <b>{word(len(on_small))} build{"s" if len(on_small) != 1 else ""} met {"their" if len(on_small) != 1 else "its"} bar on the smallest model</b> '
+                  f'for {money2(sum(cost_of(b) for b in on_small))} together{esc(tail)}.')
     for b in on_other:
-        cost_basis += f'; {named(b["title"])} did not, and its smallest passing model is the {labels[b["smallest"]].split()[0].lower()}, {money2(cost_of(b))} of the total'
+        cost_basis += f' {cap(named(b["title"]))} did not, and its smallest passing model is the {labels[b["smallest"]].split()[0].lower()}, {money2(cost_of(b))} of the total.'
     if no_pass:
-        cost_basis += "; no model yet passes " + " or ".join(esc(named(b["title"])) for b in no_pass)
-    cost_basis += "."
+        cost_basis += " No model yet passes " + " or ".join(esc(named(b["title"])) for b in no_pass) + "."
 cost_basis += f' Every build on {"both" if len(models) == 2 else "all " + word(len(models))} models: {money2(both)}.'
 if ci:
     cost_basis += f' The last sweep in CI, on the smallest model only, cost {money2(ci_cost(ci[0], False))}'
