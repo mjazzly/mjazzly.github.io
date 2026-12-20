@@ -961,6 +961,7 @@ header.arrival,.field{--band-words:calc(100vw * var(--field-from) - var(--band-l
   .tt-home-pic img{-webkit-mask-image:linear-gradient(to bottom,transparent 2%,#000 20%,#000 70%,transparent 96%);mask-image:linear-gradient(to bottom,transparent 2%,#000 20%,#000 70%,transparent 96%)}
 }
 @media(max-width:600px){ .tt-home .tt-go{width:100%;justify-content:center} }   /* on phones the call is full width, as on the page */
+@media(max-width:600px){ .tt-home-words .lead{text-wrap:balance} }   /* on phones the line's lines are balanced, so no word sits alone on its last line */
 /* without JavaScript the controls that need it step aside; the words, the threads' names and the works all show */
 html:not(.js) #orderBtn,html:not(.js) .field .hint,html:not(.js) .reading{display:none}
 

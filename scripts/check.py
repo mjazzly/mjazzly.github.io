@@ -578,6 +578,8 @@ hgo = re.findall(r'<a class="tt-go" href="([^"]+)" target="_blank" rel="noopener
 pgo = re.findall(r'<a class="tt-go" href="([^"]+)" target="_blank" rel="noopener">', pathlib.Path("tayori-terminal.html").read_text(encoding="utf-8"))
 if hgo != [TT_URL]: failures.append(f"index.html: the terminal block's call should open {TT_URL} in a new tab (target _blank, rel noopener)")
 if hgo != pgo: failures.append("index.html: the terminal block's call and the page's call should point at the same address")
+TT_LINE = "A calm airport where you fly a paper plane and get to know AI. <b>Ten gates, one idea at each.</b>"
+if re.findall(r'<p class="lead">(.*?)</p>', tblock, re.S) != [TT_LINE]: failures.append(f"index.html: the terminal block's line should read, word for word: {TT_LINE}")
 quiet = re.findall(r'<a class="quiet" href="([^"]+)">(.*?)</a>', tblock)
 if quiet != [("tayori-terminal.html", "Take a quick look first")]: failures.append("index.html: the terminal block's quiet link should read \"Take a quick look first\" and point at tayori-terminal.html")
 for img in re.findall(r"<img [^>]*>", tblock) or ["<img>"]:
@@ -857,7 +859,9 @@ for page in PLACE_PAGES:
     title = (re.search(r"<title>(.*?)</title>", src) or [None, ""])[1]
     d = desc_of(src)
     no(f"its title is \"{title}\"", title != "Tayori Terminal | Megat Jazly")
-    no("its description and og:description differ, or run past 160 characters", d != htmlmod.unescape((re.search(r'<meta property="og:description" content="([^"]*)"', src) or [None, ""])[1]) or len(d) > 160)
+    no(f"its description and og:description differ, or it is {len(d)} characters, outside 100 to 160 (LinkedIn warns under 100)", d != htmlmod.unescape((re.search(r'<meta property="og:description" content="([^"]*)"', src) or [None, ""])[1]) or not 100 <= len(d) <= 160)
+    tw = re.search(r'<meta name="twitter:description" content="([^"]*)"', src)
+    no("its twitter:description differs from its description", bool(tw) and htmlmod.unescape(tw.group(1)) != d)
     go = re.search(r'<a class="tt-go" href="([^"]+)" target="_blank" rel="noopener">', src)
     no(f"the call should open {TT_URL} in a new tab (target _blank, rel noopener)", not go or go.group(1) != TT_URL)
     note = plain((re.search(r'<p class="tt-note">(.*?)</p>', src, re.S) or [None, ""])[1])
