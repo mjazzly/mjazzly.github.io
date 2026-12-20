@@ -177,6 +177,15 @@ nav.top .place.active{color:var(--sky-nav-strong)}
   nav.top .place::before{display:none}
   nav.top .place:hover{background:transparent}
 }
+/* the phone bar at larger text (20 Dec 2026): at 200 per cent the three names need about 470px and the bar has under
+   400, so where the nav is narrower than 16 of its own em the bar takes two rows, Craft and Compass, then Bookshelf
+   across the bar. The em grows with the reader's text, so at ordinary text the query holds only under 264px wide,
+   narrower than any phone: nothing changes there. bands.py holds it at 200 per cent on every page. */
+@media(max-width:719px){ nav.top{container-type:inline-size} }
+@container (max-width:16em){
+  nav.top .shelves{grid-template-columns:repeat(2,1fr);border-radius:32px}
+  nav.top .shelf:last-child{grid-column:1/-1}
+}
 /* the open menu (1 Dec 2026): it paints above everything on the page (the tray, the tour card, the film strip), over its
    dim; and when it is taller than the screen (a phone on its side) it scrolls inside itself. site.js gives --menu-top,
    where the card starts on the screen, and holds the page still while a menu is open. */

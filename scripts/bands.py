@@ -24,6 +24,10 @@ On every page, at every size:
   card closed and open: the call's words inside the gold pill, no word of the band off the screen, no word on the
   still, the seam or the plane (so the page has taken its stacked arrangement where it must), and every word in the
   band 4.5:1 or better against what lies under it (the night, with the dusk behind the still).
+- the nav at 200 per cent text (20 Dec 2026), on every page at every size up to 430 wide (320, 360, 390, 402, 430): the
+  three shelf names whole and on screen, none sharing ground, each 44px tall or more and under a tap; the place whole, on
+  screen, under a tap and clear of the name and the bar; nothing in the nav past the screen; each menu opened by touch
+  and held as above, and closed by Escape. Only the nav: the rest of a page at that size is not held here.
 - on home, the terminal block's fade probe (round 2): each strip where its still must have faded to nothing (the top,
   the foot, and on wide screens the right end, or the screen's edge where that cuts the still first) matches what lies
   under it to within 8, the strip taken with the still shown and again with it hidden.
@@ -38,7 +42,8 @@ from nav import PLACE_PAGES   # places of their own: no arrival band, checked on
 # the sizes every round is tested at; 744x1133 (an iPad mini upright) and 820x1180 (an iPad upright) joined on 1 Dec 2026
 SIZES = [(320, 568), (360, 740), (390, 844), (430, 932), (844, 390), (600, 960), (700, 900), (744, 1133), (768, 1024),
          (820, 1180), (834, 1194), (1024, 1366), (1133, 744), (1180, 820), (1280, 800), (1470, 900),
-         (640, 960), (680, 900)]   # 640 and 680 (11 Dec 2026): either side of where the nav's row stops fitting with the place in it
+         (640, 960), (680, 900),   # 640 and 680 (11 Dec 2026): either side of where the nav's row stops fitting with the place in it
+         (402, 874)]               # 402 (20 Dec 2026): a phone width the nav is also held at 200 per cent text at
 QUICK = [(390, 844), (744, 1133), (820, 1180), (1280, 800)]
 ENGINES = ["chromium", "webkit"]
 
@@ -232,6 +237,45 @@ TT_BIG_JS = r"""() => {
 }"""
 BIG_EXTRA = [(1232, 748)]   # a laptop the larger-text check is also held at, beside every size 390 wide and up
 
+# the nav at 200 per cent text on a phone (20 Dec 2026), on every page, at every size up to 430 wide: the three shelf
+# names whole inside their own boxes and on the screen, no two sharing ground, each at least 44px tall and under a tap at
+# its centre; the place whole, on the screen, under a tap and clear of the name and the bar; nothing in the nav runs past
+# the screen. Each menu is then opened by touch and held to MENU_JS. Only the nav is held here: the rest of a page at 200
+# per cent is not.
+BIG_NAV_W = 430
+NAV_BIG_JS = r"""() => {
+  var bad = [], vw = document.documentElement.clientWidth, nav = document.querySelector('nav.top');
+  function words(root, skip, f) {
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = walk.nextNode())) {
+      if (!n.nodeValue.trim() || n.parentElement.closest('svg, template' + (skip ? ', ' + skip : '')) || !n.parentElement.getClientRects().length) continue;
+      var r = document.createRange(); r.selectNodeContents(n);
+      [].forEach.call(r.getClientRects(), function (q) { if (q.width >= 1 && q.height >= 1) f(n.nodeValue.trim().slice(0, 28), q); });
+    }
+  }
+  function box(r) { return [r.left, r.top, r.right, r.bottom].map(Math.round).join(','); }
+  function meet(a, b) { return a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5; }
+  function under(el, r) { var h = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2); return h && el.contains(h); }
+  words(nav, '.menu, .skip', function (t, q) { if (q.left < -0.5 || q.right > vw + 0.5) bad.push('"' + t + '" runs past the screen (' + box(q) + ' in ' + vw + ')'); });
+  var sums = [].slice.call(nav.querySelectorAll('.shelf summary')), rs = sums.map(function (s) { return s.getBoundingClientRect(); });
+  sums.forEach(function (s, i) {
+    var r = rs[i], name = s.textContent.trim();
+    if (r.left < -0.5 || r.right > vw + 0.5) bad.push(name + ': its box runs past the screen (' + box(r) + ')');
+    if (s.scrollWidth > s.clientWidth + 1) bad.push(name + ': its words are wider than its box');
+    words(s, '', function (t, q) { if (q.left < r.left - 0.5 || q.right > r.right + 0.5 || q.top < r.top - 0.5 || q.bottom > r.bottom + 0.5) bad.push(name + ': its name is cut by its box'); });
+    if (r.height < 44) bad.push(name + ': ' + r.height.toFixed(1) + 'px tall, under 44');
+    if (!under(s, r)) bad.push(name + ': a tap at its centre misses it');
+    for (var j = i + 1; j < sums.length; j++) if (meet(r, rs[j])) bad.push(name + ' and ' + sums[j].textContent.trim() + ' share ground');
+  });
+  var a = nav.querySelector('.place'), q = a.getBoundingClientRect(), b = nav.querySelector('.brand').getBoundingClientRect(), sh = nav.querySelector('.shelves').getBoundingClientRect();
+  if (q.left < -0.5 || q.right > vw + 0.5) bad.push('the place runs past the screen (' + box(q) + ')');
+  words(a, '', function (t, w) { if (w.left < q.left - 0.5 || w.right > q.right + 0.5) bad.push('the place\'s words are cut by its box'); });
+  if (meet(q, b)) bad.push('the place shares ground with the name');
+  if (meet(q, sh)) bad.push('the place shares ground with the shelf bar');
+  if (!under(a, q)) bad.push('a tap at the place\'s centre misses it');
+  return { bad: bad };
+}"""
+
 # home's terminal block (Tayori Terminal, round 2): where its still must have faded to nothing, in page coordinates. The
 # picture fades at its top (to 2 per cent of its height) and its foot (from 92 per cent, 96 below 980px), and on wide
 # screens its holder fades towards the right (from 94 per cent of its width); the section clips it sideways.
@@ -406,9 +450,21 @@ def run(job):
                     # no word of the band off the screen, on the still or the seam, and every word at 4.5:1 or better
                     # (the band is the night under the words there, the dusk behind the still). Last, since it changes
                     # the page. Below 390 wide the words are not held at this size.
-                    if place and w >= 390:
+                    big_nav = w <= BIG_NAV_W
+                    if big_nav or (place and w >= 390):
                         pg.evaluate("window.scrollTo({ top: 0, left: 0, behavior: 'instant' })")
                         pg.evaluate(DOUBLE_JS); pg.wait_for_timeout(400)
+                    # ---- the nav at 200 per cent text on a phone (20 Dec 2026): the bar, the place, then each menu by touch
+                    if big_nav:
+                        for msg in pg.evaluate(NAV_BIG_JS)["bad"]: fail(f"at 200 per cent text, the nav: {msg}")
+                        for shelf in ("craft", "compass", "bookshelf"):
+                            summ = pg.locator(f'nav.top .shelf[data-shelf="{shelf}"] summary')
+                            summ.tap(); pg.wait_for_timeout(520)
+                            for msg in pg.evaluate(MENU_JS, shelf)["bad"]: fail(f"at 200 per cent text, {shelf} menu: {msg}")
+                            pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+                            if pg.evaluate("!!document.querySelector('nav.top .shelf.is-open, .shelf-dim.is-on')"): fail(f"at 200 per cent text, {shelf} menu: Escape did not close it")
+                        pg.evaluate("document.activeElement && document.activeElement.blur(); window.scrollTo({ top: 0, left: 0, behavior: 'instant' })"); pg.wait_for_timeout(150)
+                    if place and w >= 390:
                         for state in ("closed", "open"):
                             if state == "open":
                                 pg.evaluate("document.querySelector('.tt-ask').click()"); pg.wait_for_timeout(350)
