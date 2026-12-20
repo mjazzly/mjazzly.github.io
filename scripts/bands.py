@@ -31,10 +31,12 @@ On every page, at every size:
 - on home, the terminal block's fade probe (round 2): each strip where its still must have faded to nothing (the top,
   the foot, and on wide screens the right end, or the screen's edge where that cuts the still first) matches what lies
   under it to within 8, the strip taken with the still shown and again with it hidden.
+Every step has a time limit (20 Dec 2026): a step that sends no word for STEP_LIMIT seconds is hung, so its browser is
+stopped, the view fails naming the step, and the rest of the run goes on in a fresh browser; any one browser action
+fails after ACTION_LIMIT seconds. Each view is logged as it finishes, so a log always shows how far a run got.
 Exit code 1 on any failure. scripts/check.py runs the quick form when the band's or the menu's files have changed.
 """
-import sys, pathlib, threading, functools, http.server, socketserver, json, zlib, struct
-from concurrent.futures import ProcessPoolExecutor
+import sys, os, time, signal, queue, subprocess, multiprocessing, pathlib, threading, functools, http.server, socketserver, json, zlib, struct
 
 root = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(root / "scripts"))
@@ -46,6 +48,8 @@ SIZES = [(320, 568), (360, 740), (390, 844), (430, 932), (844, 390), (600, 960),
          (402, 874)]               # 402 (20 Dec 2026): a phone width the nav is also held at 200 per cent text at
 QUICK = [(390, 844), (744, 1133), (820, 1180), (1280, 800)]
 ENGINES = ["chromium", "webkit"]
+STEP_LIMIT = 90     # seconds a step may go without a word before it is called hung (a view takes about 6)
+ACTION_LIMIT = 15   # seconds any one browser action (a tap, a wait for a selector) may take before it fails with a message
 
 # every word drawn in the band (the header, the nav's name and shelves, the title, the line, the knots), as boxes
 WORDS_JS = r"""() => {
@@ -344,8 +348,11 @@ def band_faults(words, data, home):
         if near_seg(w, end, end) < halo: bad.append(f'"{w["t"]}" is inside the seam\'s light')
     return sorted(set(bad))
 
-def run(job):
-    engine, pages, sizes = job
+def views_of(pages, sizes):
+    return [(p, w, h) for p in pages for (w, h) in sizes + ([s for s in BIG_EXTRA if s not in sizes] if p in PLACE_PAGES else [])]
+
+def run(job, say=lambda *m: None):
+    engine, pages, sizes, skip = job
     from playwright.sync_api import sync_playwright
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
@@ -359,18 +366,22 @@ def run(job):
         for page in pages:
             home = page == "index.html"
             for w, h in sizes + ([s for s in BIG_EXTRA if s not in sizes] if page in PLACE_PAGES else []):
+                if (page, w, h) in skip: continue
                 where = f"{page} {w}x{h} {engine}"
+                say("view", where, (page, w, h))
                 def fail(msg):
-                    if f"{where}: {msg}" not in faults: faults.append(f"{where}: {msg}")
+                    if f"{where}: {msg}" not in faults: faults.append(f"{where}: {msg}"); say("fault", f"{where}: {msg}")
                 ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=True)
-                pg = ctx.new_page()
+                pg = ctx.new_page(); pg.set_default_timeout(ACTION_LIMIT * 1000); pg.set_default_navigation_timeout(ACTION_LIMIT * 2000)
                 try:
-                    pg.goto(base + page); pg.wait_for_function("document.fonts.status === 'loaded'", timeout=8000); pg.wait_for_timeout(900)
+                    say("step", "load"); pg.goto(base + page); pg.wait_for_function("document.fonts.status === 'loaded'", timeout=8000); pg.wait_for_timeout(900)
                     # ---- sideways scroll
+                    say("step", "sideways scroll")
                     sw = pg.evaluate("(() => { window.scrollTo(200, 0); var x = window.scrollX; window.scrollTo(0, 0); return [document.documentElement.scrollWidth, document.documentElement.clientWidth, x]; })()")
                     if sw[0] > sw[1] + 1 or sw[2]: fail(f"scrolls sideways ({sw[0]} wide in {sw[1]}, moved {sw[2]})")
                     # ---- the band (a place page has none: its own band is checked below)
                     place = page in PLACE_PAGES
+                    say("step", "the band")
                     if place:
                         pg.wait_for_timeout(1900)   # the plane's flight (0.35s wait, 1.5s) and the light coming up
                         tt = pg.evaluate(TT_JS)
@@ -408,6 +419,7 @@ def run(job):
                     # ---- home's terminal block: the fade probe. Each strip where the still must have faded to nothing is
                     # taken with the still shown and again with it hidden; a pixel more than 8 apart is a hard edge
                     if home:
+                        say("step", "home's terminal block")
                         pg.evaluate("document.querySelector('#terminal').scrollIntoView({ block: 'center', behavior: 'instant' })")
                         try: pg.wait_for_function("(() => { var i = document.querySelector('#terminal .tt-home-pic img'); return i.complete && i.naturalWidth > 0; })()", timeout=8000)
                         except Exception: pass
@@ -423,10 +435,12 @@ def run(job):
                             worst = max((max(abs(a - b) for a, b in zip(pa, pb)) for ra, rb in zip(on, off) for pa, pb in zip(ra, rb)), default=0)
                             if worst > 8: fail(f"the terminal block's still has a hard edge at its {st['edge']} (a pixel {worst} off what lies under it)")
                     # ---- the place in the nav, measured with the page at its top (a tap above may have scrolled it, and smoothly)
+                    say("step", "the nav's place")
                     pg.evaluate("window.scrollTo({ top: 0, left: 0, behavior: 'instant' })"); pg.wait_for_timeout(100)
                     for msg in pg.evaluate(PLACE_JS)["bad"]: fail(f"the nav's place: {msg}")
                     # ---- the three menus, by touch
                     for shelf in ("craft", "compass", "bookshelf"):
+                        say("step", f"the {shelf} menu")
                         summ = pg.locator(f'nav.top .shelf[data-shelf="{shelf}"] summary')
                         summ.tap(); pg.wait_for_timeout(520)
                         m = pg.evaluate(MENU_JS, shelf)
@@ -456,8 +470,10 @@ def run(job):
                         pg.evaluate(DOUBLE_JS); pg.wait_for_timeout(400)
                     # ---- the nav at 200 per cent text on a phone (20 Dec 2026): the bar, the place, then each menu by touch
                     if big_nav:
+                        say("step", "the nav at 200 per cent text")
                         for msg in pg.evaluate(NAV_BIG_JS)["bad"]: fail(f"at 200 per cent text, the nav: {msg}")
                         for shelf in ("craft", "compass", "bookshelf"):
+                            say("step", f"the {shelf} menu at 200 per cent text")
                             summ = pg.locator(f'nav.top .shelf[data-shelf="{shelf}"] summary')
                             summ.tap(); pg.wait_for_timeout(520)
                             for msg in pg.evaluate(MENU_JS, shelf)["bad"]: fail(f"at 200 per cent text, {shelf} menu: {msg}")
@@ -465,6 +481,7 @@ def run(job):
                             if pg.evaluate("!!document.querySelector('nav.top .shelf.is-open, .shelf-dim.is-on')"): fail(f"at 200 per cent text, {shelf} menu: Escape did not close it")
                         pg.evaluate("document.activeElement && document.activeElement.blur(); window.scrollTo({ top: 0, left: 0, behavior: 'instant' })"); pg.wait_for_timeout(150)
                     if place and w >= 390:
+                        say("step", "the place's band at 200 per cent text")
                         for state in ("closed", "open"):
                             if state == "open":
                                 pg.evaluate("document.querySelector('.tt-ask').click()"); pg.wait_for_timeout(350)
@@ -472,10 +489,30 @@ def run(job):
                             for msg in pg.evaluate(TT_BIG_JS)["bad"] + pg.evaluate(TT_JS)["bad"]: fail(f"at 200 per cent text, card {state}: {msg}")
                 except Exception as e:
                     fail("could not be tested: " + str(e).splitlines()[0][:160])
-                ctx.close(); done += 1
+                say("step", "closing the view"); ctx.close(); done += 1; say("done", where)
         b.close()
     server.shutdown()
     return faults, done
+
+def tree(pid):
+    """pid and every process under it (the worker, Playwright's driver, the browser and its helpers)"""
+    kids = {}
+    for line in subprocess.run(["ps", "-axo", "pid=,ppid="], capture_output=True, text=True).stdout.splitlines():
+        a, b = map(int, line.split()); kids.setdefault(b, []).append(a)
+    found, todo = [], [pid]
+    while todo:
+        q = todo.pop(); found.append(q); todo += kids.get(q, [])
+    return found
+
+def stop(pid):
+    for q in reversed(tree(pid)):
+        try: os.kill(q, signal.SIGKILL)
+        except OSError: pass
+
+def worker(job, q):
+    try: run(job, lambda *m: q.put(m))
+    except Exception as e: q.put(("fault", f"{job[0]}: the worker failed: " + str(e).splitlines()[0][:160]))
+    q.put(("end",))
 
 def main():
     args = sys.argv[1:]
@@ -485,10 +522,46 @@ def main():
     engines = [args[args.index("--engine") + 1]] if "--engine" in args else ENGINES
     pages = [a for a in args if a.endswith(".html")] or sorted(p.name for p in root.glob("*.html"))
     workers = 4
-    jobs = [(e, pages[k::workers], sizes) for e in engines for k in range(workers) if pages[k::workers]]
-    faults = []; done = 0
-    with ProcessPoolExecutor(max_workers=len(jobs)) as ex:
-        for f, n in ex.map(run, jobs): faults += f; done += n
+    jobs = [(e, pages[k::workers], sizes, frozenset()) for e in engines for k in range(workers) if pages[k::workers]]
+    total = sum(len(views_of(j[1], j[2])) for j in jobs)
+    mp = multiprocessing.get_context("spawn")
+    faults = []; done = 0; live = []; t0 = time.time()
+    def start(job):
+        q = mp.Queue(); pr = mp.Process(target=worker, args=(job, q), daemon=True); pr.start()
+        live.append({"job": job, "q": q, "pr": pr, "seen": set(job[3]), "where": None, "key": None, "step": "starting", "last": time.time(), "ended": False})
+    for j in jobs: start(j)
+    try:
+        while live:
+            for L in list(live):
+                alive = L["pr"].is_alive()
+                try:
+                    while True:
+                        m = L["q"].get_nowait(); L["last"] = time.time()
+                        if m[0] == "view": L["where"], L["key"], L["step"] = m[1], m[2], "load"
+                        elif m[0] == "step": L["step"] = m[1]
+                        elif m[0] == "fault":
+                            if m[1] not in faults: faults.append(m[1])
+                        elif m[0] == "done":
+                            L["seen"].add(L["key"]); L["where"] = L["key"] = None; done += 1
+                            print(f"[{done}/{total} {time.time() - t0:.0f}s] {m[1]}", file=sys.stderr, flush=True)
+                        elif m[0] == "end": L["ended"] = True
+                except queue.Empty: pass
+                if L["ended"]:
+                    L["pr"].join(10); stop(L["pr"].pid); live.remove(L); continue
+                hung = time.time() - L["last"] > STEP_LIMIT
+                if not (hung or not alive): continue
+                stop(L["pr"].pid); live.remove(L)
+                what = f"hung for {STEP_LIMIT}s at the step: {L['step']}" if hung else f"its browser ended at the step: {L['step']}"
+                if L["key"]:
+                    faults.append(f"{L['where']}: could not be tested: {what}; stopped, and the run went on")
+                    L["seen"].add(L["key"]); done += 1
+                    print(f"[{done}/{total} {time.time() - t0:.0f}s] {L['where']} STOPPED ({what})", file=sys.stderr, flush=True)
+                else: faults.append(f"{L['job'][0]}: a worker {what}")
+                e, pgs, szs, _ = L["job"]
+                if len(L["seen"]) < len(views_of(pgs, szs)): start((e, pgs, szs, frozenset(L["seen"])))
+            time.sleep(0.2)
+    finally:
+        for L in live: stop(L["pr"].pid)
     for f in sorted(faults): print("FAIL", f)
     print(f"bands: {done} page views ({len(pages)} pages, {len(sizes)} sizes, {' and '.join(engines)}), {len(faults)} failures")
     sys.exit(1 if faults else 0)
