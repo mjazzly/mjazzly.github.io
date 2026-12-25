@@ -404,7 +404,8 @@
   function step(d) { open(cur < 0 ? 0 : (cur + d + T.length) % T.length); }
 
   /* ---- the visit counter: one event for each route or group a visitor chooses or arrives at by its address, once a
-     visit. What the page opens by itself sends none, and nor does a stop, a search or a link ---- */
+     visit, and one for the view by function itself. What the page opens by itself sends none, and nor does a stop, a
+     search or a link ---- */
   var told = {};
   function tally(name, words) {
     function send() {
@@ -416,7 +417,8 @@
     if (window.goatcounter && window.goatcounter.count) send(); else window.addEventListener("load", send);
   }
   function chose(r) { tally("routes-" + r.id, "Routes: " + r.name); }
-  function choseGroup(g) { tally("routes-by-" + g.id, "Routes by function: " + g.name); }
+  function choseView() { tally("routes-by-function", "Routes: by function"); }
+  function choseGroup(g) { choseView(); tally("routes-by-" + g.id, "Routes by function: " + g.name); }
   // an address the page wrote by itself carries a state, and was not asked for by name
   var OWN = { own: 1 };
   function arrive() {
@@ -455,7 +457,7 @@
   var NUM = "no one two three four five six seven eight nine ten".split(" "), all, sum, lists;
   if (G.length) {
     all = document.createElement("button"); all.type = "button"; all.className = "rt-pill rt-by"; all.textContent = words.getAttribute("data-name"); all.setAttribute("aria-pressed", "false");
-    all.addEventListener("click", function () { if (!by) turn(G[0], OWN); });
+    all.addEventListener("click", function () { if (!by) turn(G[0], OWN); choseView(); });
     sum = document.createElement("span"); sum.className = "rt-sum";
     pick.after(all, sum);
     lists = document.createElement("div"); lists.className = "rt-lists"; tools.after(lists);
