@@ -21,8 +21,8 @@
       }
     },
     {
-      "id": "finance",
-      "name": "Finance",
+      "id": "finance-and-reporting",
+      "name": "Finance and reporting",
       "functions": {
         "insurance": [
           "Finance and actuarial"
@@ -58,8 +58,8 @@
       }
     },
     {
-      "id": "customers-and-brand",
-      "name": "Customers and brand",
+      "id": "commercial-and-customer",
+      "name": "Commercial and customer",
       "functions": {
         "insurance": [
           "Distribution",
@@ -96,8 +96,8 @@
       }
     },
     {
-      "id": "strategy-and-insight",
-      "name": "Strategy and insight",
+      "id": "strategy-and-analytics",
+      "name": "Strategy and analytics",
       "functions": {
         "insurance": [],
         "banking": [],

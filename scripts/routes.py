@@ -2,7 +2,7 @@
 """Routes (routes.html): writes every route onto the page from its data, so a new route is a new file and a line in
 scripts/routes/routes.json, never an edit to the page or to routes.js.
 
-  scripts/routes/routes.json      the routes in order, each with the page's title and line for it
+  scripts/routes/routes.json      the routes in order, each with the page's title and line for it, and the words of the view by function
   scripts/routes/<route>.json     the stops, a byte for byte copy of its master
   scripts/routes/built-links.json      the stops that name a build on AI Work, with one label for them all
   scripts/routes/function-groups.json  every route's own functions, gathered into the groups the routes share
@@ -35,11 +35,14 @@ def bold(t): return re.sub(r"\*(.+?)\*", r"<b>\1</b>", esc(t))
 def out(label, url):
     return f'<a href="{att(url)}" target="_blank" rel="noopener">{esc(label)}</a>' if url else f"<span>{esc(label)}</span>"
 
+NUM = "no one two three four five six seven eight nine ten".split()
+
 def addresses():
-    """Every address the page shows a route at, in order, for the checks: the first route is the page itself."""
+    """Every address the page shows a route at, in order, for the checks: the first route is the page itself. The view by
+    function comes last, at its first group's address."""
     ids = [json.loads(f.read_text(encoding="utf-8"))["industry"] if (f := DATA / f"{r['file']}.json").is_file() else r["file"]
            for r in json.loads((DATA / "routes.json").read_text(encoding="utf-8"))["routes"]]
-    return [("routes.html" + (f"#{i}" if k else ""), i) for k, i in enumerate(ids)]
+    return [("routes.html" + (f"#{i}" if k else ""), i) for k, i in enumerate(ids)] + [(f"routes.html#{g['id']}", g["id"]) for g in shared("function-groups").get("groups", [])[:1]]
 
 def shared(name):
     f = DATA / f"{name}.json"
@@ -70,6 +73,7 @@ def load():
             if groups and n != 1: faults.append(f"function-groups.json: {rid}'s '{f}' is in {n} groups, and belongs in one")
         faults += [f"function-groups.json: '{f}' is no function of {rid}" for g in groups for f in g["functions"].get(rid, []) if f not in d["functions"]]
         for s in d["stops"]: s["built"] = {"label": built["label"], **built["links"][s["id"]]} if s["id"] in built.get("links", {}) else None
+        for s in d["stops"]: s["groups"] = [g["id"] for g in groups if set(g["functions"].get(rid, [])) & set(s["functions"])]
         stops = [s for s in d["stops"] if DRAFT or s["approved"] is True]
         # a related stop is named only when its file says the pairs are ready and the stop itself is on the page
         on = {s["id"]: s["label"] for s in stops}
@@ -79,6 +83,7 @@ def load():
                        "waiting": sum(s["approved"] is not True for s in d["stops"])})
     faults += [f"built-links.json: no route has a stop #{i}" for i in built.get("links", {}) if i not in seen]
     faults += [f"function-groups.json: no route is called {i}" for g in groups for i in g["functions"] if i not in seen]
+    faults += [f"function-groups.json: the address #{g['id']} is taken by {seen[g['id']]}" for g in groups if g["id"] in seen]
     return routes, faults
 
 def entry(s):
@@ -86,15 +91,23 @@ def entry(s):
     kin = f'\n<p class="rt-rel">Related stops: {", ".join(f"""<a href="#{att(i)}">{esc(n)}</a>""" for i, n in s["kin"])}</p>' if s["kin"] else ""
     made = f'\n<p class="rt-built">{esc(s["built"]["label"])}: <a href="{att(s["built"]["url"])}">{esc(s["built"]["name"])}</a></p>' if s["built"] else ""
     basis = f'<p class="rt-basis">Basis: {out(s["basis"], s.get("basisUrl"))}</p>' if s["basis"] else ""
-    return (f'<article class="rt-entry" id="{att(s["id"])}" data-label="{att(s["label"])}" data-fn="{att("|".join(s["functions"]))}"{"" if s["approved"] is True else " data-draft"}>\n'
+    return (f'<article class="rt-entry" id="{att(s["id"])}" data-label="{att(s["label"])}" data-fn="{att("|".join(s["functions"]))}" data-groups="{att(" ".join(s["groups"]))}"{"" if s["approved"] is True else " data-draft"}>\n'
             f'<h4>{esc(s["name"])}</h4>\n<p class="rt-plain">{esc(s["plain"])}</p>\n<p class="rt-src">{src}</p>\n'
             f'<div class="rt-lane"><i class="rt-m ai"></i><b>AI workflow</b><p>{esc(s["workflow"])}</p></div>\n'
             f'<div class="rt-lane"><i class="rt-m person"></i><b>Stays with a person</b><p>{esc(s["person"])}</p>{basis}</div>{kin}{made}\n</article>')
 
 def head(r):
-    a, b, c = r["title"]
+    def fill(t): return t.replace("{count}", str(len(r["stops"]))).replace("{routes}", r.get("of", "")).replace("{Routes}", r.get("of", "").capitalize())
+    a, b, c = map(fill, r["title"])
     return (f'<h1>{esc(a)}<em>{esc(b)}</em>{esc(c)}</h1>\n'
-            f'    <p class="arrival-line">{bold(r["line"].replace("{count}", str(len(r["stops"]))))}</p>')
+            f'    <p class="arrival-line">{bold(fill(r["line"]))}</p>')
+
+def by_function(routes):   # the view by function: its words and its groups; routes.js gathers the stops from each route's own section
+    w = json.loads((DATA / "routes.json").read_text(encoding="utf-8")).get("byFunction"); groups = shared("function-groups").get("groups", [])
+    if not w or not groups: return ""
+    n = len(routes); words = head({**w, "stops": [s for r in routes for s in r["stops"]], "of": NUM[n] if n < len(NUM) else str(n)})
+    return (f'<template class="rt-by-words" data-name="{att(w["button"])}" data-note="{att(w["note"])}">{words}\n<ul>'
+            + "".join(f'<li data-group="{att(g["id"])}">{esc(g["name"])}</li>' for g in groups) + "</ul></template>\n")
 
 def route(r):
     out_ = [f'<section class="rt-route" id="{att(r["id"])}" data-name="{att(r["name"])}" data-functions="{att("|".join(r["functions"]))}">', f'<template>{head(r)}</template>', f'<h2>{esc(r["name"])}</h2>']
@@ -106,7 +119,7 @@ def route(r):
 
 def write(src, routes):
     src = re.sub(r"<!--ROUTE:HEAD-->.*?<!--/ROUTE:HEAD-->", lambda m: "<!--ROUTE:HEAD-->\n    " + head(routes[0]) + "\n    <!--/ROUTE:HEAD-->", src, flags=re.S)
-    src = re.sub(r"<!--ROUTES-->.*?<!--/ROUTES-->", lambda m: "<!--ROUTES-->\n" + "\n".join(route(r) for r in routes) + "\n<!--/ROUTES-->", src, flags=re.S)
+    src = re.sub(r"<!--ROUTES-->.*?<!--/ROUTES-->", lambda m: "<!--ROUTES-->\n" + by_function(routes) + "\n".join(route(r) for r in routes) + "\n<!--/ROUTES-->", src, flags=re.S)
     return src
 
 if __name__ == "__main__":

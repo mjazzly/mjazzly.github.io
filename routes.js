@@ -20,13 +20,16 @@
       [].forEach.call(s.querySelectorAll(".rt-entry"), function (a) {
         r.st[i].n++;
         r.t.push({ id: a.id, s: i, name: a.querySelector("h4").textContent, label: a.getAttribute("data-label"), el: a,
-          fn: a.getAttribute("data-fn").split("|"), plain: a.querySelector(".rt-plain").textContent.toLowerCase(),
+          fn: a.getAttribute("data-fn").split("|"), in: a.getAttribute("data-groups").split(" "), plain: a.querySelector(".rt-plain").textContent.toLowerCase(),
           kin: [].map.call(a.querySelectorAll(".rt-rel a"), function (x) { return x.getAttribute("href").slice(1); }) });
       });
     });
     return r;
   });
   var route = R[0], T = route.t, ST = route.st, cur = -1;
+  // the groups the routes share, for the view by function; `by` is the group on show, or null while a route is
+  var words = document.querySelector(".rt-by-words"), by = null;
+  var G = words ? [].map.call(words.content.querySelectorAll("li"), function (x) { return { id: x.getAttribute("data-group"), name: x.textContent }; }) : [];
 
   /* ---- the drawing ---- */
   // the wide line, across a box of 1200 by 330, and the line that runs down, 360 wide and as long as its stops need
@@ -76,6 +79,7 @@
     (now === "is-wide" ? map : inner).appendChild(nav);   // under the route on a laptop, at the foot of the panel elsewhere
   }
   function build() {
+    if (by) { measure(); return; }
     var q = slots(), n = q.length;
     cancelAnimationFrame(glide); svg.textContent = ""; svg.setAttribute("viewBox", "0 0 10 10");
     choose(q);
@@ -344,7 +348,7 @@
   function clear() { on = ""; ask.value = ""; at1 = 0; light(); }
   function pickHit(key) { if (!hits.length) return; var k = hits[at1]; clear(); open(k, { key: key }); }
   function shelve() {   // one button per function of this route
-    lens.textContent = "";
+    lens.textContent = ""; lens.setAttribute("aria-label", "Light the stops of one function");
     route.fn.forEach(function (f, i) {
       var b = document.createElement("button"), n = T.filter(function (t) { return t.fn.indexOf(f) >= 0; }).length;
       b.type = "button"; b.className = "rt-pill"; b.value = f; b.tabIndex = i ? -1 : 0; b.textContent = f;
@@ -380,7 +384,7 @@
     if (o.key) title.focus({ preventScroll: true });
     else if (inRoute && !first) T[i].g.focus({ preventScroll: true });
     // the first stop opened adds one step to the history, so Back returns to the whole route; travelling adds none
-    if (!o.fromAddress) history[first ? "pushState" : "replaceState"](first ? { rt: 1 } : history.state, "", location.pathname + location.search + "#" + T[i].id);
+    if (!o.fromAddress) history[first ? "pushState" : "replaceState"](first ? (o.far ? null : { rt: 1 }) : history.state, "", location.pathname + location.search + "#" + T[i].id);
   }
   function shut() {
     if (cur < 0) return;
@@ -402,23 +406,76 @@
   /* ---- which route, and the address ---- */
   // a route's own address: the first is the page itself, the others carry their name, so a reload or a shared link stays on them
   function here(r) { return location.pathname + location.search + (r === R[0] ? "" : "#" + r.id); }
-  function use(r) {
-    if (r === route) return;
-    shut(); route = r; T = r.t; ST = r.st; on = ""; ask.value = ""; shelve();
-    var h = r.head.content.cloneNode(true), at = document.querySelector(".arrival-in");
+  function dress(tpl) {   // the band's title and line
+    var h = tpl.content.cloneNode(true), at = document.querySelector(".arrival-in");
     at.querySelector("h1").replaceWith(h.querySelector("h1")); at.querySelector(".arrival-line").replaceWith(h.querySelector(".arrival-line"));
-    press(); fold(false); build();   // the band takes the height of its new words first, so the room under it is known when the route is drawn
+  }
+  function use(r) {
+    if (r === route && !by) return;
+    shut(); by = null; stage.classList.remove("is-by"); route = r; T = r.t; ST = r.st; on = ""; ask.value = ""; shelve();
+    dress(r.head); press(); fold(false); build();   // the band takes the height of its new words first, so the room under it is known when the route is drawn
     say.textContent = route.name + " route, " + count(T.length);
   }
-  function press() { [].forEach.call(pick.children, function (b, k) { b.setAttribute("aria-pressed", R[k] === route); }); }
+  function press() {
+    [].forEach.call(pick.children, function (b, k) { b.setAttribute("aria-pressed", !by && R[k] === route); });
+    if (all) all.setAttribute("aria-pressed", !!by);
+  }
   if (R.length > 1) {
     R.forEach(function (r) {
       var b = document.createElement("button"); b.type = "button"; b.className = "rt-pill"; b.textContent = r.name;
-      b.addEventListener("click", function () { if (r !== route) { drawn = false; use(r); history.replaceState(null, "", here(r)); } });
+      b.addEventListener("click", function () { if (r !== route || by) { drawn = false; use(r); history.replaceState(null, "", here(r)); } });
       pick.appendChild(b);
     });
     pick.hidden = false; press();
   }
+
+  /* ---- the view by function: one group's stops from every route, each list under its own route's name ---- */
+  var NUM = "no one two three four five six seven eight nine ten".split(" "), all, sum, lists;
+  if (G.length) {
+    all = document.createElement("button"); all.type = "button"; all.className = "rt-pill rt-by"; all.textContent = words.getAttribute("data-name"); all.setAttribute("aria-pressed", "false");
+    all.addEventListener("click", function () { if (!by) turn(G[0]); });
+    sum = document.createElement("span"); sum.className = "rt-sum";
+    pick.after(all, sum);
+    lists = document.createElement("div"); lists.className = "rt-lists"; tools.after(lists);
+    // a stop opens on its own route. The place in the lists is kept in the history, so Back returns to it
+    lists.addEventListener("click", function (e) {
+      var a = e.target.closest("a"), at = a && find(a.getAttribute("href").slice(1));
+      if (!at || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); history.replaceState({ y: window.pageYOffset, id: at.r.t[at.k].id }, "", "#" + by.id);
+      drawn = true; use(at.r); open(at.k, { still: true, play: true, key: true, far: true });
+    });
+  }
+  function turn(g) { gather(g); history.replaceState(null, "", "#" + g.id); }
+  function gather(g) {
+    if (g === by) return;
+    if (!by) {
+      shut(); cancelAnimationFrame(glide); lights = []; on = ""; ask.value = ""; got.hidden = true; lens.hidden = false;
+      if (layout) stage.classList.remove(layout);
+      layout = ""; stage.classList.remove("is-lit"); stage.classList.add("is-by"); dress(words);
+      lens.textContent = ""; lens.setAttribute("aria-label", "Choose a function");
+      G.forEach(function (x) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "rt-pill"; b.value = x.id; b.textContent = x.name;
+        b.addEventListener("click", function () { rove(b); turn(x); });
+        lens.appendChild(b);
+      });
+    }
+    var first = !by, n = 0, of = 0; by = g; press(); lists.textContent = "";
+    [].forEach.call(lens.children, function (b) { b.setAttribute("aria-pressed", b.value === g.id); if (b.value === g.id) rove(b); });
+    R.forEach(function (r) {
+      var its = r.t.filter(function (t) { return t.in.indexOf(g.id) >= 0; });
+      if (!its.length) return;   // a route with no stop in the group is left out
+      n += its.length; of++;
+      var s = document.createElement("section"), h = document.createElement("h2"), u = document.createElement("ul");
+      s.setAttribute("aria-label", r.name); h.textContent = r.name; h.appendChild(document.createElement("span")).textContent = count(its.length);
+      its.forEach(function (t) { var a = u.appendChild(document.createElement("li")).appendChild(document.createElement("a")); a.href = "#" + t.id; a.textContent = t.name; });
+      s.append(h, u); lists.appendChild(s);
+    });
+    lists.appendChild(document.createElement("p")).textContent = words.getAttribute("data-note");
+    sum.textContent = count(n) + " on " + (NUM[of] || of) + (of === 1 ? " route" : " routes");
+    say.textContent = g.name + ", " + sum.textContent;
+    if (first) { measure(); fold(false); }
+  }
+  function group(id) { return G.filter(function (g) { return g.id === id; })[0]; }
   function find(id) {
     for (var i = 0; i < R.length; i++) {
       if (R[i].id === id) return { r: R[i], k: -1 };
@@ -428,8 +485,18 @@
     return null;
   }
   function follow(still) {
-    var id = decodeURIComponent(location.hash.slice(1)), at = id ? find(id) : { r: R[0], k: -1 }, other = at && at.r !== route;
+    var id = decodeURIComponent(location.hash.slice(1)), g = group(id), was = history.state;
+    if (g) {
+      gather(g);
+      if (!still && was && was.id) {   // back from a stop: the lists stand where they were left
+        window.scrollTo({ top: was.y, behavior: "instant" });
+        var a = lists.querySelector('a[href="#' + was.id + '"]'); if (a) a.focus({ preventScroll: true });
+      }
+      return;
+    }
+    var at = id ? find(id) : { r: R[0], k: -1 }, other = at && (by || at.r !== route);
     if (!at) return;   // an address that is no stop, such as the skip link's
+    if (at.k >= 0) drawn = true;
     use(at.r);
     if (at.k < 0) shut(); else if (at.k !== cur) open(at.k, { still: still, play: true, fromAddress: true });
     if (other && cur >= 0) say.textContent = route.name + ", " + say.textContent;
@@ -444,14 +511,14 @@
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || document.querySelector(".shelf.is-open")) return;
     if (e.target.closest && e.target.closest("input,textarea,select,[contenteditable]")) return;
     var b = stage.getBoundingClientRect();
-    if (e.key === "Escape") { if (cur < 0 && on) { on = ""; light(); tell(); } else close(); return; }
+    if (e.key === "Escape") { if (by) return; if (cur < 0 && on) { on = ""; light(); tell(); } else close(); return; }
     var pill = e.target.closest && e.target.closest(".rt-lens button"), way = { ArrowRight: 1, ArrowLeft: -1, Home: "first", End: "last" }[e.key];
     if (pill && way) {   // the functions are one Tab stop: the arrows move along them
       e.preventDefault(); var all = lens.children, k = [].indexOf.call(all, pill);
       k = way === "first" ? 0 : way === "last" ? all.length - 1 : (k + way + all.length) % all.length;
       rove(all[k]); all[k].focus(); return;
     }
-    if (b.bottom < 0 || b.top > window.innerHeight) return;
+    if (by || b.bottom < 0 || b.top > window.innerHeight) return;
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); step(e.key === "ArrowRight" ? 1 : -1); }
     else if ((e.key === "Home" || e.key === "End") && svg.contains(e.target)) { e.preventDefault(); open(e.key === "Home" ? 0 : T.length - 1); }
   }, true);
@@ -473,9 +540,10 @@
   shelve(); choose(slots()); fold(false);
   var at = location.hash && find(decodeURIComponent(location.hash.slice(1)));
   if (at && at.k >= 0) drawn = true;   // it opens on the stop it was asked for, already in place
-  if (at && at.r !== route) use(at.r); else build();
+  var asked = group(decodeURIComponent(location.hash.slice(1)));
+  if (asked) gather(asked); else if (at && at.r !== route) use(at.r); else build();
   if (at) follow(true);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fold(cur >= 0); if (layout === "is-wide" && cur < 0) frame(whole); more(); });
   // for the checks: what the page drew
-  window.Routes = { state: function () { return { layout: layout, cur: cur, n: T.length, id: cur < 0 ? null : T[cur].id, route: route.id, running: running, lights: lights.length }; } };
+  window.Routes = { state: function () { return { layout: layout, cur: cur, n: T.length, id: cur < 0 ? null : T[cur].id, route: (by || route).id, running: running, lights: lights.length }; } };
 })();

@@ -846,6 +846,15 @@ for rid, rname, body in rt_routes:   # each route's own line counts its own stop
     if not m or int(m.group(1)) != body.count('<article class="rt-entry"'): failures.append(f"routes.html: {rname}'s line counts {m.group(1) if m else 'no'} terms, the route holds {body.count('<article class=')}")
     shown = [re.sub(r"<[^>]+>", "", t) for t in re.findall(r"<template>(.*?)</template>", body, re.S)] + re.findall(r'data-(?:label|fn|lines)="([^"]*)"', body)   # its title, line and the names the drawing shows, which words_of does not read
     for w in re.findall(r"\b(?:war|things?)\b", " | ".join(shown), re.I): failures.append(f"routes.html: '{w}' in the names or the title of {rname}")
+# the view by function: its title, line and groups count and name what the page holds, in the site's own words
+bw = re.search(r'<template class="rt-by-words" data-name="([^"]+)" data-note="([^"]+)">(.*?)</template>', rt, re.S)
+if not bw: failures.append("routes.html: the words of the view by function are missing (python3 scripts/routes.py)")
+else:
+    said_by = html.unescape(" | ".join([bw.group(1), bw.group(2), re.sub(r"<[^>]+>", " ", bw.group(3))]))
+    for w in re.findall(r"\b(?:war|things?)\b", said_by, re.I): failures.append(f"routes.html: '{w}' in the view by function")
+    if f"{rt.count('<article class=' + chr(34) + 'rt-entry')} terms from" not in said_by: failures.append("routes.html: the view by function does not count the page's terms")
+    for gid in re.findall(r'data-group="([^"]+)"', bw.group(3)):
+        if not re.search(rf'data-groups="[^"]*\b{gid}\b', rt): failures.append(f"routes.html: no stop sits in the group {gid}")
 # the two files the routes share: each build is named as its entry on AI Work names itself, and the words are the site's own.
 # In the groups "marketing" stands only as that route's id and in its own entries, which must be its functions.
 gp, bl = (json.loads(pathlib.Path(f"scripts/routes/{n}.json").read_text(encoding="utf-8")) for n in ("function-groups", "built-links"))

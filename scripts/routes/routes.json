@@ -1,5 +1,11 @@
 {
-  "note": "The page's own words for each route, in the order the routes show. Each route's stops are in the file of the same name, a byte for byte copy of the content master.",
+  "note": "The page's own words for each route, in the order the routes show. Each route's stops are in the file of the same name, a byte for byte copy of the content master. byFunction holds the words of the view by function, whose groups are in function-groups.json.",
+  "byFunction": {
+    "button": "By function",
+    "title": ["{Routes} routes, ", "one function", " at a time"],
+    "line": "{count} terms from {routes} routes, gathered by the kind of work. *Pick a function* to see its stops across the routes. A stop can sit under more than one function.",
+    "note": "Press a stop to open it on its own route."
+  },
   "routes": [
     {
       "file": "insurance",
