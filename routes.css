@@ -135,6 +135,11 @@ html.rt-still :is(.arrival-line,.thread-knots,.arrival-in,.arrival-field,.arriva
 .rt-rel{font-size:14px;line-height:1.5;color:var(--sky-soft);padding:8px 0 0;border-top:1px solid var(--sky-rule)}
 .rt-rel a{color:var(--sky-heading);border-bottom:1px solid var(--sky-link-line)}
 .rt-rel a:hover{border-bottom-color:currentColor}
+/* the build of the same shape: one quiet line, under the related stops where there are any */
+.rt-built{font-size:12px;line-height:1.5;letter-spacing:-.02em;color:var(--sky-kick);padding:8px 0 0;border-top:1px solid var(--sky-rule)}
+.rt-rel + .rt-built{border-top:0;padding-top:3px}
+.rt-built a{color:var(--sky-soft);border-bottom:1px solid var(--sky-link-line);white-space:nowrap}
+.rt-built a:hover{color:var(--sky-heading)}
 .rt-switch[hidden],.rt-back[hidden],.rt-nav[hidden]{display:none}
 .is-open .rt-switch{display:none}
 :is(.is-side,.is-sheet) .rt-back{display:none}

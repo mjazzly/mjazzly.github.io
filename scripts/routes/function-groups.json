@@ -1,0 +1,114 @@
+{
+  "groups": [
+    {
+      "id": "risk-and-compliance",
+      "name": "Risk and compliance",
+      "functions": {
+        "insurance": [
+          "Risk and compliance"
+        ],
+        "banking": [
+          "Risk",
+          "Compliance"
+        ],
+        "marketing": [
+          "Legal and privacy"
+        ],
+        "sustainability": [
+          "Risk",
+          "Legal and compliance"
+        ]
+      }
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "functions": {
+        "insurance": [
+          "Finance and actuarial"
+        ],
+        "banking": [
+          "Finance",
+          "Treasury"
+        ],
+        "marketing": [],
+        "sustainability": [
+          "Finance and reporting",
+          "Treasury and investment"
+        ]
+      }
+    },
+    {
+      "id": "operations",
+      "name": "Operations",
+      "functions": {
+        "insurance": [
+          "Operations",
+          "Claims"
+        ],
+        "banking": [
+          "Operations",
+          "Payments"
+        ],
+        "marketing": [],
+        "sustainability": [
+          "Operations",
+          "Procurement"
+        ]
+      }
+    },
+    {
+      "id": "customers-and-brand",
+      "name": "Customers and brand",
+      "functions": {
+        "insurance": [
+          "Distribution",
+          "Customer service"
+        ],
+        "banking": [
+          "Retail and channels"
+        ],
+        "marketing": [
+          "Brand",
+          "Content",
+          "Media",
+          "Digital",
+          "Customer marketing"
+        ],
+        "sustainability": [
+          "Communications"
+        ]
+      }
+    },
+    {
+      "id": "product-underwriting-and-credit",
+      "name": "Product, underwriting and credit",
+      "functions": {
+        "insurance": [
+          "Product",
+          "Underwriting"
+        ],
+        "banking": [
+          "Credit"
+        ],
+        "marketing": [],
+        "sustainability": []
+      }
+    },
+    {
+      "id": "strategy-and-insight",
+      "name": "Strategy and insight",
+      "functions": {
+        "insurance": [],
+        "banking": [],
+        "marketing": [
+          "Research and insight",
+          "Analytics"
+        ],
+        "sustainability": [
+          "Strategy"
+        ]
+      }
+    }
+  ]
+}

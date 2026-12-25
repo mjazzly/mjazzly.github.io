@@ -4,6 +4,8 @@ scripts/routes/routes.json, never an edit to the page or to routes.js.
 
   scripts/routes/routes.json      the routes in order, each with the page's title and line for it
   scripts/routes/<route>.json     the stops, a byte for byte copy of its master
+  scripts/routes/built-links.json      the stops that name a build on AI Work, with one label for them all
+  scripts/routes/function-groups.json  every route's own functions, gathered into the groups the routes share
 
 The page holds every word: each stop is an article with its own id between the <!--ROUTES--> markers, and routes.js
 draws the line and fills the panel from those articles. Without JavaScript the reader gets the whole list.
@@ -39,9 +41,14 @@ def addresses():
            for r in json.loads((DATA / "routes.json").read_text(encoding="utf-8"))["routes"]]
     return [("routes.html" + (f"#{i}" if k else ""), i) for k, i in enumerate(ids)]
 
+def shared(name):
+    f = DATA / f"{name}.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+
 def load():
     """Every route with the stops this run may show, and what is wrong with the data."""
     faults, routes, seen = [], [], {}
+    built, groups = shared("built-links"), shared("function-groups").get("groups", [])
     for r in json.loads((DATA / "routes.json").read_text(encoding="utf-8"))["routes"]:
         if not (DATA / f"{r['file']}.json").is_file(): faults.append(f"routes.json lists {r['file']}, and scripts/routes/{r['file']}.json is not there"); continue
         d = json.loads((DATA / f"{r['file']}.json").read_text(encoding="utf-8"))
@@ -58,6 +65,11 @@ def load():
             faults += [f"{rid} #{s['id']}: function '{f}' is not on the route's list" for f in s["functions"] if f not in d["functions"]]
             faults += [f"{rid} #{s['id']}: related stop '{x}' does not exist" for x in s.get("related", []) if x not in every]
             faults += [f"{rid} #{s['id']}: '{x['id']}' does not name it back as related" for x in d["stops"] if x["id"] in s.get("related", []) and s["id"] not in x.get("related", [])]
+        for f in d["functions"]:   # every function sits in one shared group, once
+            n = sum(g["functions"].get(rid, []).count(f) for g in groups)
+            if groups and n != 1: faults.append(f"function-groups.json: {rid}'s '{f}' is in {n} groups, and belongs in one")
+        faults += [f"function-groups.json: '{f}' is no function of {rid}" for g in groups for f in g["functions"].get(rid, []) if f not in d["functions"]]
+        for s in d["stops"]: s["built"] = {"label": built["label"], **built["links"][s["id"]]} if s["id"] in built.get("links", {}) else None
         stops = [s for s in d["stops"] if DRAFT or s["approved"] is True]
         # a related stop is named only when its file says the pairs are ready and the stop itself is on the page
         on = {s["id"]: s["label"] for s in stops}
@@ -65,16 +77,19 @@ def load():
         routes.append({**r, "id": rid, "functions": [f for f in d["functions"] if any(f in s["functions"] for s in stops)], "name": d["name"], "stops": stops,
                        "stations": [s for s in d["stations"] if any(x["station"] == s["id"] for x in stops)],
                        "waiting": sum(s["approved"] is not True for s in d["stops"])})
+    faults += [f"built-links.json: no route has a stop #{i}" for i in built.get("links", {}) if i not in seen]
+    faults += [f"function-groups.json: no route is called {i}" for g in groups for i in g["functions"] if i not in seen]
     return routes, faults
 
 def entry(s):
     src = ('Source: ' if len(s["sources"]) == 1 else 'Sources: ') + ", ".join(out(x["label"], x["url"]) for x in s["sources"])
     kin = f'\n<p class="rt-rel">Related stops: {", ".join(f"""<a href="#{att(i)}">{esc(n)}</a>""" for i, n in s["kin"])}</p>' if s["kin"] else ""
+    made = f'\n<p class="rt-built">{esc(s["built"]["label"])}: <a href="{att(s["built"]["url"])}">{esc(s["built"]["name"])}</a></p>' if s["built"] else ""
     basis = f'<p class="rt-basis">Basis: {out(s["basis"], s.get("basisUrl"))}</p>' if s["basis"] else ""
     return (f'<article class="rt-entry" id="{att(s["id"])}" data-label="{att(s["label"])}" data-fn="{att("|".join(s["functions"]))}"{"" if s["approved"] is True else " data-draft"}>\n'
             f'<h4>{esc(s["name"])}</h4>\n<p class="rt-plain">{esc(s["plain"])}</p>\n<p class="rt-src">{src}</p>\n'
             f'<div class="rt-lane"><i class="rt-m ai"></i><b>AI workflow</b><p>{esc(s["workflow"])}</p></div>\n'
-            f'<div class="rt-lane"><i class="rt-m person"></i><b>Stays with a person</b><p>{esc(s["person"])}</p>{basis}</div>{kin}\n</article>')
+            f'<div class="rt-lane"><i class="rt-m person"></i><b>Stays with a person</b><p>{esc(s["person"])}</p>{basis}</div>{kin}{made}\n</article>')
 
 def head(r):
     a, b, c = r["title"]

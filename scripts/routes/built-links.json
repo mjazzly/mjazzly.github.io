@@ -1,0 +1,35 @@
+{
+  "label": "The same shape of workflow, built and tested",
+  "links": {
+    "product-disclosure-sheet": {
+      "code": "WORK-04",
+      "name": "Sourced brief",
+      "url": "aiwork.html#work-04"
+    },
+    "bordereau": {
+      "code": "WORK-02",
+      "name": "Spreadsheet normaliser",
+      "url": "aiwork.html#work-02"
+    },
+    "loss-and-combined-ratio": {
+      "code": "WORK-03",
+      "name": "Data answers",
+      "url": "aiwork.html#work-03"
+    },
+    "risk-data-aggregation": {
+      "code": "WORK-02",
+      "name": "Spreadsheet normaliser",
+      "url": "aiwork.html#work-02"
+    },
+    "claim-substantiation": {
+      "code": "WORK-04",
+      "name": "Sourced brief",
+      "url": "aiwork.html#work-04"
+    },
+    "green-claim": {
+      "code": "WORK-04",
+      "name": "Sourced brief",
+      "url": "aiwork.html#work-04"
+    }
+  }
+}

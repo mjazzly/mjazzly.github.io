@@ -846,6 +846,18 @@ for rid, rname, body in rt_routes:   # each route's own line counts its own stop
     if not m or int(m.group(1)) != body.count('<article class="rt-entry"'): failures.append(f"routes.html: {rname}'s line counts {m.group(1) if m else 'no'} terms, the route holds {body.count('<article class=')}")
     shown = [re.sub(r"<[^>]+>", "", t) for t in re.findall(r"<template>(.*?)</template>", body, re.S)] + re.findall(r'data-(?:label|fn|lines)="([^"]*)"', body)   # its title, line and the names the drawing shows, which words_of does not read
     for w in re.findall(r"\b(?:war|things?)\b", " | ".join(shown), re.I): failures.append(f"routes.html: '{w}' in the names or the title of {rname}")
+# the two files the routes share: each build is named as its entry on AI Work names itself, and the words are the site's own.
+# In the groups "marketing" stands only as that route's id and in its own entries, which must be its functions.
+gp, bl = (json.loads(pathlib.Path(f"scripts/routes/{n}.json").read_text(encoding="utf-8")) for n in ("function-groups", "built-links"))
+ai = read("aiwork.html")
+for sid, b in bl["links"].items():
+    own = re.search(rf'<section id="{re.escape(b["url"].split("#")[-1])}">.*?<span class="sys-id">([^<]+)</span>', ai, re.S)
+    if not b["url"].startswith("aiwork.html#") or not own or html.unescape(own.group(1)) != f"{b['code']} / {b['name']}":
+        failures.append(f"built-links.json #{sid}: {b['code']} / {b['name']} at {b['url']}, where AI Work says {own.group(1) if own else 'nothing'}")
+mk = json.loads(pathlib.Path("scripts/routes/marketing.json").read_text(encoding="utf-8"))["functions"]
+said = [("built-links.json", bl["label"])] + [("built-links.json", b["name"]) for b in bl["links"].values()] + [("function-groups.json", w) for g in gp["groups"] for w in [g["name"], g["id"]] + [f for r, fs in g["functions"].items() for f in fs if not (r == "marketing" and f in mk)]]
+for name, w in said:
+    for bad in [x for x in BANNED_WORDS if re.search(x, w, re.I)] + [n for ch, n in BANNED_CHARS.items() if ch in w] + re.findall(r"\b(?:war|things?)\b", w, re.I): failures.append(f"scripts/routes/{name}: '{bad}' in \"{w}\"")
 rt_n = "zero one two three four five six seven eight nine ten".split()[len(rt_routes)] if len(rt_routes) < 11 else str(len(rt_routes))
 if not re.search(rf"\b{rt_n} routes?\b", desc_of(rt), re.I): failures.append(f"routes.html: its description does not count its routes ({rt_n})")
 for _, rname, _ in rt_routes:   # it counts the routes and names none, so a new route changes one word
