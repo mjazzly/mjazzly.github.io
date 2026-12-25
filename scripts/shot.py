@@ -15,6 +15,8 @@ import sys, re, json, pathlib, threading, functools, http.server, socketserver
 from playwright.sync_api import sync_playwright
 
 root = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(root / "scripts"))
+from routes import addresses
 out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 CALM, NOJS = "--calm" in sys.argv, "--nojs" in sys.argv
 SUFFIX = ("-calm" if CALM else "") + ("-nojs" if NOJS else "")
@@ -53,10 +55,12 @@ if "--tour" in sys.argv:
 SIZES = ((1180, 900, "desktop"), (390, 900, "phone"), (744, 1133, "tablet-744"), (820, 1180, "tablet-820"))
 if "--size" in sys.argv:
     SIZES = tuple((int(w), int(h), f"{w}x{h}") for w, h in (x.split("x") for x in sys.argv.pop(sys.argv.index("--size") + 1).split(",")))
-pages = [a for a in sys.argv[2:] if not a.startswith("--")] or ["index.html", "systems.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html", "tayori-terminal.html"]
+pages = [a for a in sys.argv[2:] if not a.startswith("--")] or ["index.html", "systems.html", "routes.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html", "tayori-terminal.html"]
+pages = [v for a in pages for v in ([x for x, _ in addresses()] if a == "routes.html" else [a])]   # routes.html is every route on it (files routes-..., routes-banking-...)
 with sync_playwright() as p:
     b = p.chromium.launch()
     for page in pages:
+        stem = page.replace(".html", "").replace("#", "-")
         # 744 (an iPad mini upright) and 820 (an iPad upright) joined on 1 Dec 2026: every round is looked at there too
         for width, height, tag in SIZES:
             pg = b.new_page(**opts(viewport={"width": width, "height": height}))
@@ -66,10 +70,10 @@ with sync_playwright() as p:
             for y in range(0, h, 500):
                 pg.evaluate(f"window.scrollTo(0,{y})"); pg.wait_for_timeout(120)
             pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(2800)
-            pg.screenshot(path=str(out / f"{page[:-5]}-{tag}{SUFFIX}.png"), full_page=True)
+            pg.screenshot(path=str(out / f"{stem}-{tag}{SUFFIX}.png"), full_page=True)
             if not NOJS and pg.locator(".tt-ask").count():   # the page again with its card open
                 pg.locator(".tt-ask").click(); pg.wait_for_timeout(500); pg.mouse.move(1, 1)
-                pg.screenshot(path=str(out / f"{page[:-5]}-{tag}{SUFFIX}-open.png"), full_page=True)
+                pg.screenshot(path=str(out / f"{stem}-{tag}{SUFFIX}-open.png"), full_page=True)
             pg.close()
     b.close()
 print("done")

@@ -1,0 +1,799 @@
+{
+  "industry": "marketing",
+  "name": "Marketing",
+  "draft": false,
+  "note": "Route content. Each stop gives a term in plain words with its source, where an AI workflow fits, and what stays with a person.",
+  "stations": [
+    {
+      "id": 1,
+      "name": "Audience and data",
+      "lines": [
+        "Audience",
+        "and data"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Brand and message",
+      "lines": [
+        "Brand",
+        "and message"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Reaching people",
+      "lines": [
+        "Reaching",
+        "people"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Leads and customers",
+      "lines": [
+        "Leads",
+        "and customers"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Measuring results",
+      "lines": [
+        "Measuring",
+        "results"
+      ]
+    }
+  ],
+  "functions": [
+    "Brand",
+    "Content",
+    "Media",
+    "Digital",
+    "Customer marketing",
+    "Research and insight",
+    "Analytics",
+    "Legal and privacy"
+  ],
+  "stops": [
+    {
+      "n": 1,
+      "id": "market-research",
+      "station": 1,
+      "name": "Market research",
+      "label": "Market research",
+      "plain": "The work of gathering and analysing information that links customers and the public to a marketer. It is used to spot opportunities and problems, to weigh actions and to track performance.",
+      "workflow": "Sorting open survey answers into themes, counting each theme and pulling sample quotes for a person to read.",
+      "person": "How the findings are used. Under the ICC code, research results and statistics should not be presented to make a claim look stronger than it is.",
+      "basis": "ICC Advertising and Marketing Communications Code, Article 9",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Research and insight"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "American Marketing Association, Definitions of Marketing",
+          "url": "https://www.ama.org/the-definition-of-marketing-what-is-marketing/"
+        }
+      ],
+      "basisUrl": "https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "claim-substantiation"
+      ]
+    },
+    {
+      "n": 2,
+      "id": "segmentation",
+      "station": 1,
+      "name": "Segmentation",
+      "label": "Segmentation",
+      "plain": "Dividing a market into distinct groups of customers who behave alike or have similar needs. Each group can then be chosen as a target and reached with its own approach.",
+      "workflow": "Grouping customer records by shared behaviour and writing a short profile of each group.",
+      "person": "Which groups to serve, and a check on how each is drawn. Under the ICC code, marketing should respect human dignity and condone no discrimination.",
+      "basis": "ICC Advertising and Marketing Communications Code, Article 2",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Research and insight",
+        "Analytics"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Monash Business School, Marketing Dictionary, \"Marketing segmentation\"",
+          "url": "https://www.monash.edu/business/marketing/marketing-dictionary/m/marketing-segmentation"
+        }
+      ],
+      "basisUrl": "https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "interest-based-advertising"
+      ]
+    },
+    {
+      "n": 3,
+      "id": "personal-data",
+      "station": 1,
+      "name": "Personal data",
+      "label": "Personal data",
+      "plain": "Any information that relates to a person who is identified or can be identified, such as a name, an identification number, location data or an online identifier.",
+      "workflow": "Scanning a contact file for fields that identify a person and flagging each one before the file is used.",
+      "person": "Answering for the data's use. In the European Union, the organisation that decides the use must be able to show it follows the data protection principles.",
+      "basis": "EU General Data Protection Regulation, Article 5(2)",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Legal and privacy",
+        "Customer marketing"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "EU General Data Protection Regulation, Article 4(1)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+        }
+      ],
+      "basisUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "basisStatus": "confirmed",
+      "related": [
+        "direct-marketing"
+      ]
+    },
+    {
+      "n": 4,
+      "id": "consent",
+      "station": 1,
+      "name": "Consent",
+      "label": "Consent",
+      "plain": "A person's freely given, specific, informed and unambiguous agreement to a use of their data, shown by a statement or a clear action. In the European Union, silence or a pre-ticked box does not count.",
+      "workflow": "Checking each contact for a recorded consent, its date and its wording before a campaign is sent.",
+      "person": "The agreement is the customer's own. In the European Union, the organisation must be able to show it was given, and withdrawing it must be as easy as giving it.",
+      "basis": "EU General Data Protection Regulation, Article 7(1) and 7(3)",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Legal and privacy",
+        "Digital"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "EU General Data Protection Regulation, Article 4(11) and Recital 32",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+        }
+      ],
+      "basisUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "basisStatus": "confirmed",
+      "related": [
+        "cookie",
+        "opt-out"
+      ]
+    },
+    {
+      "n": 5,
+      "id": "profiling",
+      "station": 1,
+      "name": "Profiling",
+      "label": "Profiling",
+      "plain": "Automated use of personal data to evaluate a person, for example to analyse or predict their preferences, interests or behaviour.",
+      "workflow": "Scoring each customer's likely interest in an offer from past behaviour, and recording which inputs moved each score.",
+      "person": "Decisions that weigh heavily on a person. In the European Union, one made by automated means alone carries a right to human intervention and to contest it.",
+      "basis": "EU General Data Protection Regulation, Article 22(1) and 22(3)",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Analytics",
+        "Legal and privacy"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "EU General Data Protection Regulation, Article 4(4)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+        }
+      ],
+      "basisUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "basisStatus": "confirmed",
+      "related": [
+        "interest-based-advertising",
+        "lead-scoring"
+      ]
+    },
+    {
+      "n": 6,
+      "id": "brand",
+      "station": 2,
+      "name": "Brand",
+      "label": "Brand",
+      "plain": "A name, term, design, symbol or other feature that sets one seller's goods or services apart from those of other sellers.",
+      "workflow": "Checking draft copy and artwork against the written brand guidelines and listing each departure.",
+      "person": "What the brand stands for, and clearance of new names and designs. The ICC code allows no unjustified use of another firm's name, logo or trademarks.",
+      "basis": "ICC Advertising and Marketing Communications Code, Article 15",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Brand"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "American Marketing Association, Definitions of Marketing",
+          "url": "https://www.ama.org/the-definition-of-marketing-what-is-marketing/"
+        }
+      ],
+      "basisUrl": "https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf",
+      "basisStatus": "confirmed",
+      "related": []
+    },
+    {
+      "n": 7,
+      "id": "positioning",
+      "station": 2,
+      "name": "Positioning",
+      "label": "Positioning",
+      "plain": "Marketing activity meant to give a product a chosen place in its market and to have customers see it that way.",
+      "workflow": "Collecting how rival products describe themselves and laying the claims side by side.",
+      "person": "The choice of position. Where it is stated against a rival, the ICC code expects the comparison to rest on facts that can be verified and to mislead no one.",
+      "basis": "ICC Advertising and Marketing Communications Code, Article 14",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Brand"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Monash Business School, Marketing Dictionary, \"Market positioning\"",
+          "url": "https://www.monash.edu/business/marketing/marketing-dictionary/m/market-positioning"
+        }
+      ],
+      "basisUrl": "https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf",
+      "basisStatus": "confirmed",
+      "related": []
+    },
+    {
+      "n": 8,
+      "id": "content-marketing",
+      "station": 2,
+      "name": "Content marketing",
+      "label": "Content marketing",
+      "plain": "Creating and sharing valuable, relevant and consistent content to attract and win a clearly defined audience.",
+      "workflow": "Drafting articles and posts from an approved brief, in the house style, for an editor to review.",
+      "person": "The editor's review and the label. Under the ICC code, marketing must be easy to identify as such, its commercial purpose never disguised as news or a review.",
+      "basis": "ICC Advertising and Marketing Communications Code, Article 7",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Content"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "American Marketing Association, Definitions of Marketing",
+          "url": "https://www.ama.org/the-definition-of-marketing-what-is-marketing/"
+        }
+      ],
+      "basisUrl": "https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "search-engine-optimisation"
+      ]
+    },
+    {
+      "n": 9,
+      "id": "claim-substantiation",
+      "station": 2,
+      "name": "Claim substantiation",
+      "label": "Substantiation",
+      "plain": "The evidence behind a factual claim in marketing. Under the ICC code, a marketer needs a reasonable basis for the claim when it is made, resting on proof that is valid, reliable and precise enough.",
+      "workflow": "Listing every factual claim in a draft and matching each one to the document that supports it.",
+      "person": "The judgement that the evidence is good enough. A claim without it is regarded as misleading, and the proof goes promptly to a self-regulatory body that asks.",
+      "basis": "ICC Advertising and Marketing Communications Code, Article 6",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Content",
+        "Legal and privacy"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "ICC Advertising and Marketing Communications Code, Article 6",
+          "url": "https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf"
+        }
+      ],
+      "basisUrl": "https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "market-research",
+        "ai-generated-content"
+      ]
+    },
+    {
+      "n": 10,
+      "id": "influencer-marketing",
+      "station": 2,
+      "name": "Influencer marketing",
+      "label": "Influencer marketing",
+      "plain": "Working with people who sway potential buyers, such as content creators, to carry a brand's message to a wider market. Under the ICC code, that content must be identifiable at once as marketing.",
+      "workflow": "Checking each sponsored post for a clear disclosure and logging those that lack one.",
+      "person": "Answering for endorsers. In the United States, the advertiser is liable for a misleading endorsement and should guide, monitor and correct those it uses.",
+      "basis": "US Code of Federal Regulations, 16 CFR 255.1(d), Endorsement Guides",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Brand",
+        "Content"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "American Marketing Association, Definitions of Marketing",
+          "url": "https://www.ama.org/the-definition-of-marketing-what-is-marketing/"
+        },
+        {
+          "label": "ICC Advertising and Marketing Communications Code, Article 18",
+          "url": "https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf"
+        }
+      ],
+      "basisUrl": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255",
+      "basisStatus": "confirmed",
+      "related": []
+    },
+    {
+      "n": 11,
+      "id": "ai-generated-content",
+      "station": 2,
+      "name": "AI-generated content",
+      "label": "AI-generated content",
+      "plain": "Text, images, audio or video made or altered by an AI system. In the European Union, whoever uses AI to make a deepfake must disclose that the content was artificially generated or manipulated.",
+      "workflow": "Producing first drafts and image options from a brief, each marked with how it was made.",
+      "person": "Answering for the result. Under the ICC code, a marketer who uses AI or algorithms is responsible for what they produce and should exercise due oversight.",
+      "basis": "ICC Advertising and Marketing Communications Code, Article 24",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Content",
+        "Legal and privacy"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "EU Artificial Intelligence Act, Article 50(4)",
+          "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50"
+        },
+        {
+          "label": "ICC Advertising and Marketing Communications Code, Article 24",
+          "url": "https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf"
+        }
+      ],
+      "basisUrl": "https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "claim-substantiation"
+      ]
+    },
+    {
+      "n": 12,
+      "id": "search-engine-optimisation",
+      "station": 3,
+      "name": "Search engine optimisation",
+      "label": "Search optimisation",
+      "plain": "Marketing and technical work to raise a website's visibility in search engines, by making it easy to index and by aiming at the search terms where it should rank well.",
+      "workflow": "Auditing pages for missing titles, broken links and thin content, and listing fixes in order of effect.",
+      "person": "What is worth publishing. Google's spam policies cover pages made at scale mainly to move rankings, by any means, and human review can act on a site.",
+      "basis": "Google Search, spam policies, scaled content abuse",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Digital",
+        "Content"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "American Marketing Association, Definitions of Marketing",
+          "url": "https://www.ama.org/the-definition-of-marketing-what-is-marketing/"
+        }
+      ],
+      "basisUrl": "https://developers.google.com/search/docs/essentials/spam-policies",
+      "basisStatus": "confirmed",
+      "related": [
+        "content-marketing"
+      ]
+    },
+    {
+      "n": 13,
+      "id": "cookie",
+      "station": 3,
+      "name": "Cookie",
+      "label": "Cookie",
+      "plain": "A short piece of text that a website saves on a visitor's device, which lets the site recognise that visitor on later visits and count how often they return.",
+      "workflow": "Scanning a site for every cookie and tag it sets and matching each one to a stated purpose.",
+      "person": "The purpose of each one. In the United Kingdom, storing or reading information on a device needs consent outside five exceptions. Advertising is never exempt.",
+      "basis": "UK Information Commissioner's Office, guidance on storage and access technologies",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Digital",
+        "Legal and privacy"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Monash Business School, Marketing Dictionary, \"Cookies\"",
+          "url": "https://www.monash.edu/business/marketing/marketing-dictionary/c/cookies"
+        },
+        {
+          "label": "UK Information Commissioner's Office, storage and access technologies",
+          "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/"
+        }
+      ],
+      "basisUrl": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/",
+      "basisStatus": "confirmed",
+      "related": [
+        "consent"
+      ]
+    },
+    {
+      "n": 14,
+      "id": "interest-based-advertising",
+      "station": 3,
+      "name": "Interest-based advertising",
+      "label": "Interest-based ads",
+      "plain": "Advertising targeted from information collected over time about what a person does online, across unrelated sites or apps, on a device. Advertising matched only to the page on view is outside the term.",
+      "workflow": "Building audience groups from browsing signals and checking each group against a list of barred categories.",
+      "person": "The limits. Under the ICC code, people get clear notice and a choice, known children stay out unless a parent consents, and sensitive data needs prior consent.",
+      "basis": "ICC Advertising and Marketing Communications Code, Article C17",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Media",
+        "Legal and privacy"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "ICC Advertising and Marketing Communications Code, Chapter C definitions",
+          "url": "https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf"
+        }
+      ],
+      "basisUrl": "https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "segmentation",
+        "profiling"
+      ]
+    },
+    {
+      "n": 15,
+      "id": "viewability",
+      "station": 3,
+      "name": "Viewability",
+      "label": "Viewability",
+      "plain": "A measure of whether an ad had the opportunity to be seen. The standard counts a display ad once half its pixels are in view for one continuous second, and a video ad after two seconds of play.",
+      "workflow": "Comparing viewable rates across placements and flagging those that sit well below the rest.",
+      "person": "The reading of the number. A viewable ad had the opportunity to be seen, and whether anyone looked is a separate question.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Media",
+        "Analytics"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Media Rating Council, Viewable Ad Impression Measurement Guidelines",
+          "url": "https://mediaratingcouncil.org/sites/default/files/Standards/081815%20Viewable%20Ad%20Impression%20Guideline_v2.0_Final.pdf"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": [
+        "reach"
+      ]
+    },
+    {
+      "n": 16,
+      "id": "invalid-traffic",
+      "station": 3,
+      "name": "Invalid traffic",
+      "label": "Invalid traffic",
+      "plain": "Ad traffic that should stay out of the count, for example because a bot produced it. The general kind is caught by routine filters. The sophisticated kind takes advanced analysis to detect.",
+      "workflow": "Filtering known bots and data centre traffic out of campaign reports and flagging unusual patterns for review.",
+      "person": "Investigating what the filters miss. The standard says sophisticated cases take significant human intervention and asks for competent people independent of sales.",
+      "basis": "Media Rating Council, Invalid Traffic Detection and Filtration Standards, 1.1.2 and 3.1",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Media",
+        "Analytics"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Media Rating Council, Invalid Traffic Detection and Filtration Standards",
+          "url": "https://www.mediaratingcouncil.org/sites/default/files/Standards/IVT%20Addendum%20Update%20062520.pdf"
+        }
+      ],
+      "basisUrl": "https://www.mediaratingcouncil.org/sites/default/files/Standards/IVT%20Addendum%20Update%20062520.pdf",
+      "basisStatus": "confirmed",
+      "related": []
+    },
+    {
+      "n": 17,
+      "id": "direct-marketing",
+      "station": 3,
+      "name": "Direct marketing",
+      "label": "Direct marketing",
+      "plain": "Advertising or marketing material sent to particular individuals through their personal contact details, such as a postal address, a phone number or an email address.",
+      "workflow": "Removing from each send list every person who has asked for no marketing, and logging each removal.",
+      "person": "The choice to stop is the individual's. In Malaysia, a written notice at any time requires the company to stop using that person's data for direct marketing.",
+      "basis": "Malaysia's Personal Data Protection Act, section 43",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Customer marketing",
+        "Legal and privacy"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "ICC Advertising and Marketing Communications Code, Chapter C definitions",
+          "url": "https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf"
+        },
+        {
+          "label": "Malaysia's Personal Data Protection Act, section 43(5), official text in Malay",
+          "url": "https://www.pdp.gov.my/wp-content/uploads/2026/10/Akta-709-cetakan-semula-2026-BM.pdf"
+        }
+      ],
+      "basisUrl": "https://www.pdp.gov.my/wp-content/uploads/2026/10/Akta-709-cetakan-semula-2026-BM.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "personal-data"
+      ]
+    },
+    {
+      "n": 18,
+      "id": "opt-out",
+      "station": 4,
+      "name": "Opt-out",
+      "label": "Opt-out",
+      "plain": "A person's request to receive no more marketing messages. In the United States, every marketing email must explain clearly how to make that request.",
+      "workflow": "Recording each opt-out as it arrives and applying it to every list before the next send.",
+      "person": "The responsibility. In the United States, an opt-out is honoured within 10 business days, and a company keeps its legal duty when another firm sends its email.",
+      "basis": "US Federal Trade Commission, CAN-SPAM Act: A Compliance Guide for Business",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Customer marketing",
+        "Digital"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "US Federal Trade Commission, CAN-SPAM Act: A Compliance Guide for Business",
+          "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+        },
+        {
+          "label": "ICC Advertising and Marketing Communications Code, Article C6",
+          "url": "https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf"
+        }
+      ],
+      "basisUrl": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+      "basisStatus": "confirmed",
+      "related": [
+        "consent"
+      ]
+    },
+    {
+      "n": 19,
+      "id": "lead-scoring",
+      "station": 4,
+      "name": "Lead scoring",
+      "label": "Lead scoring",
+      "plain": "A way for sales and marketing teams to rank leads by how ready each one is to buy, using points or labels such as hot, warm and cold.",
+      "workflow": "Scoring each lead from its recorded actions and showing which actions raised or lowered the score.",
+      "person": "The rules behind the score, and the point at which a lead passes to sales. Both are agreed by the two teams and reviewed against what was sold.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Customer marketing",
+        "Analytics"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Monash Business School, Marketing Dictionary, \"Lead scoring\"",
+          "url": "https://www.monash.edu/business/marketing/marketing-dictionary/l/lead-scoring"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": [
+        "profiling"
+      ]
+    },
+    {
+      "n": 20,
+      "id": "customer-retention",
+      "station": 4,
+      "name": "Customer retention",
+      "label": "Customer retention",
+      "plain": "Keeping the customers a company already has, by building a good relationship with those who buy from it.",
+      "workflow": "Spotting customers whose activity has dropped and drafting a message to each for a person to review.",
+      "person": "The offer made to keep a customer, and the decision that a customer is worth keeping.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Customer marketing"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Monash Business School, Marketing Dictionary, \"Customer retention\"",
+          "url": "https://www.monash.edu/business/marketing/marketing-dictionary/c/customer-retention"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": []
+    },
+    {
+      "n": 21,
+      "id": "customer-lifetime-value",
+      "station": 4,
+      "name": "Customer lifetime value",
+      "label": "Lifetime value",
+      "plain": "The value of a customer relationship: the present value of the cash flows it is expected to bring in the future. Working it out means forecasting how customers will behave.",
+      "workflow": "Calculating the value for each customer group from purchase history and setting out the assumptions used.",
+      "person": "The assumptions: the margin, how long customers stay and the discount rate. The figure is a forecast, and how far a budget leans on it is a judgement.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Analytics",
+        "Customer marketing"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "MASB, Common Language Marketing Dictionary, \"Customer lifetime value\"",
+          "url": "https://marketing-dictionary.org/c/customer-lifetime-value/"
+        },
+        {
+          "label": "Monash Business School, Marketing Dictionary, \"Customer Lifetime Value\"",
+          "url": "https://www.monash.edu/business/marketing/marketing-dictionary/c/customer-lifetime-value"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": [
+        "ab-test"
+      ]
+    },
+    {
+      "n": 22,
+      "id": "reach",
+      "station": 5,
+      "name": "Reach",
+      "label": "Reach",
+      "plain": "The number of different people who see an ad at least once, often shown as a share of a defined audience. Each person counts once, however often they see it. Impressions equal reach times frequency.",
+      "workflow": "Combining reports from several channels into one view of reach and frequency, with any overlap between channels marked as an estimate.",
+      "person": "The balance between reaching more people and reaching the same people more often.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Media",
+        "Analytics"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "MASB, Common Language Marketing Dictionary, \"Reach\"",
+          "url": "https://marketing-dictionary.org/r/reach/"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": [
+        "viewability"
+      ]
+    },
+    {
+      "n": 23,
+      "id": "attribution",
+      "station": 5,
+      "name": "Attribution",
+      "label": "Attribution",
+      "plain": "Using analytic models to credit a sale, or another customer response, to the marketing a customer was exposed to across channels. Some models credit the last contact alone, others share the credit.",
+      "workflow": "Running the agreed model over campaign data and reporting the credit each channel receives.",
+      "person": "The choice of model, and how much weight its answer carries when a budget is set.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Analytics",
+        "Media"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "MASB, Common Language Marketing Dictionary, \"Attribution\"",
+          "url": "https://marketing-dictionary.org/a/attribution/"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": [
+        "marketing-mix-modelling"
+      ]
+    },
+    {
+      "n": 24,
+      "id": "ab-test",
+      "station": 5,
+      "name": "A/B test",
+      "label": "A/B test",
+      "plain": "A controlled experiment. Users are assigned at random to the current version or to a new one, so a difference in the measured result can be put down to the change.",
+      "workflow": "Setting up the two versions, splitting the audience at random and reporting which did better and by how much.",
+      "person": "The measure of success, agreed before the test runs, and the explanation. An experiment shows which version did better and by how much, and leaves the why open.",
+      "basis": "Kohavi and others, Controlled experiments on the web, sections 3.2.4, 3.6 and 6.3.1",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Analytics",
+        "Digital"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Kohavi, Longbotham, Sommerfield and Henne, Controlled experiments on the web",
+          "url": "https://link.springer.com/article/10.1007/s10618-008-0114-1"
+        }
+      ],
+      "basisUrl": "https://link.springer.com/article/10.1007/s10618-008-0114-1",
+      "basisStatus": "confirmed",
+      "related": [
+        "customer-lifetime-value"
+      ]
+    },
+    {
+      "n": 25,
+      "id": "marketing-mix-modelling",
+      "station": 5,
+      "name": "Marketing mix modelling",
+      "label": "Marketing mix modelling",
+      "plain": "A statistical model that explains sales over time by advertising, other marketing and outside factors such as season and weather. It is used to estimate what advertising returned and to plan budgets.",
+      "workflow": "Preparing the weekly data, fitting several versions of the model and setting out the choices behind each.",
+      "person": "The choice between models. Dozens of choices sit under any one model, and versions that fit the past equally well can disagree on where the budget should go.",
+      "basis": "Chan and Perry, Challenges and Opportunities in Media Mix Modeling, section 4.3",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Analytics",
+        "Media"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Chan and Perry, Challenges and Opportunities in Media Mix Modeling",
+          "url": "https://research.google/pubs/challenges-and-opportunities-in-media-mix-modeling/"
+        }
+      ],
+      "basisUrl": "https://research.google/pubs/challenges-and-opportunities-in-media-mix-modeling/",
+      "basisStatus": "confirmed",
+      "related": [
+        "attribution"
+      ]
+    }
+  ],
+  "relatedApproved": true
+}

@@ -1,0 +1,823 @@
+{
+  "industry": "sustainability",
+  "name": "Sustainability",
+  "draft": false,
+  "note": "Route content. Each stop gives a term in plain words with its source, where an AI workflow fits, and what stays with a person.",
+  "stations": [
+    {
+      "id": 1,
+      "name": "Risks and impacts",
+      "lines": [
+        "Risks",
+        "and impacts"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Measuring emissions",
+      "lines": [
+        "Measuring",
+        "emissions"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Targets and transition",
+      "lines": [
+        "Targets",
+        "and transition"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Sustainable finance",
+      "lines": [
+        "Sustainable",
+        "finance"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Reporting and claims",
+      "lines": [
+        "Reporting",
+        "and claims"
+      ]
+    }
+  ],
+  "functions": [
+    "Strategy",
+    "Risk",
+    "Finance and reporting",
+    "Operations",
+    "Procurement",
+    "Treasury and investment",
+    "Legal and compliance",
+    "Communications"
+  ],
+  "stops": [
+    {
+      "n": 1,
+      "id": "materiality",
+      "station": 1,
+      "name": "Materiality",
+      "label": "Materiality",
+      "plain": "Information is material if leaving it out, misstating it or obscuring it could reasonably be expected to influence the decisions of investors, lenders and other creditors.",
+      "workflow": "Gathering the evidence on each topic, such as the size and likelihood of its effects, into one file for the people who decide.",
+      "person": "The judgement itself. The standard sets no thresholds, and each company decides for its own case and looks again at every reporting date.",
+      "basis": "IFRS S1, paragraphs B19 and B28",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance and reporting",
+        "Strategy"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IFRS S1, paragraphs 17 and 18",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs1.html"
+        }
+      ],
+      "basisUrl": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs1.html",
+      "basisStatus": "confirmed",
+      "related": [
+        "sustainability-disclosure"
+      ]
+    },
+    {
+      "n": 2,
+      "id": "double-materiality",
+      "station": 1,
+      "name": "Double materiality",
+      "label": "Double materiality",
+      "plain": "Materiality seen from two sides: a company's impacts on people and the environment, and the sustainability risks and opportunities that could affect its finances. Either side can make a topic material.",
+      "workflow": "Collecting what stakeholders said in earlier engagement, sorting it by topic and setting it beside the financial data for each one.",
+      "person": "Where the line falls. In the European Union, the company applies its own thresholds and discloses its significant judgements.",
+      "basis": "European Sustainability Reporting Standards, ESRS 1, paragraphs 37 and 88",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance and reporting",
+        "Strategy"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "European Sustainability Reporting Standards, ESRS 1, paragraphs 35, 39 and 47",
+          "url": "https://knowledgehub.efrag.org/eng/interactive/simplified-esrs"
+        }
+      ],
+      "basisUrl": "https://knowledgehub.efrag.org/eng/interactive/simplified-esrs",
+      "basisStatus": "confirmed",
+      "related": [
+        "human-rights-due-diligence"
+      ]
+    },
+    {
+      "n": 3,
+      "id": "physical-and-transition-risk",
+      "station": 1,
+      "name": "Physical and transition risk",
+      "label": "Climate risk",
+      "plain": "Physical risks come from climate events such as floods and from slow shifts such as rising seas. Transition risks come from the move to a lower-carbon economy: new policy, technology and markets.",
+      "workflow": "Mapping sites and suppliers against flood, heat and water data, and listing the assets and contracts most exposed.",
+      "person": "How much risk to carry. In Malaysia, a financial institution's board holds overall responsibility and names a senior officer for climate risk.",
+      "basis": "Bank Negara Malaysia, Climate Risk Management and Scenario Analysis, paragraphs 9.1 and 9.2",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Risk",
+        "Strategy"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IFRS S2, Appendix A",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-crmsa-2022",
+      "basisStatus": "confirmed",
+      "related": [
+        "scenario-analysis"
+      ]
+    },
+    {
+      "n": 4,
+      "id": "nature-dependencies-and-impacts",
+      "station": 1,
+      "name": "Nature dependencies and impacts",
+      "label": "Nature",
+      "plain": "Dependencies are the parts of nature a company relies on to function. Impacts are the changes it causes in the state of nature, for better or worse. Both differ from one location to the next.",
+      "workflow": "Matching each site and supplier location to maps of sensitive areas, and listing where the company meets nature most closely.",
+      "person": "Engagement on the ground. The TNFD asks how a company engages Indigenous Peoples, local communities and affected stakeholders.",
+      "basis": "Recommendations of the TNFD, recommended disclosure Governance C",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Risk",
+        "Operations"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "TNFD Glossary",
+          "url": "https://tnfd.global/wp-content/uploads/2023/09/TNFD-Glossary-of-terms-V3.0-January-2025.pdf?v=1738146236"
+        },
+        {
+          "label": "Recommendations of the TNFD, general requirement on location",
+          "url": "https://tnfd.global/wp-content/uploads/2026/10/Recommendations-of-the-TNFD_October-2026_DIGITAL.pdf?v=1792053017"
+        }
+      ],
+      "basisUrl": "https://tnfd.global/wp-content/uploads/2026/10/Recommendations-of-the-TNFD_October-2026_DIGITAL.pdf?v=1792053017",
+      "basisStatus": "confirmed",
+      "related": []
+    },
+    {
+      "n": 5,
+      "id": "human-rights-due-diligence",
+      "station": 1,
+      "name": "Human rights due diligence",
+      "label": "Human rights",
+      "plain": "An ongoing process to identify, prevent, mitigate and account for a company's adverse impacts on human rights: assess the impacts, act on the findings, track the response and communicate it.",
+      "workflow": "Screening supplier records, audit reports and grievance logs for warning signs, and bringing each flag to a reviewer with its evidence.",
+      "person": "Hearing from the people affected. The principles call for meaningful consultation with them, directly where possible.",
+      "basis": "UN Guiding Principles on Business and Human Rights, principle 18",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Procurement",
+        "Legal and compliance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "UN Guiding Principles on Business and Human Rights, principle 17",
+          "url": "https://malaysia.un.org/en/download/174895/285275"
+        }
+      ],
+      "basisUrl": "https://malaysia.un.org/en/download/174895/285275",
+      "basisStatus": "confirmed",
+      "related": [
+        "double-materiality",
+        "just-transition"
+      ]
+    },
+    {
+      "n": 6,
+      "id": "carbon-dioxide-equivalent",
+      "station": 2,
+      "name": "Carbon dioxide equivalent",
+      "label": "CO2 equivalent",
+      "plain": "One unit for all greenhouse gases. Each gas is converted by its global warming potential, the warming it causes over 100 years relative to carbon dioxide, so that totals can be added and compared.",
+      "workflow": "Converting each gas in the inventory to the common unit with the current values, and flagging entries that used an older set.",
+      "person": "Explaining a restated total. When the conversion values are updated, a figure can move with no change in activity.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance and reporting",
+        "Operations"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IFRS S2, Appendix A and paragraph B21",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html"
+        },
+        {
+          "label": "IPCC, Sixth Assessment Report glossary, \"CO2-equivalent emission\"",
+          "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": [
+        "emission-factor"
+      ]
+    },
+    {
+      "n": 7,
+      "id": "scope-1-and-2",
+      "station": 2,
+      "name": "Scope 1 and Scope 2 emissions",
+      "label": "Scope 1 and 2",
+      "plain": "Scope 1 is direct emissions from sources a company owns or controls. Scope 2 is indirect emissions from the electricity, steam, heating or cooling it buys and uses.",
+      "workflow": "Reading fuel and utility bills, entering the activity data for each site and flagging months that are missing or out of pattern.",
+      "person": "Drawing the boundary. The company chooses whether it counts by equity share or by control, and discloses why.",
+      "basis": "GHG Protocol Corporate Standard, chapter 3, and IFRS S2, paragraph B27",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Operations",
+        "Finance and reporting"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IFRS S2, Appendix A",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html"
+        },
+        {
+          "label": "GHG Protocol Corporate Standard, chapter 4",
+          "url": "https://ghgprotocol.org/sites/default/files/standards/ghg-protocol-revised.pdf"
+        }
+      ],
+      "basisUrl": "https://ghgprotocol.org/sites/default/files/standards/ghg-protocol-revised.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "base-year",
+        "assurance"
+      ]
+    },
+    {
+      "n": 8,
+      "id": "scope-3",
+      "station": 2,
+      "name": "Scope 3 emissions",
+      "label": "Scope 3",
+      "plain": "Indirect emissions across a company's value chain, upstream and downstream, in 15 categories that run from purchased goods and business travel to the use of sold products and investments.",
+      "workflow": "Collecting emissions data from suppliers, matching spend lines to emission factors where none is reported and marking which figures are estimates.",
+      "person": "Which data to trust. Choosing between measured, supplier and estimated inputs takes management's judgement about the trade-offs.",
+      "basis": "IFRS S2, paragraph B42",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Procurement",
+        "Finance and reporting"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IFRS S2, Appendix A",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html"
+        }
+      ],
+      "basisUrl": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html",
+      "basisStatus": "confirmed",
+      "related": [
+        "financed-emissions"
+      ]
+    },
+    {
+      "n": 9,
+      "id": "emission-factor",
+      "station": 2,
+      "name": "Emission factor",
+      "label": "Emission factor",
+      "plain": "A factor that converts a unit of activity, such as a litre of fuel burned, into an estimate of emissions. Emissions equal the activity data multiplied by the factor.",
+      "workflow": "Matching each activity line to a factor from a published database, and recording the source and version of every factor used.",
+      "person": "The choice of factor. A company uses the factors that best represent its activity and discloses which ones it used.",
+      "basis": "IFRS S2, paragraphs B22 and B29",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Operations",
+        "Finance and reporting"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "GHG Protocol Corporate Standard, glossary and chapter 6",
+          "url": "https://ghgprotocol.org/sites/default/files/standards/ghg-protocol-revised.pdf"
+        },
+        {
+          "label": "IPCC, Sixth Assessment Report glossary, \"Emission factor\"",
+          "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+        }
+      ],
+      "basisUrl": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html",
+      "basisStatus": "confirmed",
+      "related": [
+        "carbon-dioxide-equivalent"
+      ]
+    },
+    {
+      "n": 10,
+      "id": "base-year",
+      "station": 2,
+      "name": "Base year",
+      "label": "Base year",
+      "plain": "The reference year, or average of several years, against which a company tracks its emissions over time. It is recalculated after structural changes such as a merger or a divestment.",
+      "workflow": "Recalculating the base year when the company's structure changes, and showing the old and new figures side by side.",
+      "person": "The policy behind it. The company sets and discloses the threshold that triggers a recalculation, and a verifier checks it was followed.",
+      "basis": "GHG Protocol Corporate Standard, chapter 5",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance and reporting"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "GHG Protocol Corporate Standard, chapter 5 and glossary",
+          "url": "https://ghgprotocol.org/sites/default/files/standards/ghg-protocol-revised.pdf"
+        }
+      ],
+      "basisUrl": "https://ghgprotocol.org/sites/default/files/standards/ghg-protocol-revised.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "scope-1-and-2"
+      ]
+    },
+    {
+      "n": 11,
+      "id": "net-zero",
+      "station": 3,
+      "name": "Net zero",
+      "label": "Net zero",
+      "plain": "A state where emissions caused by people are balanced by removals over a set period. For a company, the SBTi standard means cutting Scope 1, 2 and 3 to a residual level and neutralising what remains.",
+      "workflow": "Tracking yearly emissions against the target path and showing early where the company is drifting from it.",
+      "person": "The commitment. Under the SBTi standard, the highest level of governance approves the targets and oversees how they are carried out.",
+      "basis": "SBTi Corporate Net-Zero Standard, criterion CNZS-C1",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Strategy"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IPCC, Sixth Assessment Report glossary, \"Net-zero GHG emissions\"",
+          "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+        },
+        {
+          "label": "SBTi Glossary, \"Net-zero target\"",
+          "url": "https://files.sciencebasedtargets.org/production/files/SBTi-Glossary.pdf"
+        }
+      ],
+      "basisUrl": "https://standards.sciencebasedtargets.org/chapter/1-net-zero-governance",
+      "basisStatus": "confirmed",
+      "related": [
+        "carbon-credit"
+      ]
+    },
+    {
+      "n": 12,
+      "id": "science-based-target",
+      "station": 3,
+      "name": "Science-based target",
+      "label": "Science-based target",
+      "plain": "A company's goal for cutting greenhouse gas emissions, set in line with what climate science says is needed to limit warming to 1.5°C. It shows how far and how fast emissions have to fall.",
+      "workflow": "Assembling the submission: the inventory, the boundary and the target calculation, checked against each criterion before it goes for validation.",
+      "person": "Standing behind the numbers. A validation body checks the target against the standard, and the company answers for the accuracy of its own data.",
+      "basis": "SBTi Corporate Net-Zero Standard, section B.4",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Strategy"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "SBTi Glossary, \"Science-based targets\"",
+          "url": "https://files.sciencebasedtargets.org/production/files/SBTi-Glossary.pdf"
+        }
+      ],
+      "basisUrl": "https://standards.sciencebasedtargets.org/chapter/b-standard-and-system-overview",
+      "basisStatus": "confirmed",
+      "related": [
+        "sustainability-linked-loan"
+      ]
+    },
+    {
+      "n": 13,
+      "id": "transition-plan",
+      "station": 3,
+      "name": "Transition plan",
+      "label": "Transition plan",
+      "plain": "The part of a company's strategy that sets out its targets, actions and resources for the move to a lower-carbon economy, including how it will cut its greenhouse gas emissions.",
+      "workflow": "Keeping the plan's actions, owners and dates in one tracker, and reporting progress against each milestone.",
+      "person": "The assumptions under the plan. A company discloses its key assumptions and dependencies, and delivery stays with the company.",
+      "basis": "IFRS S2, paragraph 14, and SBTi Corporate Net-Zero Standard, criterion CNZS-C2",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Strategy",
+        "Operations"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IFRS S2, Appendix A",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html"
+        }
+      ],
+      "basisUrl": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html",
+      "basisStatus": "confirmed",
+      "related": [
+        "just-transition"
+      ]
+    },
+    {
+      "n": 14,
+      "id": "scenario-analysis",
+      "station": 3,
+      "name": "Scenario analysis",
+      "label": "Scenario analysis",
+      "plain": "A process for identifying and assessing a range of possible outcomes of future events under uncertainty. Companies use it to test how resilient their strategy is to climate change.",
+      "workflow": "Running the chosen scenarios through the company's figures, and setting out which assumptions drive each result.",
+      "person": "The choice of scenarios. A company needs a reasonable and supportable basis for the ones it picks.",
+      "basis": "IFRS S2, paragraph B12",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Risk",
+        "Strategy"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IFRS S1, Appendix A",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs1.html"
+        },
+        {
+          "label": "IFRS S2, paragraph 22",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html"
+        }
+      ],
+      "basisUrl": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html",
+      "basisStatus": "confirmed",
+      "related": [
+        "physical-and-transition-risk"
+      ]
+    },
+    {
+      "n": 15,
+      "id": "carbon-credit",
+      "station": 3,
+      "name": "Carbon credit",
+      "label": "Carbon credit",
+      "plain": "A unit issued by a crediting programme for a reduction or removal of greenhouse gases, tracked and retired through a registry. A company may buy credits to counterbalance emissions it still has.",
+      "workflow": "Keeping the register of credits bought and retired, and checking each one against the programme's public registry.",
+      "person": "Judging quality. Independent parties validate and verify each project, and a company states how far its target relies on credits.",
+      "basis": "ICVCM Core Carbon Principles, principle 4, and IFRS S2, paragraph 36",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Strategy",
+        "Procurement"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IFRS S2, Appendix A",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html"
+        },
+        {
+          "label": "IPCC, Sixth Assessment Report glossary, \"Offset\"",
+          "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+        }
+      ],
+      "basisUrl": "https://icvcm.org/wp-content/uploads/2024/02/CCP-Section-2-V2-FINAL-6Feb24.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "net-zero",
+        "green-claim"
+      ]
+    },
+    {
+      "n": 16,
+      "id": "just-transition",
+      "station": 3,
+      "name": "Just transition",
+      "label": "Just transition",
+      "plain": "Principles and practices meant to ensure that no people, workers, places or sectors are left behind in the move to a low-carbon economy.",
+      "workflow": "Mapping which sites, jobs and suppliers a transition plan affects, and tracking the commitments made to each group.",
+      "person": "The pace and the terms. In Malaysia, a financial institution's board holds overall responsibility for promoting a just and orderly transition.",
+      "basis": "Bank Negara Malaysia, Climate Risk Management and Scenario Analysis, paragraph 9.1",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Strategy",
+        "Operations"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IPCC, Sixth Assessment Report glossary, \"Just transitions\"",
+          "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-crmsa-2022",
+      "basisStatus": "confirmed",
+      "related": [
+        "human-rights-due-diligence",
+        "transition-plan"
+      ]
+    },
+    {
+      "n": 17,
+      "id": "taxonomy",
+      "station": 4,
+      "name": "Taxonomy",
+      "label": "Taxonomy",
+      "plain": "A system for classifying economic activities by their environmental effect. In the European Union, an activity must contribute substantially to one objective and do no significant harm to the others.",
+      "workflow": "Sorting each loan or investment into a class from the evidence on file, and listing the documents still missing.",
+      "person": "Weighing the evidence. In Malaysia, a financial institution judges whether a certification is credible. A certificate alone leaves the question of harm open.",
+      "basis": "Bank Negara Malaysia, Climate Change and Principle-based Taxonomy, paragraphs 7.14 and 8.2",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Treasury and investment",
+        "Risk"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "EU Taxonomy Regulation, Article 3",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32020R0852"
+        },
+        {
+          "label": "Bank Negara Malaysia, Climate Change and Principle-based Taxonomy",
+          "url": "https://www.bnm.gov.my/news/climate-change-and-principle-based-taxonomy/"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/news/climate-change-and-principle-based-taxonomy/",
+      "basisStatus": "confirmed",
+      "related": [
+        "greenwashing"
+      ]
+    },
+    {
+      "n": 18,
+      "id": "green-bond",
+      "station": 4,
+      "name": "Green bond",
+      "label": "Green bond",
+      "plain": "A bond whose proceeds, or an equal amount, go only to eligible green projects. The principles set four components: use of proceeds, project evaluation and selection, management of proceeds and reporting.",
+      "workflow": "Tracking the proceeds against the list of eligible projects, and drafting the yearly allocation report.",
+      "person": "Which projects count. The issuer explains how it selects them, and the principles recommend an external review before and after issue.",
+      "basis": "ICMA, Green Bond Principles, key recommendations",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Treasury and investment"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "ICMA, Green Bond Principles",
+          "url": "https://www.icmagroup.org/assets/documents/Sustainable-finance/2025-updates/Green-Bond-Principles-GBP-June-2025.pdf"
+        }
+      ],
+      "basisUrl": "https://www.icmagroup.org/assets/documents/Sustainable-finance/2025-updates/Green-Bond-Principles-GBP-June-2025.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "assurance"
+      ]
+    },
+    {
+      "n": 19,
+      "id": "sustainability-linked-loan",
+      "station": 4,
+      "name": "Sustainability-linked loan",
+      "label": "Linked loan",
+      "plain": "A loan whose terms, often the margin, can change depending on whether the borrower meets ambitious sustainability targets agreed in advance. The use of the loan plays no part in the definition.",
+      "workflow": "Collecting the figures behind each target every year, and preparing the file for the external verifier and the lenders.",
+      "person": "Confirming the result. The borrower obtains independent, external verification of its performance against each target, and the lenders evaluate it.",
+      "basis": "Sustainability-Linked Loan Principles, Verification",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Treasury and investment",
+        "Finance and reporting"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "LMA, APLMA and LSTA, Sustainability-Linked Loan Principles",
+          "url": "https://lma.eu.com/application/files/6317/4298/0865/Sustainability-Linked_Loan_Principles_-_26_March_2025.pdf"
+        }
+      ],
+      "basisUrl": "https://lma.eu.com/application/files/6317/4298/0865/Sustainability-Linked_Loan_Principles_-_26_March_2025.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "science-based-target"
+      ]
+    },
+    {
+      "n": 20,
+      "id": "financed-emissions",
+      "station": 4,
+      "name": "Financed emissions",
+      "label": "Financed emissions",
+      "plain": "The share of a borrower's or investee's emissions attributed to the loans and investments a financial institution has made in it. It counts within Scope 3, under the category for investments.",
+      "workflow": "Joining the loan book to each borrower's reported emissions, estimating where none is reported and scoring the quality of every figure.",
+      "person": "The limits of the figure. Where data is thin, estimates stand in, and the institution discloses its method and what it left out.",
+      "basis": "IFRS S2, paragraphs B61 to B63, and PCAF, Financed Emissions Standard, section 4",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Treasury and investment",
+        "Risk"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IFRS S2, Appendix A",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html"
+        },
+        {
+          "label": "PCAF, Financed Emissions Standard, section 4.2",
+          "url": "https://carbonaccountingfinancials.com/files/standard-launch-2025/PCAF-PartA-2025-V3-December.pdf"
+        }
+      ],
+      "basisUrl": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html",
+      "basisStatus": "confirmed",
+      "related": [
+        "scope-3"
+      ]
+    },
+    {
+      "n": 21,
+      "id": "esg-rating",
+      "station": 4,
+      "name": "ESG rating",
+      "label": "ESG rating",
+      "plain": "An opinion or score on a company's exposure to, or impact on, environmental, social and governance factors, built on a set methodology. Ratings of one company can differ widely between providers.",
+      "workflow": "Gathering a company's public disclosures into the rating model, and flagging data points that changed since the last review.",
+      "person": "Catching errors. In the European Union, a rated company is told two working days before a first rating so it can flag factual mistakes.",
+      "basis": "EU Regulation on ESG rating activities, Article 15",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Treasury and investment",
+        "Communications"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "EU Regulation on ESG rating activities, Article 3",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R3005"
+        },
+        {
+          "label": "IOSCO, ESG Ratings and Data Products Providers",
+          "url": "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD690.pdf"
+        }
+      ],
+      "basisUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R3005",
+      "basisStatus": "confirmed",
+      "related": []
+    },
+    {
+      "n": 22,
+      "id": "sustainability-disclosure",
+      "station": 5,
+      "name": "Sustainability disclosure",
+      "label": "Disclosure",
+      "plain": "Reporting on the sustainability risks and opportunities that could affect a company's prospects, under four headings: governance, strategy, risk management, metrics and targets.",
+      "workflow": "Tracing each reported figure back to its source data, and checking the draft against every requirement of the standard.",
+      "person": "The statement of compliance. A company makes it explicitly and without reservation, only when every requirement is met.",
+      "basis": "IFRS S1, paragraph 72",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance and reporting",
+        "Legal and compliance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IFRS S1, Appendix A",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs1.html"
+        }
+      ],
+      "basisUrl": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs1.html",
+      "basisStatus": "confirmed",
+      "related": [
+        "materiality"
+      ]
+    },
+    {
+      "n": 23,
+      "id": "assurance",
+      "station": 5,
+      "name": "Assurance",
+      "label": "Assurance",
+      "plain": "An independent practitioner gathers evidence and gives a conclusion that raises confidence in sustainability information. Reasonable assurance is the higher level. Limited assurance is the lower one.",
+      "workflow": "Preparing the evidence file: each figure with its source, calculation and control, ready for the practitioner to test.",
+      "person": "The conclusion. The engagement leader takes overall responsibility for quality, and professional judgement runs through the engagement.",
+      "basis": "IAASB, ISSA 5000, paragraphs 31 and 40",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance and reporting"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IAASB, ISSA 5000, paragraph 18",
+          "url": "https://mia.org.my/storage/2025/07/4.-ISSA-5000-General-Requirements-for-Sustainability-Assurance-Engagements.pdf"
+        }
+      ],
+      "basisUrl": "https://mia.org.my/storage/2025/07/4.-ISSA-5000-General-Requirements-for-Sustainability-Assurance-Engagements.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "green-bond",
+        "scope-1-and-2"
+      ]
+    },
+    {
+      "n": 24,
+      "id": "green-claim",
+      "station": 5,
+      "name": "Green claim",
+      "label": "Green claim",
+      "plain": "A message in a commercial communication that says or implies a product, brand or trader has a positive or zero effect on the environment, or is less damaging than others.",
+      "workflow": "Listing every environmental claim in a draft, and matching each one to the evidence that supports it.",
+      "person": "The proof. In the European Union, a claim about future performance needs public commitments, a realistic plan and regular checks by an independent expert.",
+      "basis": "EU Directive on empowering consumers for the green transition, Article 1(2)",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Communications",
+        "Legal and compliance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "EU Directive on empowering consumers for the green transition, Article 1(1)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024L0825"
+        }
+      ],
+      "basisUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024L0825",
+      "basisStatus": "confirmed",
+      "related": [
+        "carbon-credit"
+      ]
+    },
+    {
+      "n": 25,
+      "id": "greenwashing",
+      "station": 5,
+      "name": "Greenwashing",
+      "label": "Greenwashing",
+      "plain": "Sustainability statements, actions or communications that do not clearly and fairly reflect the real sustainability profile of a company, product or service. It can happen with or without intent.",
+      "workflow": "Scanning reports and web pages for sustainability wording, and flagging statements with no figure or source behind them.",
+      "person": "The call on each flag. European supervisors note that screening tools cannot replace professional judgement, and each flag still needs a follow-up.",
+      "basis": "ESMA, Final Report on Greenwashing, paragraphs 62 and 64",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Communications",
+        "Legal and compliance",
+        "Risk"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "ESMA, Final Report on Greenwashing",
+          "url": "https://www.esma.europa.eu/sites/default/files/2024-06/ESMA36-287652198-2699_Final_Report_on_Greenwashing.pdf"
+        }
+      ],
+      "basisUrl": "https://www.esma.europa.eu/sites/default/files/2024-06/ESMA36-287652198-2699_Final_Report_on_Greenwashing.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "taxonomy"
+      ]
+    }
+  ],
+  "relatedApproved": true
+}

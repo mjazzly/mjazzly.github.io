@@ -17,12 +17,13 @@ Run from the repo root:  python3 scripts/nav.py
 import pathlib, re, math
 
 GROUPS = [
-    ("craft", "Craft", "wrench", "What I have made, and the test record behind each piece", [
+    ("craft", "Craft", "wrench", "What I have made, and the record behind each piece", [
         ("aiwork.html",    "AI Work",    "cpu",    "Ten AI systems, each with its test record"),
         ("dashboards.html", "Dashboards", "chart", "Two dashboards, two decisions, every number checked"),
         ("casefiles.html", "Case Files", "folder", "Four cases from delivery work, told end to end"),
         ("built.html",     "Built",      "puzzle", "Everything built with Claude, from prompt to app"),
         ("systems.html",   "Systems",    "layers", "The systems behind the work, and my stack"),
+        ("routes.html",    "Routes",     "route",  "Industry terms, one stop at a time"),
     ]),
     ("compass", "Compass", "compass", "How I think, decide and work", [
         ("operator.html", "Operator", "user",   "How I work, read through three assessments"),
@@ -51,10 +52,10 @@ HERE = {
     "output-06.html": "aiwork.html",
 }
 
-PAGES = ["index.html", "systems.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html", "tayori-terminal.html"]
+PAGES = ["index.html", "systems.html", "routes.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html", "tayori-terminal.html"]
 
 # the seam's route through the site (the night brief): each page's ending links the next, and Chapters returns home
-READING_ORDER = ["index.html", "aiwork.html", "dashboards.html", "casefiles.html", "built.html", "systems.html", "frames.html",
+READING_ORDER = ["index.html", "aiwork.html", "dashboards.html", "casefiles.html", "built.html", "systems.html", "routes.html", "frames.html",
                  "clarity.html", "deconstruct.html", "models.html", "operator.html", "knowledge.html", "chapters.html"]
 HOME_LINE = "Where the four threads start"
 

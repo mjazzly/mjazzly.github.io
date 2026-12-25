@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Pre-publish checks for mjazzly.github.io. Exit 1 on any failure.
 Run from the repo root: python3 scripts/check.py
+       python3 scripts/check.py --draft   (Routes: stops held back are counted instead of failing)
 """
 import re, sys, json, pathlib, html.parser, subprocess
 
-PAGES = ["index.html", "systems.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html", "tayori-terminal.html"]
-BANNED_WORDS = ["marketing", "enablement", "agentic", "FDE", "real users", "What it is, in brief"]   # never on the site, in any case (the last: the home block's old quiet link, replaced by "Take a quick look first", 11 Dec 2026)
+PAGES = ["index.html", "systems.html", "routes.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html", "tayori-terminal.html"]
+BANNED_WORDS = ["marketing", "enablement", "agentic", "FDE", "real users", "What it is, in brief"]   # never on the site, in any case (the last: the home block's old quiet link, replaced by "Take a quick look first")
 BANNED_CHARS = {"\u2014": "em dash", "\u2013": "en dash"}
 failures = []
 
@@ -18,6 +19,23 @@ class Balance(html.parser.HTMLParser):
     def handle_endtag(self, t):
         if self.stack and self.stack[-1] == t: self.stack.pop()
         else: self.bad.append((t, self.getpos()))
+
+def spare_route_words(src):
+    """routes.html without the one use of a banned word it may make: "marketing" in a string that comes
+    from scripts/routes/marketing.json, inside that route's own section, and in its title, which is its name. Each must match
+    the data whole, so a word typed into the page, the head, the description or another route still fails. The route's
+    switch button is written by routes.js from the same name."""
+    f = pathlib.Path("scripts/routes/marketing.json")
+    if not f.is_file(): return src
+    d = json.loads(f.read_text(encoding="utf-8")); own = {d["name"] + ", "}
+    def gather(x):
+        if isinstance(x, str): own.add(x)
+        for y in x.values() if isinstance(x, dict) else x if isinstance(x, list) else []: gather(y)
+    gather({k: v for k, v in d.items() if k != "note"})
+    own |= {"#" + s["id"] for s in d["stops"]}   # a related stop's link is the stop's own id with a "#" before it
+    def one(m): return " " if all(t in own for t in html.unescape(m.group(0)).split("|")) else m.group(0)
+    return re.sub(r'<section class="rt-route" id="%s".*?(?=<section class="rt-route"|<!--/ROUTES-->)' % d["industry"],
+                  lambda s: re.sub(r'(?<=>)[^<]+(?=<)|(?<==")[^"]*(?=")', one, s.group(0)), src, flags=re.S)
 
 def visible_text(src):
     # strip comments (markers and comments are allowed to contain anything)
@@ -33,8 +51,9 @@ for page in PAGES:
         n = vis.count(ch)
         if n: failures.append(f"{page}: {n} {name}(s) in visible content")
     for w in BANNED_WORDS:
-        for m in re.finditer(w, vis, flags=re.I):
-            line = vis[:m.start()].count("\n") + 1
+        text = visible_text(spare_route_words(src)) if page == "routes.html" and w == "marketing" else vis
+        for m in re.finditer(w, text, flags=re.I):
+            line = text[:m.start()].count("\n") + 1
             failures.append(f"{page}: banned word '{w}' at line ~{line}")
     b = Balance(); b.feed(vis)
     if b.stack: failures.append(f"{page}: unclosed tags {b.stack}")
@@ -45,7 +64,7 @@ for page in PAGES:
         failures.append(f"{page}: shelves are {shelves}, run scripts/nav.py")
     navm = re.search(r'<nav class="top.*?</nav>', src, re.S)
     order = re.findall(r'class="go" href="([^"]+)"', navm.group(0)) if navm else []
-    want = ["aiwork.html", "dashboards.html", "casefiles.html", "built.html", "systems.html", "operator.html", "models.html", "clarity.html", "frames.html", "deconstruct.html", "knowledge.html", "chapters.html"]
+    want = ["aiwork.html", "dashboards.html", "casefiles.html", "built.html", "systems.html", "routes.html", "operator.html", "models.html", "clarity.html", "frames.html", "deconstruct.html", "knowledge.html", "chapters.html"]
     if order != want:
         failures.append(f"{page}: nav pages are {order}, run scripts/nav.py")
 
@@ -240,7 +259,7 @@ else:
         for m in re.finditer(w, dbsrc, flags=re.I):
             failures.append(f"dashboards.js: banned word '{w}' at line ~{dbsrc[:m.start()].count(chr(10)) + 1}")
 
-# The night (30 Nov 2026): a page that links night.css keeps the shared system's shape. night.css comes before any
+# The night: a page that links night.css keeps the shared system's shape. night.css comes before any
 # page stylesheet; a page with an arrival band names its own seam (data-seam is the file's own name, so no page
 # draws another's), loads night.js and carries the canvas and the seam; its knots land on a thread of the home page;
 # its ending points at the next page in the reading order (scripts/nav.py); no inline styles outside drawings; and
@@ -253,7 +272,7 @@ notes = []
 def words_of(src):
     src = re.sub(r"<!--.*?-->|<script.*?</script>|<style.*?</style>|<svg.*?</svg>|<template.*?</template>", " ", src, flags=re.S)
     return re.sub(r"<[^>]+>", " ", src)
-PLACE_PAGES = navmod.PLACE_PAGES   # places of their own beside the shelves (11 Dec 2026): checked on their own terms below
+PLACE_PAGES = navmod.PLACE_PAGES   # places of their own beside the shelves: checked on their own terms below
 for page in PAGES:
     src = pathlib.Path(page).read_text(encoding="utf-8") if pathlib.Path(page).exists() else ""
     links = re.findall(r'<link rel="stylesheet" href="([\w.-]+\.css)', src)
@@ -287,15 +306,15 @@ for page in PAGES:
             failures.append(f"{page}: '{m.group(0)}' in the page's words")
     for m in re.finditer(r"[^.]{0,50}, not [^.]{0,40}", re.sub(r"(\d+ of \d+), not met", r"\1 not met", vis)):   # a verdict in a table ("7 of 8, not met") is no contrast
         notes.append(f"{page}: \"{' '.join(m.group(0).split())}\"")
-# The skies (1 Dec 2026): a night page's data-sky is its shelf's (Craft craft, Compass compass, Bookshelf bookshelf),
+# The skies: a night page's data-sky is its shelf's (Craft craft, Compass compass, Bookshelf bookshelf),
 # so no page is left in a trial sky; home carries none, and the pages that hang from AI Work count as Craft. Its knots
-# are its row of the approved threads table, in order.
+# are its row of the threads table, in order.
 SHELF_OF = {f: key for key, _, _, _, items in navmod.GROUPS for f, *_ in items}
 KNOTS = {"aiwork.html": ["sys", "chaos", "pilot"], "dashboards.html": ["sys", "chaos"], "casefiles.html": ["sys", "hood"],
-         "built.html": ["hood", "pilot"], "systems.html": ["sys", "chaos"], "frames.html": ["pilot", "sys"],
+         "built.html": ["hood", "pilot"], "systems.html": ["sys", "chaos"], "routes.html": ["pilot", "sys"], "frames.html": ["pilot", "sys"],
          "clarity.html": ["hood", "pilot"], "deconstruct.html": ["hood", "chaos"], "models.html": ["chaos", "sys"],
          "operator.html": ["hood", "sys"], "knowledge.html": ["hood", "sys"], "chapters.html": ["chaos", "pilot"],
-         # the pages that hang from AI Work (approved 1 Dec 2026): an output page is the look under the hood of one run
+         # the pages that hang from AI Work: an output page is the look under the hood of one run
          "output-01.html": ["hood", "pilot"], "output-01-board.html": ["hood", "pilot"], "output-02.html": ["hood", "sys"],
          "output-03.html": ["hood", "sys"], "output-04.html": ["hood", "sys"], "output-06.html": ["hood", "pilot"],
          "scorecard.html": ["sys", "chaos"]}
@@ -313,9 +332,9 @@ for page in PAGES:
     if page in KNOTS and knots:
         got = re.findall(r'index\.html#thread-(\w+)', knots.group(0))
         if got != KNOTS[page]:
-            failures.append(f"{page}: its knots are {', '.join(got)}; the approved table gives {', '.join(KNOTS[page])}")
+            failures.append(f"{page}: its knots are {', '.join(got)}; the threads table gives {', '.join(KNOTS[page])}")
 
-# AI Work's counts (1 Dec 2026): the number words in the arrival's title and line, "N entries, at a glance" and the
+# AI Work's counts: the number words in the arrival's title and line, "N entries, at a glance" and the
 # nav line must agree with the entries on the page and with each group's; each group's row in the index holds a
 # tile for every entry in that group. Hidden entries (<template data-hidden>) are left out.
 NUMS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
@@ -344,7 +363,7 @@ tiles = [r.count('class="tile entry"') for r in rows]
 if tiles != per_group:
     failures.append(f"aiwork.html: the index's groups hold {tiles} tiles; the groups hold {per_group} entries")
 
-# Round 2 (1 Dec 2026): the counts on Dashboards, Case Files and Built, read from the pages themselves, so a title,
+# Round 2: the counts on Dashboards, Case Files and Built, read from the pages themselves, so a title,
 # a line or a number never drifts from what the page holds.
 def first_num(text):
     n = nums_in(text)
@@ -436,7 +455,7 @@ across = re.search(r"Across ([a-z]+) tool servers", bt)
 if not across or NUMS.index(across.group(1)) != len(servers):
     failures.append(f"built.html: \"Across N tool servers\" should count {NUMS[len(servers)]}")
 
-# Round 3 (1 Dec 2026): the counts stated on Frames, Clarity and Deconstruct agree with what each page and its
+# Round 3: the counts stated on Frames, Clarity and Deconstruct agree with what each page and its
 # script hold, so a new frame, game, piece, step, case or row can't leave a number behind.
 def meta_desc(src): m = re.search(r'<meta name="description" content="([^"]*)"', src); return m.group(1) if m else ""
 def band_title(src): m = re.search(r'<header class="arrival".*?<h1>(.*?)</h1>', src, re.S); return m.group(1) if m else ""
@@ -548,7 +567,7 @@ for pid, n in dcards:
                 v = word_num(m2.group(1))
                 if v is not None and v != rows: failures.append(f"{pid}: \"{m2.group(0)}\" but the piece holds {rows} rows")
 
-# the horizon between skies and the slow dissolve (1 Dec 2026): a shelf's last page in the reading order carries the
+# the horizon between skies and the slow dissolve: a shelf's last page in the reading order carries the
 # next sky on its ending and no other page does; every night page loads sky.js in its head
 for page in PAGES:
     src = pathlib.Path(page).read_text(encoding="utf-8") if pathlib.Path(page).exists() else ""
@@ -586,7 +605,7 @@ for img in re.findall(r"<img [^>]*>", tblock) or ["<img>"]:
     f = (re.search(r'src="([^"]+)"', img) or [None, ""])[1]
     if not pathlib.Path(f).is_file() or not all(re.search(r"\s" + a + r'="[^"]+"', img) for a in ("width", "height", "alt")) or 'loading="lazy"' not in img or 'decoding="async"' not in img:
         failures.append(f"index.html: the terminal block's still {f or '(none)'} should be on disk, with its width, height and alt, lazy and decoded async")
-for f in ["night.css", "night.js", "home.js", "sky.js", "clarity.js", "frames.js", "operator.js", "tayori.js"]:
+for f in ["night.css", "night.js", "home.js", "sky.js", "clarity.js", "frames.js", "operator.js", "tayori.js", "routes.js"]:
     t = pathlib.Path(f).read_text(encoding="utf-8") if pathlib.Path(f).exists() else ""
     if not t: failures.append(f"{f}: missing"); continue
     for ch, name in BANNED_CHARS.items():
@@ -596,7 +615,7 @@ for f in ["night.css", "night.js", "home.js", "sky.js", "clarity.js", "frames.js
         for w in BANNED_WORDS + [r"\bwar\b", r"\bthings?\b"]:
             if re.search(w, strings, flags=re.I): failures.append(f"{f}: banned word '{w}' in its words")
 
-# Round 4 (1 Dec 2026): Models, Operator and Knowledge keep their counts, the home threads keep their quotes word for
+# Round 4: Models, Operator and Knowledge keep their counts, the home threads keep their quotes word for
 # word, and every link inside the site that carries a # lands on an id that exists.
 import html as htmlmod
 def plain(t):
@@ -702,7 +721,7 @@ named = re.search(r"from ((?:[A-Z][\w.]+(?: [A-Z][\w.]+)*(?:,? (?:and|to) )?)+)"
 for who in (re.split(r",? (?:and|to) ", named.group(1)) if named else []):
     if who and who.split()[-1] not in k_src: failures.append(f"knowledge.html: its description names {who}, no card is from them")
 
-# Operator's ring (1 Dec 2026): each small card beside a name says what the page's own card for that name says, word
+# Operator's ring: each small card beside a name says what the page's own card for that name says, word
 # for word, and leads to it; and the ring's names and step words are the interlock rows', step by step.
 o_tpl = re.search(r"<template data-defs>(.*?)</template>", op, re.S)
 o_ring = re.search(r'<svg class="diagram constellation".*?</svg>', op, re.S)
@@ -742,7 +761,7 @@ else:
         if named != by_step.get(k, []): failures.append(f"operator.html: the {w} row names {named}; the ring puts {by_step.get(k, [])} on that step")
     if any(len(set(re.findall(r'data-def="' + k + r'"[^>]*data-step="(\w+)"', ring))) > 1 for k in ring_names): failures.append("operator.html: a name on the ring sits on two steps")
 
-# Round 5 (1 Dec 2026): the pages that hang from AI Work. Each names the entry it hangs from, the same way in its
+# Round 5: the pages that hang from AI Work. Each names the entry it hangs from, the same way in its
 # kicker, its link pills, its ending and AI Work's own link to it; its counts are read from what the scripts wrote;
 # an output page names its run once and its model once; and wherever the site counts the scorecard's models, the
 # number is the model columns of the scorecard's table.
@@ -808,11 +827,38 @@ for f, text in about_sc.items():
 if not any(re.search(r"\b" + NUMS[cols] + r" models\b", plain(t), re.I) for t in about_sc.values()) and cols > 0:
     failures.append("no line names the scorecard's models by their number: the check has nothing to hold")
 
-# Chapters' timeline (1 Dec 2026): every dot has its tap target, written by scripts/taps.py from the dots themselves
+# Chapters' timeline: every dot has its tap target, written by scripts/taps.py from the dots themselves
 r = subprocess.run([sys.executable, "scripts/taps.py", "--check"], capture_output=True, text=True)
 if r.returncode: failures += [f"{line}: run scripts/taps.py" for line in (r.stdout + r.stderr).strip().splitlines()]
 
-# What a browser's own bar shows (1 Dec 2026): each night page's theme colour is its sky's ground, so the bar round
+# Routes: the page against its data. A stop its file holds back fails here, on the page or in any route file that
+# routes.json lists; --draft turns that one failure into a printed count. Every check below runs over each route.
+DRAFT = "--draft" in sys.argv
+r = subprocess.run([sys.executable, "scripts/routes.py", "--check"] + (["--draft"] if DRAFT else []), capture_output=True, text=True)
+for line in (r.stdout + r.stderr).strip().splitlines():
+    if line.startswith("note:"): print(line)
+    else: failures.append(line)
+if r.returncode and not (r.stdout + r.stderr).strip(): failures.append("scripts/routes.py --check failed without a word")
+rt = read("routes.html"); rt_routes = re.findall(r'<section class="rt-route" id="([\w-]+)" data-name="([^"]+)" data-functions="[^"]*">(.*?)(?=<section class="rt-route"|<!--/ROUTES-->)', rt, re.S)
+if not rt_routes: failures.append("routes.html: no route on the page")
+for rid, rname, body in rt_routes:   # each route's own line counts its own stops
+    m = re.search(r'<template>.*?<p class="arrival-line">(\d+) terms', body, re.S)
+    if not m or int(m.group(1)) != body.count('<article class="rt-entry"'): failures.append(f"routes.html: {rname}'s line counts {m.group(1) if m else 'no'} terms, the route holds {body.count('<article class=')}")
+    shown = [re.sub(r"<[^>]+>", "", t) for t in re.findall(r"<template>(.*?)</template>", body, re.S)] + re.findall(r'data-(?:label|fn|lines)="([^"]*)"', body)   # its title, line and the names the drawing shows, which words_of does not read
+    for w in re.findall(r"\b(?:war|things?)\b", " | ".join(shown), re.I): failures.append(f"routes.html: '{w}' in the names or the title of {rname}")
+rt_n = "zero one two three four five six seven eight nine ten".split()[len(rt_routes)] if len(rt_routes) < 11 else str(len(rt_routes))
+if not re.search(rf"\b{rt_n} routes?\b", desc_of(rt), re.I): failures.append(f"routes.html: its description does not count its routes ({rt_n})")
+for _, rname, _ in rt_routes:   # it counts the routes and names none, so a new route changes one word
+    if re.search(rf"\b{re.escape(rname)}\b", desc_of(rt), re.I): failures.append(f"routes.html: its description names {rname}; it counts the routes and names none")
+if not 100 <= len(desc_of(rt)) <= 160: failures.append(f"routes.html: its description is {len(desc_of(rt))} characters, outside 100 to 160")
+for m in re.finditer(r'<a href="https?://[^"]*"([^>]*)>', "".join(b for _, _, b in rt_routes)):
+    if m.group(1) != ' target="_blank" rel="noopener"': failures.append(f"routes.html: a source that does not open in a new tab: {m.group(0)[:90]}")
+if re.search("takaful", words_of(rt), re.I): failures.append("routes.html: 'takaful' in the page's words; it may stand only inside an address")
+if 'content="https://mjazzly.github.io/preview-routes.png"' not in rt or not pathlib.Path("preview-routes.png").is_file(): failures.append("routes.html: its og:image should be preview-routes.png, on disk (python3 scripts/preview.py routes)")
+if re.findall(r'<link rel="stylesheet" href="([\w.-]+\.css)', rt) != ["style.css", "motion.css", "night.css", "routes.css"] or re.findall(r'<script src="([\w.-]+\.js)', rt)[-3:] != ["site.js", "night.js", "routes.js"]:
+    failures.append("routes.html: its files should be routes.css after night.css, and routes.js after site.js and night.js")
+
+# What a browser's own bar shows: each night page's theme colour is its sky's ground, so the bar round
 # the page is the page's colour (home and Craft the night, Compass early morning, Bookshelf morning light).
 GROUND = {None: "#0F2436", "craft": "#0F2436", "compass": "#DCE8F1", "bookshelf": "#F4F7FA", "dusk": "#0F2436"}
 for page in PAGES:
@@ -830,7 +876,7 @@ for f in PAGES + ["home.js"]:
         tgt = m.group(1) or (f if f.endswith(".html") else None)
         if tgt in IDS and m.group(2) not in IDS[tgt]: failures.append(f"{f}: a link to {tgt}#{m.group(2)} lands on no id")
 
-# Tayori Terminal (11 Dec 2026): the one place of its own. Every page's nav ends on it, after the three shelves, and
+# Tayori Terminal: the one place of its own. Every page's nav ends on it, after the three shelves, and
 # only its own page marks it current. Its page has no arrival band, no knots and no ending; it meets this block instead.
 for page in PAGES:
     src = read(page)
@@ -884,7 +930,7 @@ for page in PLACE_PAGES:
     og = (re.search(r'<meta property="og:image" content="https://mjazzly\.github\.io/([\w.-]+)">', src) or [None, ""])[1]
     no(f"its og:image ({og or 'none'}) should be its own preview, written by scripts/preview.py and on disk", og != "preview-" + page.split("-")[0] + ".png" or not pathlib.Path(og).is_file())
 
-# The band and the shelf menus (1 Dec 2026). The band never clips the open menu (each layer clips itself); the
+# The band and the shelf menus. The band never clips the open menu (each layer clips itself); the
 # breakpoint between its two layouts lives once, in night.css, and night.js and home.js read it from there, so no
 # script carries a width that decides the layout; the open menu sits above the tray and the tour card. When any of
 # the files that draw the band or run the menus differs from the last commit, the browser check runs in its quick
@@ -898,7 +944,7 @@ for sel in ("header.arrival", ".field"):
 tcss = re.sub(r"/\*.*?\*/", "", read("tayori.css"), flags=re.S)
 for rule in re.findall(r"(?:^|\})\s*\.tt\{([^}]*)\}", tcss):
     if re.search(r"overflow[\w-]*:(?:hidden|clip)|isolation:isolate|z-index", rule): failures.append("tayori.css: .tt must not clip, isolate or take a z-index (the open menu and its dim)")
-# larger text (16 Dec 2026): the band's is-big rules are its stacked block below 1100px, word for word
+# larger text: the band's is-big rules are its stacked block below 1100px, word for word
 stack = re.search(r"@media\(max-width:1100px\)\{(.*?)\n\}", tcss, flags=re.S)
 big = dict(re.findall(r"\.tt\.is-big ?([^{]*)\{([^}]*)\}", tcss))
 for sel, body in (re.findall(r"\s*([^{}]+?)\{([^}]*)\}", stack.group(1)) if stack else []):
@@ -908,7 +954,7 @@ if len(re.findall(r"--band-side:0", ncss)) != 1: failures.append("night.css: the
 for f, bad in (("night.js", r"phone\s*=\s*W\s*<"), ("home.js", r"phone\s*=\s*W\s*<")):
     if re.search(bad, read(f)): failures.append(f"{f}: the layout's breakpoint is read from night.css (--band-side), never a width in the script")
     if "--band-side" not in read(f): failures.append(f"{f}: it no longer reads --band-side from night.css")
-BAND_FILES = ["night.css", "night.js", "home.js", "site.js", "motion.css", "style.css", "scripts/nav.py", "scripts/bands.py", "tayori.css", "tayori.js"]
+BAND_FILES = ["night.css", "night.js", "home.js", "site.js", "motion.css", "style.css", "scripts/nav.py", "scripts/bands.py", "tayori.css", "tayori.js", "routes.css", "routes.js", "scripts/routes/routes.json"]
 if subprocess.run(["git", "diff", "--quiet", "HEAD", "--"] + BAND_FILES).returncode:
     r = subprocess.run([sys.executable, "scripts/bands.py", "--quick"], capture_output=True, text=True)
     if r.returncode: failures += [line for line in (r.stdout + r.stderr).strip().splitlines() if line.startswith("FAIL")] or ["scripts/bands.py --quick did not run: " + (r.stdout + r.stderr).strip()[-200:]]

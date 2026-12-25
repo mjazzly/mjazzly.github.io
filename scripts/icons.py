@@ -67,6 +67,7 @@ ICONS = {
     "music":     '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
     "pen":       '<path d="M4 20l1-4.5L16 4.5a2.1 2.1 0 013 3L8 18.5z"/><path d="M14.5 6l3.5 3.5"/>',
     "unstack":   '<path d="M12 10.5l8 3.75-8 3.75-8-3.75z"/><path d="M4 18l8 3.75 8-3.75"/><path d="M12 2.5l7.5 3.25-7.5 3.25-7.5-3.25z" transform="rotate(-8 12 5.75)"/>',
+    "route":     '<path d="M3 16c4 0 4-8 9-8s5 6 9 4"/><circle cx="3.8" cy="16" r="1.6"/><circle cx="12" cy="8" r="1.6"/><circle cx="20.2" cy="12.2" r="1.6"/>',   # routes page
     "mic":       '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0"/><path d="M12 17.5V21M9 21h6"/>',
 }
 
@@ -80,7 +81,7 @@ def sprite():
 def use(name, cls="ic"):
     return f'<svg class="{cls}" aria-hidden="true"><use href="#ic-{name}"/></svg>'
 
-PAGES = ["index.html", "systems.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html", "tayori-terminal.html"]
+PAGES = ["index.html", "systems.html", "routes.html", "built.html", "aiwork.html", "dashboards.html", "clarity.html", "frames.html", "deconstruct.html", "scorecard.html", "output-01.html", "output-01-board.html", "output-02.html", "output-03.html", "output-04.html", "output-06.html", "casefiles.html", "operator.html", "models.html", "knowledge.html", "chapters.html", "tayori-terminal.html"]
 
 if __name__ == "__main__":
     root = pathlib.Path(__file__).resolve().parent.parent

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Render the 1200 x 630 images a link shows on LinkedIn, WhatsApp, Slack or email.
-Usage: python3 scripts/preview.py            (writes preview.png, preview-frames.png, preview-knowledge.png, preview-chapters.png and preview-tayori.png at the site root)
-       python3 scripts/preview.py frames     (writes only the ones named: site, frames, knowledge, chapters or tayori-terminal)
+Usage: python3 scripts/preview.py            (writes preview.png, preview-frames.png, preview-knowledge.png, preview-chapters.png, preview-routes.png and preview-tayori.png at the site root)
+       python3 scripts/preview.py frames     (writes only the ones named: site, frames, knowledge, chapters, routes or tayori-terminal)
        python3 scripts/preview.py frames --to some/folder   (writes there, for a look before it replaces the live one)
-Rerun if the name line, the four frames, a page's arrival band, its sky or the palette changes.
+Rerun if the name line, the four frames, a page's arrival band, Routes' description, a sky or the palette changes.
 
-preview.png (1 Dec 2026, the night): drawn by the site's own arrival band, night.css and night.js, settled and
+preview.png (the night): drawn by the site's own arrival band, night.css and night.js, settled and
 seeded as the home page, so it is the night and never a picture of it: the grid in order with the gold seam rising
 to its lit end, and beside it the home hero's own words: the eyebrow, the name between its silver and gold seams,
 the role line and the address. Every word is read from index.html.
@@ -14,16 +14,16 @@ preview-frames.png (frames.html, in the Compass sky): one white card on the earl
 four frames as cells on the navy film strip, read from the index cards in frames.html, with their pictograms from
 its icon sprite. The inks are the sky's blues, never black.
 
-preview-<page>.png (page mode, 3 Dec 2026: knowledge and chapters): the page itself is opened, so its arrival band
+preview-<page>.png (page mode: knowledge, chapters and routes): the page itself is opened, so its arrival band
 (header.arrival) is the picture, on the page's own sky: its kicker, its h1 and its arrival line, with the field and the
 gold seam settled (reduced motion: fully drawn, the light lit, nothing forming), and the nav and the thread knots hidden.
 One foot line sits at the bottom left, 72px from the left and 52px from the bottom: an 11px silver square (--silver),
-"Megat Jazly" in Manrope 800 at 22px, an 11px gold square (--gold), then the page's address in IBM Plex Mono at 19px. Every
-word and the address are read from the page (the brand in its nav and its og:url), and the render fails if the foot line's
+the name in Manrope 800 at 22px, an 11px gold square (--gold), then the page's address in IBM Plex Mono at 19px. Every
+word and the address are read from the page (Routes' title and line from its description, which names no route; the brand in its nav and its og:url), and the render fails if the foot line's
 right edge comes within 24px of the field's left edge. To add a page, add it to PAGE_PREVIEWS. Frames keeps its film strip card
 (above) and is not a page-mode image.
 
-preview-tayori.png (place mode, 13 Dec 2026: tayori-terminal): a place of its own has no arrival band, so the picture is
+preview-tayori.png (place mode: tayori-terminal): a place of its own has no arrival band, so the picture is
 the page's own first screen, opened at 1200 x 630 with reduced motion: the dusk, the still, the seam with the plane at
 rest on its lit end, the card closed, and the nav with the name and the entry lit as the current page. No foot line: the
 nav already carries the name and the place the reader is clicking into. The render fails when the title's or the lead's
@@ -115,12 +115,24 @@ frames = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">""" + FON
 </body></html>"""
 
 # Page mode: the page's own arrival band, read from the page itself (see the docstring)
-PAGE_PREVIEWS = {"knowledge": "preview-knowledge.png", "chapters": "preview-chapters.png"}
+PAGE_PREVIEWS = {"knowledge": "preview-knowledge.png", "chapters": "preview-chapters.png", "routes": "preview-routes.png"}
 PAGE_CSS = """
 html,body{margin:0 !important;overflow:hidden !important}
 header.arrival{height:630px !important;min-height:0 !important;max-height:630px !important}
 header.arrival::after,header.arrival nav.top,ul.thread-knots{display:none !important}
 """
+# a page whose own band is short sets its words at the picture's size
+PAGE_EXTRA = {"routes": ".arrival h1{font-size:60px !important;margin:16px 0 18px !important}.arrival-in > .arrival-line{font-size:22px !important;max-width:540px !important}"}
+def words_from_description(body):
+    """The page's band says the first route's words, so its picture says the page's own description instead: the part before
+    the colon is the title and the part after it the line. It counts the routes and names none."""
+    d = re.search(r'<meta name="description" content="([^"]+)"', body).group(1)
+    title, line = d.split(": ", 1)
+    assert title.count("one stop") == 1, "the description's first part should hold 'one stop' once"
+    body = re.sub(r"(<header class=\"arrival\".*?<h1[^>]*>).*?(</h1>.*?<p class=\"arrival-line\"[^>]*>).*?(</p>)",
+                  lambda m: m[1] + title.replace("one stop", "<em>one stop</em>") + m[2] + line[0].upper() + line[1:] + m[3], body, count=1, flags=re.S)
+    return re.sub(r'<script src="routes\.js[^>]*></script>', "", body)   # it would write the first route's words back
+PAGE_WORDS = {"routes": words_from_description}
 FOOT_LEFT, FOOT_BOTTOM, FOOT_CLEAR = 72, 52, 24   # px: where the foot line sits, and how far it must stay from the field
 # the foot line is built in the page, from the page's own brand, tokens and address; it returns what the check needs
 PAGE_FOOT = """([left, bottom]) => {
@@ -197,8 +209,8 @@ with sync_playwright() as p:
             print("wrote " + str(out_dir / out)); continue
         if src is None:   # page mode: the real page, its own sky, its band stretched to the picture
             pp = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1, reduced_motion="reduce")
-            def stretch(route, request):   # the page as served, with the picture's rules in its head before night.js lays the band out
-                r = route.fetch(); route.fulfill(response=r, body=r.text().replace("</head>", "<style>" + PAGE_CSS + "</style></head>", 1))
+            def stretch(route, request, extra=PAGE_EXTRA.get(name_, ""), words=PAGE_WORDS.get(name_, str)):   # the page as served, with the picture's rules in its head before night.js lays the band out
+                r = route.fetch(); route.fulfill(response=r, body=words(r.text()).replace("</head>", "<style>" + PAGE_CSS + extra + "</style></head>", 1))
             pp.route(BASE + name_ + ".html", stretch)
             pp.goto(BASE + name_ + ".html"); pp.evaluate("document.fonts.ready"); pp.wait_for_timeout(1500)
             m = pp.evaluate(PAGE_FOOT, [FOOT_LEFT, FOOT_BOTTOM])

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""The standing check on the band and the shelf menus (1 Dec 2026), in Chromium and in Playwright's WebKit.
+"""The standing check on the band and the shelf menus, in Chromium and in Playwright's WebKit.
 Usage: python3 scripts/bands.py                 (every page, every size, both engines)
        python3 scripts/bands.py --quick         (every page at 390x844, 744x1133, 820x1180 and 1280x800, both engines)
        python3 scripts/bands.py index.html chapters.html --size 744x1133 --engine webkit
+       python3 scripts/bands.py routes.html           (every route in scripts/routes/routes.json; "routes.html#banking" for one)
 
 On every page, at every size:
 - each of the three menus, opened by touch: every item is fully on screen inside its card and is the element under a
@@ -12,7 +13,7 @@ On every page, at every size:
   it settles, and on home once the order is found;
 - every icon in a menu is 3:1 or better against its badge, on all four skies;
 - no sideways scroll;
-- the place of its own (Tayori Terminal, 11 Dec 2026), last in the nav: fully on screen and the element under a tap at
+- the place of its own (Tayori Terminal), last in the nav: fully on screen and the element under a tap at
   its centre; on the shelves' row after Bookshelf where the row fits, and where it does not, on the name's row (its
   words centred on the name's within 2px, at least 12px clear of the name, its right end within 1px of the shelf bar's)
   with the bar under both;
@@ -20,32 +21,34 @@ On every page, at every size:
   gradient where the word sits, and any panel or pill between), so no word sits on a middle tone; no word over the
   still's opaque pixels or crossed by the seam, its light or the plane; the still fully dissolved into the sky at its top
   and its foot (no hard edge); "What it teaches" opening by a tap, closing by a second tap and by Escape; and at 200 per
-  cent text (every font size and px line height doubled, 16 Dec 2026), at every size 390 wide and up and at 1232x748,
+  cent text (every font size and px line height doubled), at every size 390 wide and up and at 1232x748,
   card closed and open: the call's words inside the gold pill, no word of the band off the screen, no word on the
   still, the seam or the plane (so the page has taken its stacked arrangement where it must), and every word in the
   band 4.5:1 or better against what lies under it (the night, with the dusk behind the still).
-- the nav at 200 per cent text (20 Dec 2026), on every page at every size up to 430 wide (320, 360, 390, 402, 430): the
+- the nav at 200 per cent text, on every page at every size up to 430 wide (320, 360, 390, 402, 430): the
   three shelf names whole and on screen, none sharing ground, each 44px tall or more and under a tap; the place whole, on
   screen, under a tap and clear of the name and the bar; nothing in the nav past the screen; each menu opened by touch
   and held as above, and closed by Escape. Only the nav: the rest of a page at that size is not held here.
 - on home, the terminal block's fade probe (round 2): each strip where its still must have faded to nothing (the top,
   the foot, and on wide screens the right end, or the screen's edge where that cuts the still first) matches what lies
   under it to within 8, the strip taken with the still shown and again with it hidden.
-Every step has a time limit (20 Dec 2026): a step that sends no word for STEP_LIMIT seconds is hung, so its browser is
+Every step has a time limit: a step that sends no word for STEP_LIMIT seconds is hung, so its browser is
 stopped, the view fails naming the step, and the rest of the run goes on in a fresh browser; any one browser action
 fails after ACTION_LIMIT seconds. Each view is logged as it finishes, so a log always shows how far a run got.
 Exit code 1 on any failure. scripts/check.py runs the quick form when the band's or the menu's files have changed.
 """
-import sys, os, time, signal, queue, subprocess, multiprocessing, pathlib, threading, functools, http.server, socketserver, json, zlib, struct
+import re, sys, os, time, signal, queue, subprocess, multiprocessing, pathlib, threading, functools, http.server, socketserver, json, zlib, struct
 
 root = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(root / "scripts"))
 from nav import PLACE_PAGES   # places of their own: no arrival band, checked on their own terms
-# the sizes every round is tested at; 744x1133 (an iPad mini upright) and 820x1180 (an iPad upright) joined on 1 Dec 2026
+from routes import addresses   # Routes holds one route per file in scripts/routes: each is a view of its own
+ROUTES = dict(addresses())
+# the sizes every round is tested at; 744x1133 (an iPad mini upright) and 820x1180 (an iPad upright) among them
 SIZES = [(320, 568), (360, 740), (390, 844), (430, 932), (844, 390), (600, 960), (700, 900), (744, 1133), (768, 1024),
          (820, 1180), (834, 1194), (1024, 1366), (1133, 744), (1180, 820), (1280, 800), (1470, 900),
-         (640, 960), (680, 900),   # 640 and 680 (11 Dec 2026): either side of where the nav's row stops fitting with the place in it
-         (402, 874)]               # 402 (20 Dec 2026): a phone width the nav is also held at 200 per cent text at
+         (640, 960), (680, 900),   # 640 and 680: either side of where the nav's row stops fitting with the place in it
+         (402, 874)]               # 402: a phone width the nav is also held at 200 per cent text at
 QUICK = [(390, 844), (744, 1133), (820, 1180), (1280, 800)]
 ENGINES = ["chromium", "webkit"]
 STEP_LIMIT = 90     # seconds a step may go without a word before it is called hung (a view takes about 6)
@@ -214,7 +217,7 @@ TT_JS = r"""() => {
   return { bad: bad, rows: rows, x0: Math.max(I.left, clip.left, 0), x1: Math.min(I.right, clip.right, document.documentElement.clientWidth), seam: shown };
 }"""
 
-# larger text (Tayori Terminal, 16 Dec 2026): every font size, and every line height set in px, doubled, as a browser's
+# larger text (Tayori Terminal): every font size, and every line height set in px, doubled, as a browser's
 # text zoom at 200 per cent does; then the call's words must stay inside the gold pill and no word of the band may run
 # off the screen. TT_JS is run again after it, so no word sits on the still or the seam and every word keeps 4.5:1.
 DOUBLE_JS = r"""() => {
@@ -241,7 +244,7 @@ TT_BIG_JS = r"""() => {
 }"""
 BIG_EXTRA = [(1232, 748)]   # a laptop the larger-text check is also held at, beside every size 390 wide and up
 
-# the nav at 200 per cent text on a phone (20 Dec 2026), on every page, at every size up to 430 wide: the three shelf
+# the nav at 200 per cent text on a phone, on every page, at every size up to 430 wide: the three shelf
 # names whole inside their own boxes and on the screen, no two sharing ground, each at least 44px tall and under a tap at
 # its centre; the place whole, on the screen, under a tap and clear of the name and the bar; nothing in the nav runs past
 # the screen. Each menu is then opened by touch and held to MENU_JS. Only the nav is held here: the rest of a page at 200
@@ -375,6 +378,7 @@ def run(job, say=lambda *m: None):
                 pg = ctx.new_page(); pg.set_default_timeout(ACTION_LIMIT * 1000); pg.set_default_navigation_timeout(ACTION_LIMIT * 2000)
                 try:
                     say("step", "load"); pg.goto(base + page); pg.wait_for_function("document.fonts.status === 'loaded'", timeout=8000); pg.wait_for_timeout(900)
+                    if page in ROUTES and (shown := pg.evaluate("Routes.state().route")) != ROUTES[page]: fail(f"it shows the route {shown}")
                     # ---- sideways scroll
                     say("step", "sideways scroll")
                     sw = pg.evaluate("(() => { window.scrollTo(200, 0); var x = window.scrollX; window.scrollTo(0, 0); return [document.documentElement.scrollWidth, document.documentElement.clientWidth, x]; })()")
@@ -460,7 +464,7 @@ def run(job, say=lambda *m: None):
                             if pg.evaluate("!!document.querySelector('nav.top .shelf.is-open, .shelf-dim.is-on')"): fail(f"{shelf} menu: a tap outside did not close it")
                         summ.tap(); pg.wait_for_timeout(120); pg.keyboard.press("Escape"); pg.wait_for_timeout(120)
                         if pg.evaluate("!!document.querySelector('nav.top .shelf.is-open, .shelf-dim.is-on')"): fail(f"{shelf} menu: Escape did not close it")
-                    # ---- a place page at 200 per cent text (16 Dec 2026), closed and open: the call's words in the pill,
+                    # ---- a place page at 200 per cent text, closed and open: the call's words in the pill,
                     # no word of the band off the screen, on the still or the seam, and every word at 4.5:1 or better
                     # (the band is the night under the words there, the dusk behind the still). Last, since it changes
                     # the page. Below 390 wide the words are not held at this size.
@@ -468,7 +472,7 @@ def run(job, say=lambda *m: None):
                     if big_nav or (place and w >= 390):
                         pg.evaluate("window.scrollTo({ top: 0, left: 0, behavior: 'instant' })")
                         pg.evaluate(DOUBLE_JS); pg.wait_for_timeout(400)
-                    # ---- the nav at 200 per cent text on a phone (20 Dec 2026): the bar, the place, then each menu by touch
+                    # ---- the nav at 200 per cent text on a phone: the bar, the place, then each menu by touch
                     if big_nav:
                         say("step", "the nav at 200 per cent text")
                         for msg in pg.evaluate(NAV_BIG_JS)["bad"]: fail(f"at 200 per cent text, the nav: {msg}")
@@ -520,7 +524,8 @@ def main():
     if "--size" in args:
         sizes = [tuple(int(v) for v in a.split("x")) for a in args[args.index("--size") + 1].split(",")]
     engines = [args[args.index("--engine") + 1]] if "--engine" in args else ENGINES
-    pages = [a for a in args if a.endswith(".html")] or sorted(p.name for p in root.glob("*.html"))
+    pages = [a for a in args if re.search(r"\.html(#[\w-]+)?$", a)] or sorted(p.name for p in root.glob("*.html"))
+    pages = [v for p in pages for v in (list(ROUTES) if p == "routes.html" else [p])]   # routes.html is every route on it
     workers = 4
     jobs = [(e, pages[k::workers], sizes, frozenset()) for e in engines for k in range(workers) if pages[k::workers]]
     total = sum(len(views_of(j[1], j[2])) for j in jobs)

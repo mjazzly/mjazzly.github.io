@@ -1,0 +1,796 @@
+{
+  "industry": "banking",
+  "name": "Banking",
+  "draft": false,
+  "note": "Route content. Each stop gives a term in plain words with its source, where an AI workflow fits, and what stays with a person.",
+  "stations": [
+    {
+      "id": 1,
+      "name": "Opening an account",
+      "lines": [
+        "Opening",
+        "an account"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Lending",
+      "lines": [
+        "Lending"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Payments",
+      "lines": [
+        "Payments"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Managing risk",
+      "lines": [
+        "Managing",
+        "risk"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Capital and oversight",
+      "lines": [
+        "Capital",
+        "and oversight"
+      ]
+    }
+  ],
+  "functions": [
+    "Retail and channels",
+    "Credit",
+    "Operations",
+    "Payments",
+    "Treasury",
+    "Finance",
+    "Risk",
+    "Compliance"
+  ],
+  "stops": [
+    {
+      "n": 1,
+      "id": "e-kyc",
+      "station": 1,
+      "name": "Electronic know your customer (e-KYC)",
+      "label": "e-KYC",
+      "plain": "Starting a customer relationship and checking who the customer is through electronic channels. Typical checks: the identity document is real, the face matches it, a live person is present.",
+      "workflow": "Running those checks on each application and recording every result, so that a sample can be audited later as genuine or false.",
+      "person": "Setting the limits. In Malaysia, the board approves the e-KYC framework, and where AI does the verifying, a false acceptance rate above 3% goes to the board.",
+      "basis": "Bank Negara Malaysia, Electronic Know-Your-Customer (e-KYC), paragraph 8.1 and Appendix 2",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Retail and channels",
+        "Compliance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Bank Negara Malaysia, Electronic Know-Your-Customer (e-KYC), paragraph 5.2",
+          "url": "https://www.bnm.gov.my/-/pd-ekyc-en"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-ekyc-en",
+      "basisStatus": "confirmed",
+      "related": []
+    },
+    {
+      "n": 2,
+      "id": "beneficial-owner",
+      "station": 1,
+      "name": "Beneficial owner",
+      "label": "Beneficial owner",
+      "plain": "The natural person who ultimately owns or controls a customer, however long the chain of ownership. In Malaysia, the first test for a company is anyone holding more than 25% of its equity.",
+      "workflow": "Tracing ownership through company records, layer by layer, and drawing the chain for a reviewer.",
+      "person": "Deciding the chain is understood. In Malaysia, the bank must be able to justify to its supervisor, in documents, why it is satisfied.",
+      "basis": "Bank Negara Malaysia, policy document on money laundering controls, paragraphs 6.2 and 14A.3",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Compliance",
+        "Operations"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Bank Negara Malaysia, policy document on money laundering controls, section 14A",
+          "url": "https://www.bnm.gov.my/-/pd-amlcftcpftfs-fi"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-amlcftcpftfs-fi",
+      "basisStatus": "confirmed",
+      "related": [
+        "correspondent-banking"
+      ]
+    },
+    {
+      "n": 3,
+      "id": "sanctions-screening",
+      "station": 1,
+      "name": "Sanctions screening",
+      "label": "Sanctions screening",
+      "plain": "Checking customers against official lists of people and organisations under sanctions. In Malaysia, a bank screens new and existing customers against a domestic list and the United Nations list.",
+      "workflow": "Screening every name, with its variations, across the whole customer base, and bringing each possible match to a reviewer with the evidence.",
+      "person": "Deciding whether a possible match is a true one. In Malaysia, the bank itself must settle that, making further inquiries where needed.",
+      "basis": "Bank Negara Malaysia, policy document on money laundering controls, paragraphs 27.4.8 and 27.4.9",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Compliance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Bank Negara Malaysia, policy document on money laundering controls, section 27",
+          "url": "https://www.bnm.gov.my/-/pd-amlcftcpftfs-fi"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-amlcftcpftfs-fi",
+      "basisStatus": "confirmed",
+      "related": [
+        "suspicious-transaction-report"
+      ]
+    },
+    {
+      "n": 4,
+      "id": "deposit-insurance",
+      "station": 1,
+      "name": "Deposit insurance",
+      "label": "Deposit insurance",
+      "plain": "A system that protects depositors from losing their insured deposits when a bank cannot pay them back, up to a set limit for each depositor.",
+      "workflow": "Keeping depositor records complete and in the insurer's format, and testing them, so the amount covered for each person is known at once.",
+      "person": "The decision that a bank can no longer pay, and what depositors are told on that day.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Retail and channels",
+        "Risk"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IADI, Core Principles for Effective Deposit Insurance Systems, definitions and Principle 15",
+          "url": "https://www.iadi.org/uploads/Core-Principles-September-2025.pdf"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": []
+    },
+    {
+      "n": 5,
+      "id": "credit-risk",
+      "station": 2,
+      "name": "Credit risk",
+      "label": "Credit risk",
+      "plain": "The risk that a borrower or other counterparty fails to do what it owes, in full and on time.",
+      "workflow": "Preparing the credit paper: spreading the financial statements, working out the ratios and checking the proposal against policy.",
+      "person": "The approval. A qualified credit analyst analyses each proposal, and approval sits at a named level with a record of who decided.",
+      "basis": "Basel Committee, guidelines on credit risk management (CRI10), paragraphs 10.42 to 10.44",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Credit",
+        "Risk"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "CPMI Glossary",
+          "url": "https://www.bis.org/committees/cpmi/glossary"
+        },
+        {
+          "label": "Basel Committee, guidelines on credit risk management (CRI10)",
+          "url": "https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/cri/10"
+        }
+      ],
+      "basisUrl": "https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/cri/10",
+      "basisStatus": "confirmed",
+      "related": [
+        "risk-weighted-assets"
+      ]
+    },
+    {
+      "n": 6,
+      "id": "affordability-assessment",
+      "station": 2,
+      "name": "Affordability assessment",
+      "label": "Affordability",
+      "plain": "A check, before a loan is granted, that the customer can afford to repay it. In Malaysia, lenders observe a prudent debt service ratio: monthly debt payments against income after statutory deductions.",
+      "workflow": "Collecting proof of income and the customer's existing debts, verifying them and setting out the figures for a decision.",
+      "person": "The decision to lend, case by case. In Malaysia, a bank may not offer personal financing that is approved in advance.",
+      "basis": "Bank Negara Malaysia, Personal Financing, paragraph 10.14",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Credit",
+        "Retail and channels"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Bank Negara Malaysia, Personal Financing, paragraphs 10.14, 11.4 and 11.8",
+          "url": "https://www.bnm.gov.my/news/policy-document-on-personal-financing/"
+        },
+        {
+          "label": "Bank Negara Malaysia, Financial Stability and Payment Systems Report, page 13",
+          "url": "https://www.bnm.gov.my/documents/20124/856365/fs2018_book.pdf"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/news/policy-document-on-personal-financing/",
+      "basisStatus": "confirmed",
+      "related": []
+    },
+    {
+      "n": 7,
+      "id": "collateral",
+      "station": 2,
+      "name": "Collateral",
+      "label": "Collateral",
+      "plain": "An asset, or a commitment from a third party, that a borrower provides to secure what it owes.",
+      "workflow": "Keeping the register of collateral, flagging valuations that are due and comparing past estimates with what was realised.",
+      "person": "Accepting a value. In Malaysia, a bank that uses an outside valuer must still understand the valuer's methods and assumptions.",
+      "basis": "Bank Negara Malaysia, Credit Risk, paragraphs 9.15 to 9.18",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Credit",
+        "Operations"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "CPMI Glossary",
+          "url": "https://www.bis.org/committees/cpmi/glossary"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/media/sqvihrp4/pd_credit-risk_dec2024.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "non-performing-exposure"
+      ]
+    },
+    {
+      "n": 8,
+      "id": "expected-credit-loss",
+      "station": 2,
+      "name": "Expected credit loss",
+      "label": "Expected credit loss",
+      "plain": "An estimate of the credit losses a bank expects, recognised from the day a loan is made and updated at each reporting date from past events, current conditions and forecasts.",
+      "workflow": "Running the loss models, assembling the forecasts they need and documenting each run, including any adjustment made on top of a model.",
+      "person": "Experienced credit judgement, above all on what the forecasts mean. An adjustment made on top of a model is temporary, documented and governed.",
+      "basis": "Basel Committee, guidelines on expected credit losses (PAP20), paragraphs 20.51 to 20.55",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance",
+        "Risk"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "BIS, FSI Executive Summary on IFRS 9 and expected loss provisioning",
+          "url": "https://www.bis.org/fsi/fsisummaries/ifrs9.htm"
+        }
+      ],
+      "basisUrl": "https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/pap/20",
+      "basisStatus": "confirmed",
+      "related": [
+        "model-risk",
+        "forbearance"
+      ]
+    },
+    {
+      "n": 9,
+      "id": "non-performing-exposure",
+      "station": 2,
+      "name": "Non-performing exposure",
+      "label": "Non-performing exposure",
+      "plain": "A loan or other exposure that is in default, credit-impaired, more than 90 days past due, or unlikely to be repaid in full unless the bank calls on its collateral.",
+      "workflow": "Counting days past due on every account and flagging the borrowers that show signs of difficulty before a payment is missed.",
+      "person": "The call that full repayment is unlikely. It is a judgement written into the definition, and so is the call that a borrower has recovered.",
+      "basis": "Basel Committee, guidelines on problem assets (PAP10), paragraphs 10.11 and 10.20",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Credit",
+        "Risk",
+        "Finance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Basel Committee, guidelines on problem assets (PAP10), paragraph 10.11",
+          "url": "https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/pap/10"
+        },
+        {
+          "label": "BIS, FSI Executive Summary on the prudential treatment of problem assets",
+          "url": "https://www.bis.org/publications/fsi-summary-prudential-treatment-problem-assets-executive-summary"
+        }
+      ],
+      "basisUrl": "https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/pap/10",
+      "basisStatus": "confirmed",
+      "related": [
+        "collateral"
+      ]
+    },
+    {
+      "n": 10,
+      "id": "forbearance",
+      "station": 2,
+      "name": "Forbearance",
+      "label": "Forbearance",
+      "plain": "A concession a bank would not otherwise make, granted to a borrower in financial difficulty, such as a longer term or a lower rate. In Malaysia it is called rescheduling and restructuring.",
+      "workflow": "Setting out the options for a borrower in difficulty and tracking each payment under the new terms through the probation period.",
+      "person": "Granting the concession. In Malaysia, a bank reschedules or restructures only under a policy its board has approved.",
+      "basis": "Bank Negara Malaysia, Credit Risk, Appendix 1, paragraph 2",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Credit"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Basel Committee, guidelines on problem assets (PAP10), paragraph 10.26",
+          "url": "https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/pap/10"
+        },
+        {
+          "label": "Bank Negara Malaysia, Credit Risk, Appendix 1",
+          "url": "https://www.bnm.gov.my/media/sqvihrp4/pd_credit-risk_dec2024.pdf"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/media/sqvihrp4/pd_credit-risk_dec2024.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "expected-credit-loss"
+      ]
+    },
+    {
+      "n": 11,
+      "id": "payment-system",
+      "station": 3,
+      "name": "Payment system",
+      "label": "Payment system",
+      "plain": "The instruments, procedures and rules that move funds from one participant to another, together with the participants and the operator that runs it.",
+      "workflow": "Watching the flow of payments for failures and delays and raising the alarm early.",
+      "person": "Who may join, and how a dispute between members is settled. In Malaysia, the operator gives access decisions in writing and a board committee hears appeals.",
+      "basis": "Bank Negara Malaysia, Interoperable Fund Transfer Framework, paragraphs 8.11, 8.13 and 8.15",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Payments",
+        "Operations"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "CPMI Glossary",
+          "url": "https://www.bis.org/committees/cpmi/glossary"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/media/jecfmtgi/pd_iftf_june2026.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "fast-payment"
+      ]
+    },
+    {
+      "n": 12,
+      "id": "clearing-and-settlement",
+      "station": 3,
+      "name": "Clearing and settlement",
+      "label": "Clearing and settlement",
+      "plain": "Clearing is the work before payment: sending, matching and sometimes confirming the instructions. Settlement discharges the obligation, and final settlement cannot be undone.",
+      "workflow": "Matching the files from each side, totalling what each participant owes and listing the items that do not agree.",
+      "person": "The items that do not agree, and the decision to release a corrected payment.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Payments",
+        "Operations"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "CPMI Glossary",
+          "url": "https://www.bis.org/committees/cpmi/glossary"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": []
+    },
+    {
+      "n": 13,
+      "id": "real-time-gross-settlement",
+      "station": 3,
+      "name": "Real-time gross settlement",
+      "label": "Real-time settlement",
+      "plain": "Settling payments one at a time and for their full value, as each one is made. Its counterpart is netting, where participants offset what they owe each other so that fewer payments are needed.",
+      "workflow": "Forecasting the day's payments in and out, so the bank holds enough funds at the right hours.",
+      "person": "Which payment goes first when funds are tight, and when to hold one back.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Payments",
+        "Treasury"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "CPMI Glossary",
+          "url": "https://www.bis.org/committees/cpmi/glossary"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": []
+    },
+    {
+      "n": 14,
+      "id": "fast-payment",
+      "station": 3,
+      "name": "Fast payment",
+      "label": "Fast payment",
+      "plain": "A payment where the payee has final funds within moments of it being sent, at almost any hour of any day. Final means the payee's access is unconditional and cannot be revoked.",
+      "workflow": "Screening each payment against the customer's usual pattern in the moment before it leaves, and blocking the ones that look wrong.",
+      "person": "Releasing a blocked payment. In Malaysia, the bank first verifies with the customer, for example by calling back, and looks for signs of a fraudster's influence.",
+      "basis": "Bank Negara Malaysia, Risk Management in Technology, Appendix 11, paragraph 5",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Payments",
+        "Retail and channels"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "CPMI, Fast payments, section 2.1",
+          "url": "https://www.bis.org/publications/fast-payments-enhancing-speed-and-availability-retail-payments_1.pdf"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/media/zkjpfwdh/pd-rmit-sep26.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "payment-system",
+        "suspicious-transaction-report"
+      ]
+    },
+    {
+      "n": 15,
+      "id": "correspondent-banking",
+      "station": 3,
+      "name": "Correspondent banking",
+      "label": "Correspondent banking",
+      "plain": "An arrangement where one bank, the correspondent, holds deposits for other banks and provides payment and other services to them. Many cross-border payments depend on it.",
+      "workflow": "Assembling the file on the other bank: its business, its reputation, how it is supervised and how its controls measure up.",
+      "person": "Entering the relationship. In Malaysia, senior management approves each new one before it starts.",
+      "basis": "Bank Negara Malaysia, policy document on money laundering controls, paragraph 20.3",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Payments",
+        "Compliance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Financial Stability Board, Correspondent Banking Data Report",
+          "url": "https://fsb.org/uploads/P040717-4.pdf"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-amlcftcpftfs-fi",
+      "basisStatus": "confirmed",
+      "related": [
+        "beneficial-owner"
+      ]
+    },
+    {
+      "n": 16,
+      "id": "suspicious-transaction-report",
+      "station": 3,
+      "name": "Suspicious transaction report",
+      "label": "Suspicious transaction",
+      "plain": "A report a bank makes when it suspects a transaction involves crime or has no economic purpose. In Malaysia it goes promptly to the central bank's financial intelligence unit, whatever the amount.",
+      "workflow": "Watching transactions for unusual patterns and drafting the case file, with the evidence in one place, for the compliance officer.",
+      "person": "The decision to report. In Malaysia, the compliance officer weighs the grounds and has sole discretion, and a decision against reporting is documented too.",
+      "basis": "Bank Negara Malaysia, policy document on money laundering controls, paragraphs 22.2.3 and 22.2.7",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Compliance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Bank Negara Malaysia, policy document on money laundering controls, section 22",
+          "url": "https://www.bnm.gov.my/-/pd-amlcftcpftfs-fi"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-amlcftcpftfs-fi",
+      "basisStatus": "confirmed",
+      "related": [
+        "sanctions-screening",
+        "fast-payment"
+      ]
+    },
+    {
+      "n": 17,
+      "id": "liquidity-coverage-ratio",
+      "station": 4,
+      "name": "Liquidity coverage ratio",
+      "label": "Liquidity coverage ratio",
+      "plain": "A test that a bank holds enough high-quality liquid assets to cover its net cash outflows through 30 days of severe stress.",
+      "workflow": "Building the daily figure from positions across the bank and showing which flows moved it since the day before.",
+      "person": "What to do when the ratio falls. The 30 days are there so that management and supervisors can act.",
+      "basis": "BIS, FSI Executive Summary on the Liquidity Coverage Ratio",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Treasury",
+        "Risk"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "BIS, FSI Executive Summary on the Liquidity Coverage Ratio",
+          "url": "https://bis.org/fsi/fsisummaries/lcr.htm"
+        }
+      ],
+      "basisUrl": "https://bis.org/fsi/fsisummaries/lcr.htm",
+      "basisStatus": "confirmed",
+      "related": [
+        "stress-test"
+      ]
+    },
+    {
+      "n": 18,
+      "id": "interest-rate-risk",
+      "station": 4,
+      "name": "Interest rate risk in the banking book",
+      "label": "Interest rate risk",
+      "plain": "The risk to a bank's capital and earnings when interest rates move against the positions it holds in its banking book.",
+      "workflow": "Running the rate scenarios on both measures, value and earnings, and recording every assumption behind the result.",
+      "person": "Setting the limits and standing behind the assumptions. The governing body approves the strategy, and no model is used before an independent validation.",
+      "basis": "Basel Framework, SRP31, paragraphs 31.10 to 31.12 and 31.57",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Treasury",
+        "Risk"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Basel Framework, SRP31, paragraph 31.1",
+          "url": "https://www.bis.org/committees/bcbs/basel-framework/81550/chapter.pdf"
+        }
+      ],
+      "basisUrl": "https://www.bis.org/committees/bcbs/basel-framework/81550/chapter.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "stress-test",
+        "model-risk"
+      ]
+    },
+    {
+      "n": 19,
+      "id": "operational-risk",
+      "station": 4,
+      "name": "Operational risk",
+      "label": "Operational risk",
+      "plain": "The risk of loss from processes, people or systems that fail or fall short, or from events outside the bank. It includes legal risk and leaves out strategic and reputational risk.",
+      "workflow": "Collecting loss events from across the bank, sorting them by type and showing where they cluster.",
+      "person": "Vouching for the record. A bank's loss data is reviewed independently for completeness and accuracy.",
+      "basis": "Basel Framework, OPE25, paragraphs 25.16 and 25.22",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Risk",
+        "Operations"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Basel Framework, OPE10, paragraph 10.1",
+          "url": "https://www.bis.org/committees/bcbs/basel-framework/standard/ope?allChapters=true"
+        }
+      ],
+      "basisUrl": "https://www.bis.org/committees/bcbs/basel-framework/standard/ope?allChapters=true",
+      "basisStatus": "confirmed",
+      "related": [
+        "risk-weighted-assets"
+      ]
+    },
+    {
+      "n": 20,
+      "id": "model-risk",
+      "station": 4,
+      "name": "Model risk",
+      "label": "Model risk",
+      "plain": "The potential for harm when a model is wrong, or when its output is used in a decision it does not suit. A model here is a quantitative method that turns data into an output a decision rests on.",
+      "workflow": "Keeping the list of every model in use, tracking each one's performance against its thresholds and flagging the ones that drift.",
+      "person": "How much model risk to accept. In the United Kingdom, the board sets that appetite, and validators report apart from the people who build and own a model.",
+      "basis": "Bank of England, Model risk management principles for banks, principles 2.1 and 4.1",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Risk"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Bank of England, Model risk management principles for banks, paragraph 2.6",
+          "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss"
+        }
+      ],
+      "basisUrl": "https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss",
+      "basisStatus": "confirmed",
+      "related": [
+        "expected-credit-loss",
+        "interest-rate-risk"
+      ]
+    },
+    {
+      "n": 21,
+      "id": "stress-test",
+      "station": 4,
+      "name": "Stress test",
+      "label": "Stress test",
+      "plain": "A test of what adverse conditions would do to a bank and what resources it would need to absorb large losses. It ranges from changing one factor to a scenario across the whole bank.",
+      "workflow": "Running the scenarios through the models, collecting results from every business line and setting out which assumptions drive them.",
+      "person": "Challenging the result. The board holds ultimate responsibility, and any judgement laid over a model is justified, documented and open to challenge.",
+      "basis": "Basel Committee, guidelines on stress testing (RMA30), paragraphs 30.13 and 30.50",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Risk",
+        "Finance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Basel Committee, guidelines on stress testing (RMA30), paragraphs 30.1 and 30.2",
+          "url": "https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/rma/30"
+        }
+      ],
+      "basisUrl": "https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/rma/30",
+      "basisStatus": "confirmed",
+      "related": [
+        "liquidity-coverage-ratio",
+        "interest-rate-risk"
+      ]
+    },
+    {
+      "n": 22,
+      "id": "common-equity-tier-1",
+      "station": 5,
+      "name": "Common Equity Tier 1",
+      "label": "Common Equity Tier 1",
+      "plain": "The highest quality of capital a bank holds, mainly its shares and retained earnings, which absorbs losses as soon as they occur. A bank must keep at least 4.5% of its risk-weighted assets in it.",
+      "workflow": "Assembling the capital figure from the ledgers, applying the required deductions and reconciling it to the published accounts.",
+      "person": "The decisions that move it: dividends, new shares and how much room to keep above the minimum.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance",
+        "Risk"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "BIS, FSI Executive Summary on the definition of capital in Basel III",
+          "url": "https://www.bis.org/fsi/fsisummaries/defcap_b3.htm"
+        },
+        {
+          "label": "Basel Framework, RBC20, paragraph 20.1",
+          "url": "https://www.bis.org/committees/bcbs/basel-framework/standard/rbc?allChapters=true"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": []
+    },
+    {
+      "n": 23,
+      "id": "risk-weighted-assets",
+      "station": 5,
+      "name": "Risk-weighted assets",
+      "label": "Risk-weighted assets",
+      "plain": "A bank's exposures, each weighted for how risky it is, added up across credit, market and operational risk. It is the base that every capital ratio is measured against.",
+      "workflow": "Applying the weights to every exposure, reconciling the total to the ledgers and explaining what moved since the last period.",
+      "person": "The choice of method. A bank's own models need its supervisor's approval, and a floor ties the result to the standard method.",
+      "basis": "Basel Framework, RBC20, paragraphs 20.3 and 20.4",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance",
+        "Risk"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Basel Framework, RBC20, paragraphs 20.1 to 20.4",
+          "url": "https://www.bis.org/committees/bcbs/basel-framework/standard/rbc?allChapters=true"
+        }
+      ],
+      "basisUrl": "https://www.bis.org/committees/bcbs/basel-framework/standard/rbc?allChapters=true",
+      "basisStatus": "confirmed",
+      "related": [
+        "credit-risk",
+        "operational-risk"
+      ]
+    },
+    {
+      "n": 24,
+      "id": "risk-data-aggregation",
+      "station": 5,
+      "name": "Risk data aggregation",
+      "label": "Risk data aggregation",
+      "plain": "Defining, gathering and processing a bank's risk data so that it can report its exposures quickly and accurately, across every unit, and measure them against its risk appetite.",
+      "workflow": "Mapping the same data across systems, reconciling the totals and recording each manual step that remains.",
+      "person": "Knowing the limits of the numbers. The board and senior management approve the framework and are expected to know what the reports leave out.",
+      "basis": "Basel Framework, SRP36, paragraphs 36.20 to 36.23",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance",
+        "Risk"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Basel Framework, SRP36, paragraph 36.16",
+          "url": "https://www.bis.org/committees/bcbs/basel-framework/standard/srp?allChapters=true"
+        },
+        {
+          "label": "BIS, FSI Executive Summary on risk data aggregation and risk reporting",
+          "url": "https://www.bis.org/fsi/fsisummaries/rdarr.htm"
+        }
+      ],
+      "basisUrl": "https://www.bis.org/committees/bcbs/basel-framework/standard/srp?allChapters=true",
+      "basisStatus": "confirmed",
+      "related": []
+    },
+    {
+      "n": 25,
+      "id": "recovery-plan",
+      "station": 5,
+      "name": "Recovery plan",
+      "label": "Recovery plan",
+      "plain": "The plan a bank prepares and keeps ready for severe stress that threatens its survival, with the options it could take to restore its position.",
+      "workflow": "Tracking the recovery indicators against their thresholds and warning early when one is close.",
+      "person": "Activating the plan. In Malaysia, the board approves the plan, and a breached threshold goes to senior management, who decide with the board whether to act.",
+      "basis": "Bank Negara Malaysia, Recovery Planning, paragraphs 12.2 and 12.7",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Risk",
+        "Finance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Bank Negara Malaysia, Recovery Planning, paragraph 5.2",
+          "url": "https://www.bnm.gov.my/news/policy-document-on-recovery-planning/"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/news/policy-document-on-recovery-planning/",
+      "basisStatus": "confirmed",
+      "related": []
+    }
+  ],
+  "relatedApproved": true
+}

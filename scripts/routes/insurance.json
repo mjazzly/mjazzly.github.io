@@ -1,0 +1,790 @@
+{
+  "industry": "insurance",
+  "name": "Insurance",
+  "draft": false,
+  "note": "Route content. Each stop gives a term in plain words with its source, where an AI workflow fits, and what stays with a person.",
+  "stations": [
+    {
+      "id": 1,
+      "name": "Selling and joining",
+      "lines": [
+        "Selling",
+        "and joining"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Underwriting and the policy",
+      "lines": [
+        "Underwriting",
+        "and the policy"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Claims",
+      "lines": [
+        "Claims"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Sharing the risk",
+      "lines": [
+        "Sharing",
+        "the risk"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Finance and oversight",
+      "lines": [
+        "Finance",
+        "and oversight"
+      ]
+    }
+  ],
+  "functions": [
+    "Distribution",
+    "Product",
+    "Underwriting",
+    "Operations",
+    "Claims",
+    "Customer service",
+    "Finance and actuarial",
+    "Risk and compliance"
+  ],
+  "stops": [
+    {
+      "n": 1,
+      "id": "intermediary",
+      "station": 1,
+      "name": "Insurance intermediary",
+      "label": "Intermediary",
+      "plain": "A person or firm that takes part in arranging insurance between a customer and an insurer. Agents and brokers are the two common kinds.",
+      "workflow": "Preparing the record of a sales conversation: the needs the customer stated, the products discussed and the documents handed over.",
+      "person": "The advice. A recommendation comes from someone registered to give it, who answers for it.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Distribution",
+        "Risk and compliance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IAIS Glossary",
+          "url": "https://www.iais.org/glossary/"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": [
+        "product-disclosure-sheet",
+        "fair-treatment"
+      ]
+    },
+    {
+      "n": 2,
+      "id": "duty-of-disclosure",
+      "station": 1,
+      "name": "Duty of disclosure",
+      "label": "Duty of disclosure",
+      "plain": "What a customer owes the insurer in the way of information before cover starts. In Malaysia, a consumer must take reasonable care to give no false or misleading answer to the questions the insurer asks.",
+      "workflow": "Checking a completed proposal form for blanks, answers that conflict with each other and fields that cannot be read.",
+      "person": "The answers are the customer's own. A gap goes back to the customer. In Malaysia, an answer left blank that the insurer does not follow up is treated as waived.",
+      "basis": "Financial Services Act (Malaysia), Schedule 9, paragraph 5",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Underwriting",
+        "Operations"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Financial Services Act (Malaysia), Schedule 9, paragraph 5",
+          "url": "https://www.bnm.gov.my/media/uffnswgb/financial-services-act-2013.pdf"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/media/uffnswgb/financial-services-act-2013.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "underwriting"
+      ]
+    },
+    {
+      "n": 3,
+      "id": "product-disclosure-sheet",
+      "station": 1,
+      "name": "Product disclosure sheet",
+      "label": "Disclosure sheet",
+      "plain": "A short document a customer receives before buying, which sets out the main facts of a product so it can be understood and compared.",
+      "workflow": "Comparing each statement in a draft sheet with the policy wording and listing every statement that has no matching clause.",
+      "person": "Sign off. In Malaysia, senior management makes sure a proper process is in place for developing and reviewing what a customer is told.",
+      "basis": "Bank Negara Malaysia, Product Transparency and Disclosure, paragraph 8.5",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Product",
+        "Risk and compliance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Bank Negara Malaysia, Product Transparency and Disclosure, paragraph 16",
+          "url": "https://www.bnm.gov.my/-/pd-ptd1224"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-ptd1224",
+      "basisStatus": "confirmed",
+      "related": [
+        "intermediary",
+        "exclusion"
+      ]
+    },
+    {
+      "n": 4,
+      "id": "customer-due-diligence",
+      "station": 1,
+      "name": "Customer due diligence",
+      "label": "Due diligence",
+      "plain": "The checks an insurer makes to know who a customer is, and who stands behind the policy, at the start of the relationship and while it lasts.",
+      "workflow": "Reading identity documents, comparing names with screening lists and collecting the evidence into one file for a reviewer.",
+      "person": "The decision on a possible match, and any report of suspicion. In Malaysia, the compliance officer weighs the grounds for suspicion and decides whether to report.",
+      "basis": "Bank Negara Malaysia, policy document on money laundering controls, paragraphs 22.2.3 and 27.4.8",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Risk and compliance",
+        "Operations"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Bank Negara Malaysia, policy document on money laundering controls, section 14B",
+          "url": "https://www.bnm.gov.my/-/pd-amlcftcpftfs-fi"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-amlcftcpftfs-fi",
+      "basisStatus": "confirmed",
+      "related": []
+    },
+    {
+      "n": 5,
+      "id": "underwriting",
+      "station": 2,
+      "name": "Underwriting",
+      "label": "Underwriting",
+      "plain": "Assessing a risk, deciding whether to accept it, placing it in a class and setting its price.",
+      "workflow": "Summarising long submissions and medical files for the underwriter, and comparing photos of a property with the details on the application.",
+      "person": "The accept or decline decision on any case outside the standard ones.",
+      "basis": "American Academy of Actuaries, AI Use Cases in Insurance and Pension",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Underwriting"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "NAIC Glossary",
+          "url": "https://content.naic.org/glossary-insurance-terms"
+        }
+      ],
+      "basisUrl": "https://actuary.org/wp-content/uploads/2026/06/AIuseCases.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "duty-of-disclosure",
+        "endorsement",
+        "reinsurance"
+      ]
+    },
+    {
+      "n": 6,
+      "id": "premium",
+      "station": 2,
+      "name": "Premium",
+      "label": "Premium",
+      "plain": "The amount a policyholder pays the insurer for taking on the risk.",
+      "workflow": "Running the calculations behind a rate review faster, and showing a customer which factors moved their price.",
+      "person": "The rate decision. It rests on actuarial judgement and on what the regulator requires.",
+      "basis": "American Academy of Actuaries, AI Use Cases in Insurance and Pension",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance and actuarial",
+        "Underwriting"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "NAIC Glossary",
+          "url": "https://content.naic.org/glossary-insurance-terms"
+        }
+      ],
+      "basisUrl": "https://actuary.org/wp-content/uploads/2026/06/AIuseCases.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "lapse-and-renewal",
+        "loss-and-combined-ratio"
+      ]
+    },
+    {
+      "n": 7,
+      "id": "exclusion",
+      "station": 2,
+      "name": "Exclusion",
+      "label": "Exclusion",
+      "plain": "A cause of loss or an event that the policy states it does not cover.",
+      "workflow": "Finding the exclusion clauses that bear on a claim and placing the wording beside the facts of the claim.",
+      "person": "Deciding that an exclusion applies. In Malaysia, a general insurer that rejects a claim tells the claimant in writing, with reasons.",
+      "basis": "Bank Negara Malaysia, Claims Settlement Practices, paragraph 10.26",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Claims",
+        "Product"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "HMRC General Insurance Manual",
+          "url": "https://www.gov.uk/hmrc-internal-manuals/general-insurance-manual/gim99999"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-csp24",
+      "basisStatus": "confirmed",
+      "related": [
+        "product-disclosure-sheet",
+        "claims-assessment"
+      ]
+    },
+    {
+      "n": 8,
+      "id": "endorsement",
+      "station": 2,
+      "name": "Endorsement",
+      "label": "Endorsement",
+      "plain": "A written change to a policy already in force. Where the endorsement and the original wording differ, the endorsement applies.",
+      "workflow": "Turning a change request, such as a new address or an added driver, into a draft endorsement with the before and after side by side.",
+      "person": "Approval of any change that alters the risk or the price.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Operations"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "NAIC Glossary",
+          "url": "https://content.naic.org/glossary-insurance-terms"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": [
+        "underwriting"
+      ]
+    },
+    {
+      "n": 9,
+      "id": "lapse-and-renewal",
+      "station": 2,
+      "name": "Lapse and renewal",
+      "label": "Lapse and renewal",
+      "plain": "A policy lapses when the premium due is left unpaid and cover ends. Renewal continues cover beyond the original term.",
+      "workflow": "Estimating which policies are likely to lapse and preparing the reminders.",
+      "person": "What is offered to keep a customer, and the extra care owed to a customer in a vulnerable position.",
+      "basis": "Bank Negara Malaysia, Fair Treatment of Financial Consumers, paragraphs 16.1 to 16.28",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Operations",
+        "Customer service"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "NAIC Glossary, \"lapse\"",
+          "url": "https://content.naic.org/glossary-insurance-terms"
+        },
+        {
+          "label": "HMRC General Insurance Manual, \"renewal\"",
+          "url": "https://www.gov.uk/hmrc-internal-manuals/general-insurance-manual/gim99999"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-ftfc",
+      "basisStatus": "confirmed",
+      "related": [
+        "premium"
+      ]
+    },
+    {
+      "n": 10,
+      "id": "claim-notification",
+      "station": 3,
+      "name": "Claim notification",
+      "label": "Claim notification",
+      "plain": "The point at which a claimant first tells the insurer about a loss. The industry calls it first notice of loss.",
+      "workflow": "Reading the forms, photos and reports as they arrive, filling the claim record and preparing the acknowledgement.",
+      "person": "Contact with the claimant. In Malaysia, the acknowledgement names a person the claimant can reach.",
+      "basis": "Bank Negara Malaysia, Claims Settlement Practices, paragraph 10.4",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Claims",
+        "Customer service"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Bank Negara Malaysia, Claims Settlement Practices",
+          "url": "https://www.bnm.gov.my/-/pd-csp24"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-csp24",
+      "basisStatus": "confirmed",
+      "related": []
+    },
+    {
+      "n": 11,
+      "id": "claims-assessment",
+      "station": 3,
+      "name": "Claims assessment",
+      "label": "Claims assessment",
+      "plain": "Working out whether a claim is covered and how much is payable.",
+      "workflow": "Sorting claims by size, complexity and risk so that simple claims move quickly.",
+      "person": "Large, unusual or flagged claims, and every rejection. In Malaysia, a rejection goes to the claimant in writing, with reasons.",
+      "basis": "Bank Negara Malaysia, Claims Settlement Practices, paragraphs 10.26 and 11.14",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Claims"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Bank Negara Malaysia, Claims Settlement Practices",
+          "url": "https://www.bnm.gov.my/-/pd-csp24"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-csp24",
+      "basisStatus": "confirmed",
+      "related": [
+        "exclusion",
+        "subrogation",
+        "insurance-fraud"
+      ]
+    },
+    {
+      "n": 12,
+      "id": "loss-adjuster",
+      "station": 3,
+      "name": "Loss adjuster",
+      "label": "Loss adjuster",
+      "plain": "An independent specialist who investigates a claim and recommends how it should be settled.",
+      "workflow": "Drafting the report from site notes and photos, and comparing a repair estimate with a parts and labour database.",
+      "person": "The inspection and the recommendation. In Malaysia, an insurer that departs from an adjuster's recommendation records its reasons.",
+      "basis": "Bank Negara Malaysia, Claims Settlement Practices, paragraphs 10.24 and 10.25",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Claims"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "HMRC General Insurance Manual",
+          "url": "https://www.gov.uk/hmrc-internal-manuals/general-insurance-manual/gim99999"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-csp24",
+      "basisStatus": "confirmed",
+      "related": []
+    },
+    {
+      "n": 13,
+      "id": "outsourcing",
+      "station": 3,
+      "name": "Outsourcing",
+      "label": "Outsourcing",
+      "plain": "An arrangement where another firm carries out work the insurer would otherwise do itself.",
+      "workflow": "Tracking each provider against its service levels and gathering the evidence for reviews. An AI tool bought from a vendor can itself count as outsourcing.",
+      "person": "Responsibility. The insurer answers for outsourced work as if it had done the work itself.",
+      "basis": "IAIS, Application Paper on the supervision of artificial intelligence, paragraphs 48 and 49",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Operations",
+        "Risk and compliance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IAIS Glossary",
+          "url": "https://www.iais.org/glossary/"
+        }
+      ],
+      "basisUrl": "https://www.iais.org/2025/07/the-iais-publishes-application-paper-on-the-supervision-of-artificial-intelligence/",
+      "basisStatus": "confirmed",
+      "related": [
+        "bordereau"
+      ]
+    },
+    {
+      "n": 14,
+      "id": "subrogation",
+      "station": 3,
+      "name": "Subrogation",
+      "label": "Subrogation",
+      "plain": "After paying a claim, the insurer's right to stand in the claimant's place and recover the amount from the party that caused the loss.",
+      "workflow": "Reading claim files to find the cases where a third party is liable.",
+      "person": "The decision to pursue a recovery, which weighs the amount against the relationship.",
+      "basis": "American Academy of Actuaries, AI Use Cases in Insurance and Pension",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Claims",
+        "Finance and actuarial"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "NAIC Glossary",
+          "url": "https://content.naic.org/glossary-insurance-terms"
+        }
+      ],
+      "basisUrl": "https://actuary.org/wp-content/uploads/2026/06/AIuseCases.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "claims-assessment"
+      ]
+    },
+    {
+      "n": 15,
+      "id": "insurance-fraud",
+      "station": 3,
+      "name": "Insurance fraud",
+      "label": "Fraud",
+      "plain": "Deception meant to gain an advantage, by an act or by leaving something out. A policyholder, a claimant, an intermediary or someone inside the insurer can commit it.",
+      "workflow": "Flagging claims that match known fraud indicators so that they receive a closer look.",
+      "person": "The investigation and the finding. In Malaysia, a general insurer investigates suspected fraud promptly and reports it to the police and the regulator.",
+      "basis": "Bank Negara Malaysia, Claims Settlement Practices, paragraph 8.16",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Claims",
+        "Risk and compliance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IAIS Insurance Core Principle 21",
+          "url": "https://www.iais.org/icp-online-tool/13532-icp-21-countering-fraud-in-insurance/"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/pd-csp24",
+      "basisStatus": "confirmed",
+      "related": [
+        "claims-assessment"
+      ]
+    },
+    {
+      "n": 16,
+      "id": "claims-reserve",
+      "station": 3,
+      "name": "Claims reserve and IBNR",
+      "label": "Reserve and IBNR",
+      "plain": "Funds set aside for claims that have happened and are still unpaid. IBNR, incurred but not reported, is the part held for losses that have yet to reach the insurer.",
+      "workflow": "Summarising claim information and showing trends across product lines and regions.",
+      "person": "The estimate. AI output is one input among several that an actuary weighs.",
+      "basis": "American Academy of Actuaries, AI Use Cases in Insurance and Pension",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance and actuarial"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "NAIC Glossary",
+          "url": "https://content.naic.org/glossary-insurance-terms"
+        }
+      ],
+      "basisUrl": "https://actuary.org/wp-content/uploads/2026/06/AIuseCases.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "loss-and-combined-ratio",
+        "technical-provisions"
+      ]
+    },
+    {
+      "n": 17,
+      "id": "complaint",
+      "station": 3,
+      "name": "Complaint",
+      "label": "Complaint",
+      "plain": "A customer's statement of dissatisfaction, whether it is justified or not, which the insurer must record, look into and answer.",
+      "workflow": "Sorting incoming complaints by subject and urgency, tracking each one to its reply date and drafting a first response for review.",
+      "person": "The reply on a disputed decision. A customer can always reach a person.",
+      "basis": "IAIS, Application Paper on the supervision of artificial intelligence, paragraphs 74 to 76",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Customer service",
+        "Risk and compliance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Bank Negara Malaysia, Complaints Handling, paragraph 5.2",
+          "url": "https://www.bnm.gov.my/-/pd-complaints25"
+        }
+      ],
+      "basisUrl": "https://www.iais.org/2025/07/the-iais-publishes-application-paper-on-the-supervision-of-artificial-intelligence/",
+      "basisStatus": "confirmed",
+      "related": [
+        "fair-treatment"
+      ]
+    },
+    {
+      "n": 18,
+      "id": "reinsurance",
+      "station": 4,
+      "name": "Reinsurance",
+      "label": "Reinsurance",
+      "plain": "Insurance bought by an insurer. The insurer pays a premium to a reinsurer, which takes on part or all of its losses.",
+      "workflow": "Drawing the terms out of reinsurance contracts into one comparable table, and matching recoveries due against claims paid.",
+      "person": "How much risk to keep and which reinsurers to rely on.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance and actuarial"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "NAIC Glossary",
+          "url": "https://content.naic.org/glossary-insurance-terms"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": [
+        "underwriting",
+        "bordereau",
+        "risk-based-capital"
+      ]
+    },
+    {
+      "n": 19,
+      "id": "treaty-and-facultative",
+      "station": 4,
+      "name": "Treaty and facultative reinsurance",
+      "label": "Treaty and facultative",
+      "plain": "A treaty is agreed in advance and covers a whole category of risks. Facultative reinsurance is arranged for one risk at a time.",
+      "workflow": "Checking whether a new risk falls inside a treaty's terms, and assembling the information pack for a facultative placement.",
+      "person": "Negotiating and accepting the terms.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Underwriting",
+        "Finance and actuarial"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "NAIC Glossary",
+          "url": "https://content.naic.org/glossary-insurance-terms"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": []
+    },
+    {
+      "n": 20,
+      "id": "bordereau",
+      "station": 4,
+      "name": "Bordereau",
+      "label": "Bordereau",
+      "plain": "A detailed list of individual risks or claims that one party sends to another under a reinsurance or delegated arrangement.",
+      "workflow": "Each sender uses its own columns and layout. A workflow maps them to one standard, checks the totals and lists the rows that fail.",
+      "person": "The rows that do not reconcile, and approval before the data is released.",
+      "basis": "Lloyd's, Delegated Data Manager Claims Bordereaux Standard Operating Procedure, the Approval role",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Operations",
+        "Finance and actuarial"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "HMRC General Insurance Manual",
+          "url": "https://www.gov.uk/hmrc-internal-manuals/general-insurance-manual/gim99999"
+        }
+      ],
+      "basisUrl": "https://assets.lloyds.com/media/56a9ff58-90c5-4e5d-bd2e-c1b25cec647b/Claims%20Bordereaux%20Standard%20Operating%20Procedure%20SOP.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "outsourcing",
+        "reinsurance"
+      ]
+    },
+    {
+      "n": 21,
+      "id": "loss-and-combined-ratio",
+      "station": 5,
+      "name": "Loss ratio and combined ratio",
+      "label": "Loss and combined ratio",
+      "plain": "The loss ratio is the share of earned premium that goes to claims. The combined ratio adds the expense ratio to it.",
+      "workflow": "Answering questions about the ratios from one agreed definition, so that two teams asking the same question receive the same number.",
+      "person": "The definition of each measure, and the explanation of why it moved.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance and actuarial"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "NAIC Glossary",
+          "url": "https://content.naic.org/glossary-insurance-terms"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": [
+        "premium",
+        "claims-reserve"
+      ]
+    },
+    {
+      "n": 22,
+      "id": "technical-provisions",
+      "station": 5,
+      "name": "Technical provisions",
+      "label": "Technical provisions",
+      "plain": "The amount an insurer holds to meet its obligations to policyholders: a current estimate of those obligations plus a margin.",
+      "workflow": "Collecting the inputs, checking data quality and documenting each calculation run.",
+      "person": "The assumptions and the sign off.",
+      "basis": null,
+      "basisType": "judgement",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance and actuarial"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IAIS Glossary",
+          "url": "https://www.iais.org/glossary/"
+        }
+      ],
+      "basisUrl": null,
+      "basisStatus": null,
+      "related": [
+        "claims-reserve",
+        "risk-based-capital"
+      ]
+    },
+    {
+      "n": 23,
+      "id": "ifrs-17",
+      "station": 5,
+      "name": "IFRS 17",
+      "label": "IFRS 17",
+      "plain": "The international accounting standard for insurance contracts. Profit is recognised over the period in which the insurer provides the service.",
+      "workflow": "Tracing each reported figure back to its source data and drafting the disclosure notes for review.",
+      "person": "The accounting judgements, which the standard requires an insurer to disclose.",
+      "basis": "IFRS 17, disclosure of significant judgements, from paragraph 117",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance and actuarial"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IFRS Foundation, IFRS 17",
+          "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-17-insurance-contracts.html"
+        }
+      ],
+      "basisUrl": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-17-insurance-contracts.html",
+      "basisStatus": "confirmed",
+      "related": []
+    },
+    {
+      "n": 24,
+      "id": "risk-based-capital",
+      "station": 5,
+      "name": "Risk-based capital",
+      "label": "Risk-based capital",
+      "plain": "A rule that ties the capital an insurer must hold to the risks it carries, reported as capital available divided by capital required.",
+      "workflow": "Preparing the regulatory return: gathering the figures, running the checks and explaining the movements since the last period.",
+      "person": "Decisions on capital. In Malaysia, the board sets the insurer's own target level and makes sure a capital plan is in place.",
+      "basis": "Bank Negara Malaysia, Risk-Based Capital Framework for Insurers, paragraph 23.3",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Finance and actuarial",
+        "Risk and compliance"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "Bank Negara Malaysia, Risk-Based Capital Framework for Insurers",
+          "url": "https://www.bnm.gov.my/media/jyebpgsp/rbc-policy-document.pdf"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/media/jyebpgsp/rbc-policy-document.pdf",
+      "basisStatus": "confirmed",
+      "related": [
+        "reinsurance",
+        "technical-provisions"
+      ]
+    },
+    {
+      "n": 25,
+      "id": "fair-treatment",
+      "station": 5,
+      "name": "Fair treatment of customers",
+      "label": "Fair treatment",
+      "plain": "The duty to treat customers fairly, from before a contract is signed until every obligation under it has been met.",
+      "workflow": "Keeping a record of each automated decision that affects a customer, with its reasons, so the outcome can be explained, challenged and corrected.",
+      "person": "Accountability. In Malaysia, the central bank expects the board to oversee how AI is used and to hold management to account for the outcomes.",
+      "basis": "Bank Negara Malaysia, Feedback Statement on AI in the Malaysian Financial Sector",
+      "basisType": "rule or paper",
+      "sourceStatus": "confirmed",
+      "functions": [
+        "Risk and compliance",
+        "Customer service"
+      ],
+      "approved": true,
+      "sources": [
+        {
+          "label": "IAIS Insurance Core Principle 19",
+          "url": "https://www.iais.org/icp-online-tool/13530-icp-19-conduct-of-business/"
+        },
+        {
+          "label": "Bank Negara Malaysia, Fair Treatment of Financial Consumers",
+          "url": "https://www.bnm.gov.my/-/pd-ftfc"
+        }
+      ],
+      "basisUrl": "https://www.bnm.gov.my/-/fs-aifs26",
+      "basisStatus": "confirmed",
+      "related": [
+        "intermediary",
+        "complaint"
+      ]
+    }
+  ],
+  "relatedApproved": true
+}

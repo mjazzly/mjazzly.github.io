@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Routes (routes.html only, after night.css): an industry's terms as one line of stations and stops.
+   Every colour is a token of the sky (night.css). Gold marks the stop point, the chosen stop and the key words of the
+   heading, and nothing else on this page. The layout is chosen by routes.js from the room each name needs, and named
+   on the stage: is-wide (the line runs across, the open stop beside it), is-side (the line runs down, the open stop
+   beside it: an upright tablet) and is-sheet (the line runs down, the open stop rises as a sheet: a phone).
+   ========================================================================== */
+html.rt-js .rt-list{display:none}
+html:not(.rt-js) .rt-stage{display:none}
+
+/* ---------- The arrival: short, so the whole route is in the first screen ---------- */
+html{overflow-anchor:none}   /* the script scrolls to the open stop; the browser adds no shift of its own as the band folds */
+header.arrival{min-height:0;--field-from:.58}
+header.arrival::after{height:40px}
+.arrival-in{padding-top:6px;padding-bottom:22px}
+.arrival h1{font-size:clamp(30px,3.2vw,42px);margin:8px 0;text-wrap:balance}
+.arrival h1 em{white-space:nowrap}
+.arrival-line{font-size:16.5px;font-weight:500;text-wrap:pretty}
+.arrival-in > .arrival-line{max-width:min(620px,var(--band-words))}
+.arrival-line b{color:var(--sky-heading)}
+.thread-knots{margin-top:10px}
+@media(max-width:899.98px){
+  .arrival-in{padding-top:8px;padding-bottom:112px}
+  .arrival h1{font-size:clamp(30px,5vw,38px)}
+}
+/* a stop is open: the line, the knots and the field step aside, and the route takes the screen */
+.arrival-line,.thread-knots{max-height:16em;transition:max-height .45s cubic-bezier(.2,.7,.2,1),margin .45s cubic-bezier(.2,.7,.2,1),opacity .25s}
+.arrival-in{transition:padding .45s cubic-bezier(.2,.7,.2,1)}
+.arrival-field,.arrival-seam{transition:opacity .25s}
+html.rt-fold .arrival-line,html.rt-fold .thread-knots{max-height:0;margin-top:0;margin-bottom:0;opacity:0;overflow:hidden;visibility:hidden}
+html.rt-fold .arrival-in{padding-bottom:14px}
+html.rt-fold .arrival h1{max-width:none}   /* the field is away, so the title has the whole width and stays on one line wherever it fits */
+html:is(.rt-fold,.rt-redraw) :is(.arrival-field,.arrival-seam){opacity:0}
+html.rt-still :is(.arrival-line,.thread-knots,.arrival-in,.arrival-field,.arrival-seam,.rt-stage,.rt-panel){transition:none}
+
+/* ---------- The stage ---------- */
+.rt-stage{position:relative;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 0;--panel-w:430px;transition:grid-template-columns .65s cubic-bezier(.2,.7,.2,1);background:var(--sky-band)}
+.rt-stage.is-open:not(.is-sheet){grid-template-columns:minmax(0,1fr) var(--panel-w)}
+.rt-map{position:relative;min-width:0;overflow:hidden}
+.is-wide .rt-map,.is-wide .rt-panel{height:clamp(440px,calc(100vh - var(--rt-top,267px) - 8px),700px)}
+.rt-svg{display:block;width:100%;height:100%}
+.is-side .rt-svg,.is-sheet .rt-svg{width:min(100%,var(--w,360px));height:auto;margin:0 auto;padding:10px 0 0;box-sizing:content-box}
+.rt-line{fill:none;stroke:var(--sky-link-line);stroke-width:3;stroke-linecap:round}
+.rt-done{fill:none;stroke:var(--sky-silver);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
+.rt-stn,.rt-stop{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rt-stn:focus,.rt-stop:focus,.rt-stn:focus-visible,.rt-stop:focus-visible{outline:none}
+.rt-hit{fill:transparent}
+.rt-stn .c{fill:var(--sky-bg);stroke:var(--sky-silver);stroke-width:3}
+.rt-stn text{font-family:var(--sans);font-weight:700;font-size:calc(max(14px*var(--u,1),15px)*var(--k,1));fill:var(--sky-heading)}
+.rt-stn .cnt{font-family:var(--mono);font-weight:400;font-size:calc(max(12px*var(--u,1),11px)*var(--k,1));fill:var(--sky-kick)}
+.rt-stop .d{fill:var(--sky-silver);transition:fill .3s}
+/* names never go under 12px on the screen: --u is how many of the drawing's units one pixel is */
+.rt-stop text{font-family:var(--sans);font-weight:500;font-size:calc(max(12px*var(--u,1),12px)*var(--k,1));fill:var(--sky-text);transition:fill .45s}
+:is(.is-side,.is-sheet) .rt-stop text{font-size:calc(14px*var(--k,1))}
+:is(.is-side,.is-sheet) .rt-stn text{font-size:calc(16px*var(--k,1))}
+:is(.is-open,.is-side,.is-sheet) .rt-stop text{fill:var(--sky-soft)}
+.rt-focus{fill:none;stroke:var(--ice);stroke-width:2;opacity:0}
+:is(.rt-stn,.rt-stop):focus-visible .rt-focus{opacity:1}
+@media(hover:hover){ .rt-stop:hover text{fill:var(--sky-heading)} .rt-stop:hover .d{fill:var(--sky-heading)} .rt-stn:hover .c{stroke:var(--sky-heading)} .rt-stop.is-on:hover .d{fill:var(--sky-mark)} }
+.rt-stop:focus-visible text{fill:var(--sky-heading)}
+/* the stop point: a plain gold dot over the seams' soft halo */
+.rt-halo{opacity:0;transform-box:fill-box;transform-origin:center}
+.rt-stop.is-on .rt-halo{opacity:1}
+.rt-stop.is-on .d{fill:var(--sky-mark)}
+.rt-stop.is-on text{fill:var(--sky-heading);font-weight:700}
+.rt-stop.is-catch:not(.is-on) .rt-halo{animation:rt-catch 1.2s ease-out}
+.rt-stop.is-catch:not(.is-on) .d{animation:rt-gold 1.2s ease-out}
+@keyframes rt-catch{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+@keyframes rt-gold{0%,100%{fill:var(--sky-silver)}25%,60%{fill:var(--sky-mark)}}
+.rt-light,.rt-ties{pointer-events:none}   /* a light halts on a stop; the press is the stop's */
+.rt-light .core{fill:var(--ice)}
+.rt-light .glow{fill:var(--ice);opacity:.2}
+
+/* the marks in words: the legend, the panel and the list */
+.rt-m{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;background:var(--sky-silver)}
+.rt-m.person{background:var(--sky-mark);box-shadow:0 0 9px 4px rgba(var(--sky-mark-rgb),.28)}
+.rt-legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--sky-soft)}
+.rt-legend span{display:inline-flex;align-items:center;gap:10px}
+.rt-hint{font-family:var(--mono);font-size:12px;color:var(--sky-kick)}
+@media(hover:none){ .rt-hint span{display:none} }
+.is-wide .rt-legend{position:absolute;left:32px;bottom:18px}
+.is-wide .rt-hint{position:absolute;right:32px;bottom:18px}
+.is-open .rt-hint{display:none}
+:is(.is-side,.is-sheet) .rt-legend{padding:14px 20px 0;justify-content:center}
+:is(.is-side,.is-sheet) .rt-hint{padding:12px 20px 30px;text-align:center}
+.is-side.is-open .rt-legend{padding-bottom:34px}
+
+.rt-pill{font:inherit;font-size:13.5px;font-weight:600;color:var(--sky-pill-fg);background:var(--sky-pill-bg);border:0;border-radius:999px;padding:7px 14px;cursor:pointer;transition:background-color .15s}
+.rt-pill:hover{background:var(--sky-pill-hover-bg)}
+.rt-pill[aria-pressed="true"]{background:var(--sky-heading);color:var(--sky-bg)}
+.is-wide .rt-back{position:absolute;left:32px;top:14px;z-index:1}
+/* ---------- Finding a stop: the search and the functions, in one row above the route ---------- */
+.rt-find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.is-wide .rt-find{position:absolute;left:32px;right:32px;top:14px;z-index:1}
+.rt-switch,.rt-lens{display:flex;gap:6px;flex-wrap:wrap}
+.rt-search{position:relative;flex:0 1 200px}
+.rt-search .ic{position:absolute;left:13px;top:50%;width:15px;height:15px;margin-top:-7.5px;color:var(--sky-soft);pointer-events:none}
+.rt-q{font:inherit;font-size:13.5px;font-weight:500;width:100%;box-sizing:border-box;height:36px;border:0;border-radius:999px;padding:0 14px 0 36px;background:var(--sky-pill-bg);color:var(--sky-heading);-webkit-appearance:none;appearance:none}
+.rt-q:focus-visible{outline:3px solid var(--sky-focus);outline-offset:2px}
+.rt-q::placeholder{color:var(--sky-soft);opacity:1}
+.rt-q::-webkit-search-cancel-button{-webkit-appearance:none}
+.rt-lens .rt-pill{font-size:13px;padding:0 12px;height:36px;white-space:nowrap}
+.rt-lens .rt-pill span{display:none;font-family:var(--mono);font-weight:500;font-size:12px;margin-left:7px}
+.rt-lens .rt-pill[aria-pressed="true"] span{display:inline}
+.rt-got{display:flex;align-items:center;gap:12px;min-height:36px;font-family:var(--mono);font-size:12.5px;color:var(--sky-soft)}
+.rt-got .rt-pill{font-family:var(--sans)}
+/* on a wide screen the functions stand on a row of their own, under the switch and the search */
+.is-wide:not(.is-open) .rt-lens{flex:1 1 100%}
+/* and on a phone the switch stands two by two; at larger text its buttons wrap as they need */
+@media(max-width:479.98px){
+  .rt-stage:not(.is-large) .rt-switch{display:grid;grid-template-columns:1fr 1fr;flex:1 1 100%}
+  .rt-switch .rt-pill{min-height:40px}
+}
+.rt-got[hidden],.rt-lens[hidden],.rt-got .rt-pill[hidden]{display:none}
+/* with a stop open on a laptop the row steps aside; a function that is on stays in sight, and pressing it lets go */
+.is-wide.is-open .rt-find{left:154px;right:auto}
+.is-wide.is-open :is(.rt-search,.rt-got,.rt-lens .rt-pill:not([aria-pressed="true"])){display:none}
+:is(.is-side,.is-sheet) .rt-find{padding:20px 20px 0;max-width:560px;margin:0 auto}
+:is(.is-side,.is-sheet) .rt-search{flex:1 1 100%}
+:is(.is-side,.is-sheet) .rt-q{height:44px}
+/* on a narrow screen the functions run off to the side and scroll there, so the route stays near the top */
+:is(.is-side,.is-sheet) .rt-lens{flex:1 1 100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:3px 20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px calc(100% - 44px),transparent)}
+:is(.is-side,.is-sheet) .rt-lens::-webkit-scrollbar{display:none}
+:is(.is-side,.is-sheet) .rt-lens .rt-pill{flex:none;height:40px;padding:0 15px}
+@media(hover:none),(max-width:899.98px){ .rt-q{font-size:16px} }   /* under 16px a phone zooms the page when the field is touched */
+/* what is found is white with a larger dot; what is not steps back and stays readable */
+.is-lit .rt-stop:not(.is-hit,.is-on) .d{fill-opacity:.45}
+.is-lit .rt-stop:not(.is-hit,.is-on,.is-kin) text{fill:var(--sky-kick)}
+.rt-stop .d{transform-box:fill-box;transform-origin:center}
+.rt-stop:is(.is-hit,.is-kin):not(.is-on) .d{fill:var(--sky-heading);transform:scale(1.25)}
+.rt-stop:is(.is-hit,.is-kin):not(.is-on) text{fill:var(--sky-heading);font-weight:600}
+.rt-stop.is-pick text{text-decoration:underline;text-underline-offset:4px}
+/* the lines from the open stop to the stops related to it */
+.rt-ties path{fill:none;stroke:var(--ice);stroke-width:1.5;stroke-opacity:.75;stroke-linecap:round}
+.rt-rel{font-size:14px;line-height:1.5;color:var(--sky-soft);padding:8px 0 0;border-top:1px solid var(--sky-rule)}
+.rt-rel a{color:var(--sky-heading);border-bottom:1px solid var(--sky-link-line)}
+.rt-rel a:hover{border-bottom-color:currentColor}
+.rt-switch[hidden],.rt-back[hidden],.rt-nav[hidden]{display:none}
+.is-open .rt-switch{display:none}
+:is(.is-side,.is-sheet) .rt-back{display:none}
+
+/* ---------- Previous and Next ---------- */
+.rt-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.is-wide .rt-nav{position:absolute;right:24px;bottom:14px;grid-template-columns:190px 190px}
+.rt-nav button{display:flex;flex-direction:column;justify-content:flex-start;font:inherit;text-align:left;min-width:0;border:0;border-radius:12px;padding:8px 14px;background:var(--sky-panel);box-shadow:inset 0 0 0 99px var(--sky-veil-2);color:var(--sky-heading);cursor:pointer;transition:box-shadow .15s}   /* solid: the veil lies on the panel's colour, so nothing of the route shows through */
+.rt-nav button:hover{box-shadow:inset 0 0 0 99px var(--sky-veil-3)}
+.rt-nav .rt-next{text-align:right}
+.rt-nav small{display:block;font-family:var(--mono);font-size:12px;color:var(--sky-soft)}
+.rt-nav span{display:block;font-size:14px;line-height:1.3;font-weight:700;overflow-wrap:break-word;text-wrap:balance}   /* a long name takes a second line and is never cut */
+@media(max-width:1239.98px){ .is-wide.is-open .rt-legend{display:none} }
+
+/* ---------- The open stop ---------- */
+.rt-panel{position:relative;min-width:0;overflow:hidden;background:var(--sky-panel);visibility:hidden;transition:visibility 0s .65s}
+.is-open .rt-panel{visibility:visible;transition:visibility 0s}
+.rt-panel-in{width:var(--panel-w);display:flex;flex-direction:column;height:100%}
+.is-wide .rt-panel-in,.is-side .rt-panel-in{border-left:1px solid var(--sky-panel-edge)}
+.rt-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:18px 28px 12px;overscroll-behavior:contain}
+.rt-body.is-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}
+.rt-top{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12.5px;color:var(--sky-kick)}
+.rt-count{margin-left:auto;white-space:nowrap}
+.rt-count b{font-weight:500;font-size:15px;color:var(--sky-heading)}
+.rt-x{width:32px;height:32px;flex:none;border:0;border-radius:50%;background:var(--sky-veil-2);color:var(--sky-heading);cursor:pointer;display:grid;place-items:center}
+.rt-x:hover{background:var(--sky-veil-3)}
+.rt-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.rt-panel h2{display:block;font-weight:800;font-size:25px;line-height:1.15;letter-spacing:-.01em;margin:10px 0 8px}
+.rt-panel h2:focus,.rt-panel h2:focus-visible{outline:none}
+.rt-plain{font-size:15px;line-height:1.5;color:var(--sky-soft)}
+.rt-src{font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--sky-kick);margin-top:6px}
+.rt-src a,.rt-basis a{color:inherit;border-bottom:1px solid var(--sky-link-line)}
+.rt-src a:hover,.rt-basis a:hover{color:var(--sky-heading)}
+.rt-lane{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 10px;padding:8px 0;border-top:1px solid var(--sky-rule)}
+.rt-lane .rt-m{margin:5px 0 0 5px}
+.rt-lane > b{font-size:13px;font-weight:800;color:var(--sky-heading)}
+.rt-lane > p{grid-column:2;font-size:14.5px;line-height:1.45;color:var(--sky-text)}
+.rt-lane > .rt-basis{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--sky-kick);margin-top:4px;overflow-wrap:anywhere}
+.rt-hand{display:block;width:100%;height:36px;margin:5px 0 1px}
+.rt-hand line{stroke-width:3;stroke-linecap:round;stroke:var(--sky-silver)}
+.rt-hand .gold{stroke:var(--sky-mark);stroke-dasharray:166 200}
+.rt-hand .dot{fill:var(--sky-mark)}
+.rt-hand .go{fill:var(--ice)}
+.rt-hand .rt-halo{opacity:1}
+.rt-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* an upright tablet: the line runs down on the left and the open stop stays beside it as the page scrolls */
+.is-side{--panel-w:clamp(360px,50vw,430px)}
+.is-side .rt-panel{overflow:visible;overflow:clip}
+.is-side .rt-panel-in{position:sticky;top:0;height:auto;max-height:100vh;max-height:100dvh}
+:is(.is-side,.is-sheet) .rt-panel .rt-nav{flex:none;padding:10px 20px 14px;border-top:1px solid var(--sky-rule)}
+
+/* a phone: the open stop rises as a sheet, as tall as its words up to three quarters of the screen */
+.is-sheet .rt-panel{position:fixed;left:0;right:0;bottom:0;z-index:14;border-radius:22px 22px 0 0;box-shadow:var(--sky-menu-shadow);transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s .55s}
+.is-sheet.is-open .rt-panel{transform:none;transition:transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.is-sheet .rt-panel-in{width:auto;height:auto;max-height:76vh;max-height:76dvh}
+.is-sheet .rt-body{padding:14px 20px 10px}
+.is-sheet .rt-panel h2{font-size:24px;margin-top:6px}
+.is-sheet .rt-nav{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+html.rt-open .to-top.is-shown{opacity:0;visibility:hidden}
+
+/* ---------- Without JavaScript: the whole route in words ---------- */
+.rt-list{max-width:880px}
+.rt-list .rt-route,.rt-list .rt-station{padding:32px 0 0}
+.rt-list h3{font-size:22px;margin-bottom:14px}
+.rt-list h4{font-weight:700;font-size:18px;color:var(--sky-card-title);margin-bottom:6px}
+.rt-entry{background:var(--sky-card-bg);border:1px solid var(--sky-card-edge);border-radius:var(--radius);padding:22px 26px 12px;margin-bottom:14px}
+.rt-list .rt-src{margin-bottom:12px}
+
+/* ---------- Larger text: routes.js reads the reader's own text size and picks the layout that has room for it ---------- */
+.rt-probe{position:absolute;left:0;top:0;width:1em;height:0;font-size:100px;visibility:hidden;pointer-events:none}
+.is-large .rt-q,.is-large .rt-lens .rt-pill{height:auto;min-height:44px}
+.is-large .rt-nav span{white-space:normal;overflow-wrap:break-word}
+.is-large .rt-top{flex-wrap:wrap}
+.is-large .rt-top .rt-where{flex:1 1 100%}
+.is-large .rt-got{flex-wrap:wrap}
+.is-large.is-sheet.is-open{padding-bottom:calc(var(--rt-sheet,0px)*.4)}   /* room for the last stop to clear the sheet */
+/* a phone at large text: the words get the room, and the two buttons say only which way (their stop's name is still read out) */
+@media (max-width:480px){
+  .is-large .rt-where,.is-large .rt-nav span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .is-large .rt-panel h2{overflow-wrap:anywhere;hyphens:auto;font-size:min(24px,6.5vw);line-height:1.12}
+  .is-large .rt-top{justify-content:flex-end}
+  .is-large.is-sheet .rt-panel-in{max-height:82vh;max-height:82dvh}
+}

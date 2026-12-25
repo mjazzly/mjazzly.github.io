@@ -1,0 +1,25 @@
+{
+  "note": "The page's own words for each route, in the order the routes show. Each route's stops are in the file of the same name, a byte for byte copy of the content master.",
+  "routes": [
+    {
+      "file": "insurance",
+      "title": ["Insurance, ", "one stop", " at a time"],
+      "line": "{count} terms along the route of an insurer's work. Each stop shows where the work *changes hands*: what an AI workflow can take on, and what a person keeps."
+    },
+    {
+      "file": "banking",
+      "title": ["Banking, ", "one stop", " at a time"],
+      "line": "{count} terms along the route of a bank's work. Each stop shows where the work *changes hands*: what an AI workflow can take on, and what a person keeps."
+    },
+    {
+      "file": "marketing",
+      "title": ["Marketing, ", "one stop", " at a time"],
+      "line": "{count} terms along the route of a marketer's work. Each stop shows where the work *changes hands*: what an AI workflow can take on, and what a person keeps."
+    },
+    {
+      "file": "sustainability",
+      "title": ["Sustainability, ", "one stop", " at a time"],
+      "line": "{count} terms along the route of a sustainability team's work. Each stop shows where the work *changes hands*: what an AI workflow can take on, and what a person keeps."
+    }
+  ]
+}
