@@ -399,9 +399,31 @@
   function close() {
     if (cur < 0) return;
     if (history.state && history.state.rt) history.back();   // the address follows, and shut() with it
-    else { history.replaceState(null, "", here(route)); shut(); }
+    else { history.replaceState(OWN, "", here(route)); shut(); }
   }
   function step(d) { open(cur < 0 ? 0 : (cur + d + T.length) % T.length); }
+
+  /* ---- the visit counter: one event for each route or group a visitor chooses or arrives at by its address, once a
+     visit. What the page opens by itself sends none, and nor does a stop, a search or a link ---- */
+  var told = {};
+  function tally(name, words) {
+    function send() {
+      if (told[name] || !window.goatcounter || !window.goatcounter.count) return;
+      told[name] = true;
+      try { if (sessionStorage.getItem(name)) return; sessionStorage.setItem(name, "1"); } catch (e) {}
+      window.goatcounter.count({ path: name, title: words, event: true });
+    }
+    if (window.goatcounter && window.goatcounter.count) send(); else window.addEventListener("load", send);
+  }
+  function chose(r) { tally("routes-" + r.id, "Routes: " + r.name); }
+  function choseGroup(g) { tally("routes-by-" + g.id, "Routes by function: " + g.name); }
+  // an address the page wrote by itself carries a state, and was not asked for by name
+  var OWN = { own: 1 };
+  function arrive() {
+    if (history.state) return;
+    var id = decodeURIComponent(location.hash.slice(1)), g = group(id), r = R.filter(function (x) { return x.id === id; })[0];
+    if (g) choseGroup(g); else if (r) chose(r);
+  }
 
   /* ---- which route, and the address ---- */
   // a route's own address: the first is the page itself, the others carry their name, so a reload or a shared link stays on them
@@ -423,7 +445,7 @@
   if (R.length > 1) {
     R.forEach(function (r) {
       var b = document.createElement("button"); b.type = "button"; b.className = "rt-pill"; b.textContent = r.name;
-      b.addEventListener("click", function () { if (r !== route || by) { drawn = false; use(r); history.replaceState(null, "", here(r)); } });
+      b.addEventListener("click", function () { if (r !== route || by) { drawn = false; use(r); history.replaceState(null, "", here(r)); } chose(r); });
       pick.appendChild(b);
     });
     pick.hidden = false; press();
@@ -433,7 +455,7 @@
   var NUM = "no one two three four five six seven eight nine ten".split(" "), all, sum, lists;
   if (G.length) {
     all = document.createElement("button"); all.type = "button"; all.className = "rt-pill rt-by"; all.textContent = words.getAttribute("data-name"); all.setAttribute("aria-pressed", "false");
-    all.addEventListener("click", function () { if (!by) turn(G[0]); });
+    all.addEventListener("click", function () { if (!by) turn(G[0], OWN); });
     sum = document.createElement("span"); sum.className = "rt-sum";
     pick.after(all, sum);
     lists = document.createElement("div"); lists.className = "rt-lists"; tools.after(lists);
@@ -445,7 +467,7 @@
       drawn = true; use(at.r); open(at.k, { still: true, play: true, key: true, far: true });
     });
   }
-  function turn(g) { gather(g); history.replaceState(null, "", "#" + g.id); }
+  function turn(g, own) { gather(g); history.replaceState(own || null, "", "#" + g.id); }
   function gather(g) {
     if (g === by) return;
     if (!by) {
@@ -455,7 +477,7 @@
       lens.textContent = ""; lens.setAttribute("aria-label", "Choose a function");
       G.forEach(function (x) {
         var b = document.createElement("button"); b.type = "button"; b.className = "rt-pill"; b.value = x.id; b.textContent = x.name;
-        b.addEventListener("click", function () { rove(b); turn(x); });
+        b.addEventListener("click", function () { rove(b); turn(x); choseGroup(x); });
         lens.appendChild(b);
       });
     }
@@ -522,8 +544,8 @@
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); step(e.key === "ArrowRight" ? 1 : -1); }
     else if ((e.key === "Home" || e.key === "End") && svg.contains(e.target)) { e.preventDefault(); open(e.key === "Home" ? 0 : T.length - 1); }
   }, true);
-  window.addEventListener("popstate", function () { follow(false); });
-  window.addEventListener("hashchange", function () { follow(false); });
+  window.addEventListener("popstate", function () { follow(false); arrive(); });
+  window.addEventListener("hashchange", function () { follow(false); arrive(); });
   // a phone's address bar sliding away is a change of height only: nothing is redrawn for it
   var w = stage.clientWidth, h = window.innerHeight, wait;
   window.addEventListener("resize", function () {
@@ -543,6 +565,7 @@
   var asked = group(decodeURIComponent(location.hash.slice(1)));
   if (asked) gather(asked); else if (at && at.r !== route) use(at.r); else build();
   if (at) follow(true);
+  arrive();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fold(cur >= 0); if (layout === "is-wide" && cur < 0) frame(whole); more(); });
   // for the checks: what the page drew
   window.Routes = { state: function () { return { layout: layout, cur: cur, n: T.length, id: cur < 0 ? null : T[cur].id, route: (by || route).id, running: running, lights: lights.length }; } };
